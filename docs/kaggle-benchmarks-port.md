@@ -13,7 +13,28 @@ The [three-environment walkthrough](https://quantum-agent-bench.pages.dev/) cove
 | [Error correction](https://www.kaggle.com/benchmarks/tasks/loganmann24/quantum-bench-error-correction-pilot/2) | 4 | 4 | 0.575 |
 | [Readout](https://www.kaggle.com/benchmarks/tasks/loganmann24/quantum-bench-readout-pilot/2) | 8 | 6 | 0.601 |
 
-Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. A fixed readout submission scored 0.5000 locally and on Kaggle, with matching reports for all eight cases after excluding runtime. The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) describes the tasks, scores, and limitations.
+Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. [The fixed readout replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) scored 0.5000 on eight disclosed synthetic cases. The hosted scores shown here used separate model submissions. The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) describes the tasks, scores, and limitations.
+
+## Additional hosted results (December 2026)
+
+| Model | Control pulses | Readout |
+| --- | ---: | ---: |
+| GPT-6.2 Astra | 49.9% | 0.0% |
+| GPT-6.2 Sol | 14.4% | 0.0% |
+| GPT-6 Luna | 1.8% | 13.0% |
+| GPT-5.6 Luna | 0.0% | 9.2% |
+| GPT-5.4 mini | 0.0% | 0.0% |
+| GPT-5.4 nano | 6.3% | 0.0% |
+| Claude Haiku 5.5 | 0.0% | 0.0% |
+| Claude Opus 5.5 | 0.0% | 0.0% |
+| Gemini 3 Flash Preview | 2.5% | 57.7% |
+| Gemini 3.5 Flash-Lite | 50.0% | 4.0% |
+| Gemini 3.6 Flash | 0.3% | 60.5% |
+| Gemini 3.8 Flash | 37.0% | 49.2% |
+| Gemini 4 Hydrogen | 12.5% | 42.3% |
+| Gemma 4 26B A4B | 0.0% | 10.6% |
+
+Each percentage averages scores across 16 held-out cases in the relevant version 2 task. All models received the same inputs within each environment. Invalid submissions receive zero credit. The local Codex follow-up uses separate task versions.
 
 ## Original error-correction port plan (November 8, 2026)
 
