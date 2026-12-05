@@ -1,6 +1,6 @@
 # Quantum Agent Bench
 
-In Quantum Agent Bench, an AI agent gets measurements from a simulated quantum device, diagnoses what changed, and proposes a fix. The grader tests the fix on separate measurements. Logan Mann and Pranav Reddy built the benchmark at UC Santa Barbara.
+Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated quantum devices and interpret measurements from a physical quantum processor. The grader uses separate measurements to test each submission. Logan Mann and Pranav Reddy built the benchmark at UC Santa Barbara.
 
 - [Interactive benchmark and leaderboard](https://quantum-agent-bench.pages.dev/)
 - [Workshop preprint](https://doi.org/10.5281/zenodo.24766459) and [corrected poster and presentation PDF](paper/Quantum_Agent_Bench_corrected_QIP_and_Unitary.pdf)
@@ -10,7 +10,7 @@ In Quantum Agent Bench, an AI agent gets measurements from a simulated quantum d
 
 ## Tasks
 
-**50 tasks total.** The main benchmark has **45 tasks** across three environments. Five additional showcase tasks have their own evaluation.
+**51 tasks total.** The main benchmark has **45 tasks** across three simulation environments. There are also **five showcase tasks** and **one physical-hardware task**.
 
 | Main environment | Tasks | What the agent does |
 | --- | ---: | --- |
@@ -51,5 +51,9 @@ The showcase was prepared for Kaggle and Google DeepMind demos in Harbor format.
 | [Post-quantum cryptography migration](integrations/harbor/followup/tasks/pqc-migration-v3/instruction.md) | [NIST migration guidance](https://csrc.nist.gov/pubs/ir/8547/final) | 98.0% | 98.2% |
 
 These scores come from 10 final-version calibration rollouts and 128 case reviews. Both models ran each task at high reasoning effort. Reviewers traced all 43 failed rubric checks to the relevant submitted decision. The separate held-out showcase evaluation is pending.
+
+## Physical-hardware task
+
+The agent learns to infer a qubit's preparation from three successive readings. The evaluation uses 4,096 shots created using IQM Resonance on the physical Garnet processor, with 2,048 shots for calibration and 2,048 held out for grading. GPT-6.2 Astra and GPT-6.2 Sol both scored **98.9%**. [Task and failure analysis](integrations/harbor/hardware_readout/README.md)
 
 See [site/README.md](site/README.md) to serve the static site. The [license](LICENSE) and [notice](NOTICE) identify the terms for the public software. The dataset and papers carry their own terms.
