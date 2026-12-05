@@ -1,11 +1,55 @@
 # Quantum Agent Bench
 
-Quantum Agent Bench measures how AI agents diagnose and repair changes in simulated superconducting quantum devices. Logan Mann and Pranav Reddy built the benchmark at UC Santa Barbara.
+In Quantum Agent Bench, an AI agent gets measurements from a simulated quantum device, diagnoses what changed, and proposes a fix. The grader tests the fix on separate measurements. Logan Mann and Pranav Reddy built the benchmark at UC Santa Barbara.
 
 - [Interactive benchmark and leaderboard](https://quantum-agent-bench.pages.dev/)
 - [Workshop preprint](https://doi.org/10.5281/zenodo.24766459) and [corrected poster and presentation PDF](paper/Quantum_Agent_Bench_corrected_QIP_and_Unitary.pdf)
 - [Public benchmark task specification](docs/kaggle-benchmarks-port.md) and [readout task sample](envs/readout_drift/TASK.md)
 - [Public software v0.3.0](https://doi.org/10.5281/zenodo.24754604), [readout data](https://doi.org/10.5281/zenodo.24873733), and [instructions for the eight-case replay](docs/readout-release.md)
 - [Public replay kit](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) and [source pinned by the paper](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch)
+
+## Tasks
+
+**50 tasks total.** The main benchmark has **45 tasks** across three environments. Five additional showcase tasks have their own evaluation.
+
+| Main environment | Tasks | What the agent does |
+| --- | ---: | --- |
+| Control pulses | 15 | Uses calibration measurements to choose how to adjust the signals that control qubits. |
+| Error correction | 15 | Diagnoses a change in a Stim circuit and writes a decoder that predicts logical errors from new detector measurements. |
+| Readout | 15 | Uses measurements from known qubit states to diagnose readout drift and improve how readings are assigned to 0 or 1. |
+
+## Main benchmark scores
+
+All **495 rollouts** on the 45 tasks were scored and reviewed, one rollout per task for each of 11 Codex model settings at high reasoning effort. Control-pulse and readout scores are mean rubric percentages on held-out measurements. Error correction reports the mean percentage of nominal logical errors avoided, with negative improvements counted as zero. Its joint pass rate is the percentage of tasks that cleared both the diagnosis and repair checks. [Audited results](data/audits/three-environment-results.json) · [Failure analysis](docs/failure-analysis/index.html)
+
+| Model | Control pulses | Error correction | Readout | Error-correction joint pass |
+| --- | ---: | ---: | ---: | ---: |
+| gpt-6.2-astra | 71.2% | 46.7% | 74.0% | 66.7% |
+| gpt-6.2-sol | 65.0% | 47.7% | 72.4% | 66.7% |
+| gpt-6.1-terra | 14.0% | 47.0% | 71.1% | 80.0% |
+| gpt-6.1-sol | 62.2% | 47.7% | 71.8% | 73.3% |
+| gpt-6-astra | 61.0% | 47.0% | 74.7% | 66.7% |
+| gpt-6-sol | 14.6% | 22.4% | 64.0% | 20.0% |
+| gpt-6-luna | 9.3% | 3.1% | 41.5% | 0.0% |
+| gpt-5.6-sol | 28.6% | 34.2% | 55.4% | 40.0% |
+| gpt-5.6-terra | 23.3% | 20.1% | 63.4% | 26.7% |
+| gpt-5.6-luna | 9.9% | 3.1% | 54.2% | 0.0% |
+| gpt-reserve | 7.7% | 2.8% | 49.1% | 0.0% |
+
+Kaggle-hosted control-pulse and readout runs use separate task versions and scores. [Hosted results](docs/kaggle-benchmarks-port.md#additional-hosted-results-december-2026)
+
+## Five showcase tasks
+
+The showcase was prepared for Kaggle and Google DeepMind demos in Harbor format. Four simulator tasks each draw on an idea from a different paper in [Anthropic's formal-math release](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/README.md). The fifth asks the agent to plan a post-quantum cryptography migration for a fictional lab.
+
+| Task | Inspiration | GPT-6.2 Astra | GPT-6.2 Sol |
+| --- | --- | ---: | ---: |
+| [Control-pulse calibration budget](integrations/harbor/followup/tasks/pulse-budget-v2/instruction.md) | [Anthropic paper 1](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) | 92.7% | 92.7% |
+| [Detector-format transfer](integrations/harbor/followup/tasks/detector-transfer-v2/instruction.md) | [Anthropic paper 2](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/02-search-svp-to-sis-and-lwe.pdf) | 98.8% | 98.8% |
+| [Readout validity window](integrations/harbor/followup/tasks/readout-window-v1/instruction.md) | [Anthropic paper 3](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/03-converse-of-the-dual-attack.pdf) | 86.6% | 74.6% |
+| [Control-pulse retune](integrations/harbor/followup/tasks/pulse-retune-v2/instruction.md) | [Anthropic paper 4](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/04-pke-from-gapsvp-classical.pdf) | 85.8% | 85.8% |
+| [Post-quantum cryptography migration](integrations/harbor/followup/tasks/pqc-migration-v3/instruction.md) | [NIST migration guidance](https://csrc.nist.gov/pubs/ir/8547/final) | 98.0% | 98.2% |
+
+These scores come from 10 final-version calibration rollouts and 128 case reviews. Both models ran each task at high reasoning effort. Reviewers traced all 43 failed rubric checks to the relevant submitted decision. The separate held-out showcase evaluation is pending.
 
 See [site/README.md](site/README.md) to serve the static site. The [license](LICENSE) and [notice](NOTICE) identify the terms for the public software. The dataset and papers carry their own terms.
