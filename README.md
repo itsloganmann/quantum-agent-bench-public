@@ -18,6 +18,19 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 | Error correction | 15 | Diagnoses a change in a Stim circuit and writes a decoder that predicts logical errors from new detector measurements. |
 | Readout | 15 | Uses measurements from known qubit states to diagnose readout drift and improve how readings are assigned to 0 or 1. |
 
+## 51-task calibration
+
+GPT-6.2 Astra was the preselected model for the 67% target. GPT-6.2 Sol was the second calibration model. Each task has equal weight. Both models ran at high reasoning effort.
+
+| Model | Original 51-task mean | Revised 51-task mean | Revised control-pulse task |
+| --- | ---: | ---: | ---: |
+| GPT-6.2 Astra | 67.4% | 66.6% | 87.8% |
+| GPT-6.2 Sol | 65.2% | 65.6% | 99.6% |
+
+The revision uses fresh evaluations for seven tasks. One control-pulse task now asks the agent to repair two simulated devices, one with a drive-gain change and the other with gain and compression. The [five showcase revisions](integrations/harbor/followup/README.md#independent-evaluation-of-the-revised-tasks) use an independent simulator seed. The [revised hardware task](integrations/harbor/hardware_readout/README.md#discordant-measurements) tests probabilities on disagreeing readouts from a new physical Garnet job.
+
+All 14 new rollouts were scored and reviewed. Reviewers linked 69 of 69 checks that lost credit to the submitted decision. [Versioned scores, coverage, and failure counts](data/audits/benchmark-calibration-51.json)
+
 ## Main benchmark scores
 
 All **495 rollouts** on the 45 tasks were scored and reviewed, one rollout per task for each of 11 Codex model settings at high reasoning effort. Control-pulse and readout scores are mean rubric percentages on held-out measurements. Error correction reports the mean percentage of nominal logical errors avoided, with negative improvements counted as zero. Its joint pass rate is the percentage of tasks that cleared both the diagnosis and repair checks. [Audited results](data/audits/three-environment-results.json) · [Failure analysis](docs/failure-analysis/index.html)
@@ -50,10 +63,12 @@ The showcase was prepared for Kaggle and Google DeepMind demos in Harbor format.
 | [Control-pulse retune](integrations/harbor/followup/tasks/pulse-retune-v2/instruction.md) | [Anthropic paper 4](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/04-pke-from-gapsvp-classical.pdf) | 85.8% | 85.8% |
 | [Post-quantum cryptography migration](integrations/harbor/followup/tasks/pqc-migration-v3/instruction.md) | [NIST migration guidance](https://csrc.nist.gov/pubs/ir/8547/final) | 98.0% | 98.2% |
 
-These scores come from 10 final-version calibration rollouts and 128 case reviews. Both models ran each task at high reasoning effort. Reviewers traced all 43 failed rubric checks to the relevant submitted decision. The separate held-out showcase evaluation is pending.
+These scores come from 10 final-version calibration rollouts and 128 case reviews. Both models ran each task at high reasoning effort. Reviewers traced all 43 failed rubric checks to the relevant submitted decision. [Independent evaluations of the revised showcase tasks](integrations/harbor/followup/README.md#independent-evaluation-of-the-revised-tasks).
 
 ## Physical-hardware task
 
 The agent learns to infer a qubit's preparation from three successive readings. The evaluation uses 4,096 shots created using IQM Resonance on the physical Garnet processor, with 2,048 shots for calibration and 2,048 held out for grading. GPT-6.2 Astra and GPT-6.2 Sol both scored **98.9%**. [Task and failure analysis](integrations/harbor/hardware_readout/README.md)
+
+The revised task scored **89.9%** for Astra and **89.8%** for Sol on disagreeing reads in a fresh physical run. [Revised hardware task and scores](integrations/harbor/hardware_readout/README.md#discordant-measurements)
 
 See [site/README.md](site/README.md) to serve the static site. The [license](LICENSE) and [notice](NOTICE) identify the terms for the public software. The dataset and papers carry their own terms.

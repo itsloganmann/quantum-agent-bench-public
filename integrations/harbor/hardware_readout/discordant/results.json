@@ -1,0 +1,40 @@
+{
+  "task": "hardware-readout-discordant-v2",
+  "provider_attribution": "created using IQM Resonance",
+  "backend": "physical IQM Garnet",
+  "effort": "high",
+  "score_definition": "1 minus class-balanced mean squared probability error on discordant shots",
+  "total_shots": 8192,
+  "discordant_shots_in_calibration": 223,
+  "discordant_shots_in_evaluation": 200,
+  "baseline_scores": {
+    "uninformative": 0.75,
+    "first_read": 0.8411764705882354,
+    "calibrated_lookup": 0.8984661029613549
+  },
+  "model_scores": {
+    "gpt-6.2-astra": 0.8988452539215687,
+    "gpt-6.2-sol": 0.8984926509803922
+  },
+  "native_harbor": {
+    "version": "0.27.0",
+    "exceptions": 0,
+    "oracle": 0.898466103,
+    "nop": 0.0
+  },
+  "model_rollouts": 2,
+  "case_reviews": 12,
+  "checks_that_lost_credit": 12,
+  "checks_linked_to_submitted_decision": 12,
+  "checks_with_earlier_recorded_evidence": 0,
+  "score_loss": {
+    "gpt-6.2-astra": {
+      "observed_read_pattern_overlap": 0.09158636897767333,
+      "above_empirical_probability_loss": 0.009568377100758049
+    },
+    "gpt-6.2-sol": {
+      "observed_read_pattern_overlap": 0.09158636897767333,
+      "above_empirical_probability_loss": 0.00992098004193452
+    }
+  }
+}

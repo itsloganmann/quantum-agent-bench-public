@@ -1,0 +1,216 @@
+{
+  "task_count": 51,
+  "headline_model": "gpt-6.2-astra",
+  "reasoning_effort": "high",
+  "target": {
+    "mean": 0.67,
+    "evaluation_band": [
+      0.665,
+      0.675
+    ]
+  },
+  "model_summaries": {
+    "gpt-6.2-astra": {
+      "previous_mean": 0.6744253658637163,
+      "mean": 0.6659768228128709,
+      "category_mean": {
+        "control-pulses": 0.7054690522346125,
+        "error-correction": 0.4667767717949916,
+        "readout": 0.7403891924188966,
+        "showcase": 0.8752894925614665,
+        "hardware": 0.8988452539215687
+      }
+    },
+    "gpt-6.2-sol": {
+      "previous_mean": 0.6516905568453666,
+      "mean": 0.6562793450152157,
+      "category_mean": {
+        "control-pulses": 0.6776101523990768,
+        "error-correction": 0.4766466629054963,
+        "readout": 0.7235296148205997,
+        "showcase": 0.880991498583602,
+        "hardware": 0.8984926509803922
+      }
+    }
+  },
+  "current_task_counts": {
+    "gpt-6.2-astra": 51,
+    "gpt-6.2-sol": 51,
+    "gpt-6.1-terra": 44,
+    "gpt-6.1-sol": 44,
+    "gpt-6-astra": 44,
+    "gpt-6-sol": 44,
+    "gpt-6-luna": 44,
+    "gpt-5.6-sol": 44,
+    "gpt-5.6-terra": 44,
+    "gpt-5.6-luna": 44,
+    "gpt-reserve": 44
+  },
+  "task_weights": "Each of the 51 tasks has equal weight.",
+  "new_held_out_rollouts": 14,
+  "new_case_reviews": 144,
+  "new_grade_checks_with_loss": 69,
+  "new_checks_linked_to_submitted_decisions": 69,
+  "new_checks_with_earlier_recorded_evidence": 0,
+  "showcase_failure_modes": [
+    {
+      "path": [
+        "Diagnosis",
+        "Evidence or interpretation",
+        "mapping"
+      ],
+      "cases": 8
+    },
+    {
+      "path": [
+        "Diagnosis",
+        "Evidence or interpretation",
+        "validity"
+      ],
+      "cases": 5
+    },
+    {
+      "path": [
+        "Repair",
+        "Choice or execution plan",
+        "balanced_error"
+      ],
+      "cases": 1
+    },
+    {
+      "path": [
+        "Repair",
+        "Choice or execution plan",
+        "decision"
+      ],
+      "cases": 1
+    },
+    {
+      "path": [
+        "Repair",
+        "Choice or execution plan",
+        "heldout_fidelity"
+      ],
+      "cases": 7
+    },
+    {
+      "path": [
+        "Repair",
+        "Choice or execution plan",
+        "pilot_run_stability"
+      ],
+      "cases": 4
+    },
+    {
+      "path": [
+        "Repair",
+        "Choice or execution plan",
+        "probe"
+      ],
+      "cases": 8
+    }
+  ],
+  "checks_by_component": [
+    {
+      "task_group": "control-pulses",
+      "check": "fix_gap",
+      "count": 4
+    },
+    {
+      "task_group": "hardware",
+      "check": "probability",
+      "count": 12
+    },
+    {
+      "task_group": "showcase",
+      "check": "balanced_error",
+      "count": 7
+    },
+    {
+      "task_group": "showcase",
+      "check": "decision",
+      "count": 6
+    },
+    {
+      "task_group": "showcase",
+      "check": "heldout_agreement",
+      "count": 2
+    },
+    {
+      "task_group": "showcase",
+      "check": "heldout_fidelity",
+      "count": 13
+    },
+    {
+      "task_group": "showcase",
+      "check": "mapping",
+      "count": 8
+    },
+    {
+      "task_group": "showcase",
+      "check": "pilot_run_stability",
+      "count": 4
+    },
+    {
+      "task_group": "showcase",
+      "check": "probe",
+      "count": 8
+    },
+    {
+      "task_group": "showcase",
+      "check": "validity",
+      "count": 5
+    }
+  ],
+  "physical_readout_version": "hardware-readout-discordant-v2",
+  "showcase_versions": [
+    {
+      "task": "pulse-budget-v3",
+      "replaces": "pulse-budget-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.952392578125,
+        "gpt-6.2-sol": 0.923095703125
+      }
+    },
+    {
+      "task": "detector-transfer-v3",
+      "replaces": "detector-transfer-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.9745757180156658,
+        "gpt-6.2-sol": 0.9766590513489991
+      }
+    },
+    {
+      "task": "readout-window-v2",
+      "replaces": "readout-window-v1",
+      "scores": {
+        "gpt-6.2-astra": 0.625,
+        "gpt-6.2-sol": 0.6807235717773438
+      }
+    },
+    {
+      "task": "pulse-retune-v3",
+      "replaces": "pulse-retune-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.8291666666666666,
+        "gpt-6.2-sol": 0.8291666666666666
+      }
+    },
+    {
+      "task": "pqc-migration-v4",
+      "replaces": "pqc-migration-v3",
+      "scores": {
+        "gpt-6.2-astra": 0.9953125,
+        "gpt-6.2-sol": 0.9953125
+      }
+    }
+  ],
+  "control_pulse_revision": {
+    "version": "gain-and-compression-v2",
+    "scores": {
+      "gpt-6.2-astra": 0.8775746280578076,
+      "gpt-6.2-sol": 0.9963987647554483
+    },
+    "setting": "Two separate simulated devices. One has altered drive gain. The other has altered gain and compression."
+  }
+}
