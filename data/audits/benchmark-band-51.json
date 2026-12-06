@@ -1,0 +1,163 @@
+{
+  "task_count": 51,
+  "release_scope": "all revisions",
+  "model_summaries": {
+    "gpt-6.2-astra": {
+      "mean": 0.6271414107394648,
+      "previous_mean": 0.6659768228128709,
+      "category_mean": {
+        "control-pulses": 0.6593488465870212,
+        "error-correction": 0.4667767717949916,
+        "readout": 0.7403891924188966,
+        "showcase": 0.6658038165148137,
+        "hardware": 0.657470703125
+      }
+    },
+    "gpt-6.2-sol": {
+      "mean": 0.6022087950871452,
+      "previous_mean": 0.6562793450152157,
+      "category_mean": {
+        "control-pulses": 0.5815676398569263,
+        "error-correction": 0.4766466629054963,
+        "readout": 0.7235296148205997,
+        "showcase": 0.6658038165148137,
+        "hardware": 0.657470703125
+      }
+    }
+  },
+  "current_task_counts": {
+    "gpt-6.2-astra": 51,
+    "gpt-6.2-sol": 51,
+    "gpt-6.1-terra": 39,
+    "gpt-6.1-sol": 39,
+    "gpt-6-astra": 39,
+    "gpt-6-sol": 39,
+    "gpt-6-luna": 39,
+    "gpt-5.6-sol": 39,
+    "gpt-5.6-terra": 39,
+    "gpt-5.6-luna": 39,
+    "gpt-reserve": 39
+  },
+  "reasoning_effort": "high",
+  "hardware_target_range": [
+    0.6,
+    0.7
+  ],
+  "hardware_task_version": "hardware-readout-weak-preparation-v3",
+  "showcase_target_range": [
+    0.6,
+    0.7
+  ],
+  "showcase": {
+    "pulse-budget-v4": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.668060302734375,
+        "gpt-6.2-sol": 0.668060302734375
+      },
+      "best_observed_result": 0.6680603027,
+      "case_reviews_per_rollout": 16
+    },
+    "detector-transfer-v4": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.659883035210787,
+        "gpt-6.2-sol": 0.659883035210787
+      },
+      "best_observed_result": 0.6598830352,
+      "case_reviews_per_rollout": 32
+    },
+    "readout-window-v3": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.6684341430664062,
+        "gpt-6.2-sol": 0.6684341430664062
+      },
+      "best_observed_result": 0.6706466675,
+      "case_reviews_per_rollout": 16
+    },
+    "pulse-retune-v4": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.6668548583984375,
+        "gpt-6.2-sol": 0.6668548583984375
+      },
+      "best_observed_result": 0.6668548584,
+      "case_reviews_per_rollout": 16
+    },
+    "pqc-migration-v5": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.6657867431640625,
+        "gpt-6.2-sol": 0.6657867431640625
+      },
+      "best_observed_result": 0.6657867432,
+      "case_reviews_per_rollout": 16
+    }
+  },
+  "control-pulse": {
+    "version": "mixed-device-v3",
+    "task_count": 15,
+    "previous_mean": {
+      "gpt-6.2-astra": 0.7054690522346125,
+      "gpt-6.2-sol": 0.6776101523990768
+    },
+    "current_mean": {
+      "gpt-6.2-astra": 0.6593488465870212,
+      "gpt-6.2-sol": 0.5815676398569263
+    },
+    "revisions": [
+      {
+        "task": "Control pulses 03",
+        "scores": {
+          "gpt-6.2-astra": 0.7,
+          "gpt-6.2-sol": 0.7651394142627582
+        }
+      },
+      {
+        "task": "Control pulses 04",
+        "scores": {
+          "gpt-6.2-astra": 0.9018619506737877,
+          "gpt-6.2-sol": 0.8155234708445085
+        }
+      },
+      {
+        "task": "Control pulses 05",
+        "scores": {
+          "gpt-6.2-astra": 0.8829479443817745,
+          "gpt-6.2-sol": 0.056956695340617466
+        }
+      },
+      {
+        "task": "Control pulses 06",
+        "scores": {
+          "gpt-6.2-astra": 0.6440317319451516,
+          "gpt-6.2-sol": 0.6999704883790939
+        }
+      },
+      {
+        "task": "Control pulses 10",
+        "scores": {
+          "gpt-6.2-astra": 0.7820714466606599,
+          "gpt-6.2-sol": 0.8648949293797329
+        }
+      },
+      {
+        "task": "Control pulses 11",
+        "scores": {
+          "gpt-6.2-astra": 0.7106813197770774,
+          "gpt-6.2-sol": 0.83499197959028
+        }
+      }
+    ]
+  },
+  "verified_evaluation_rollouts": 24,
+  "control_pulse_checks": {
+    "cases_reviewed": 24,
+    "lost_credit": 23,
+    "linked_to_submission": 23
+  },
+  "hardware_checks": {
+    "lost_credit": 32,
+    "linked_to_submission": 32
+  },
+  "showcase_checks": {
+    "lost_credit": 192,
+    "linked_to_submission": 192
+  }
+}

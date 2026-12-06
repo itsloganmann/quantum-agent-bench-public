@@ -18,22 +18,24 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 | Error correction | 15 | Diagnoses a change in a Stim circuit and writes a decoder that predicts logical errors from new detector measurements. |
 | Readout | 15 | Uses measurements from known qubit states to diagnose readout drift and improve how readings are assigned to 0 or 1. |
 
-## Hardware and showcase calibration
+## Current calibration
 
-Both frontier models ran all 51 tasks at high reasoning effort. Every task has equal weight. The hardware task and all five showcase tasks met the 60–70% target for both models. The table uses the published 15-task control-pulse scores.
+Both frontier models ran all 51 tasks at high reasoning effort. Every task has equal weight. The hardware task and all five showcase tasks met the 60–70% target for both models. The main control-pulse environment includes 15 tasks, with fresh scores on the six revised tasks.
 
-| Model | 51-task mean | Physical hardware | Control pulses |
-| --- | ---: | ---: | ---: |
-| GPT-6.2 Astra | 64.1% | 65.7% | 70.5% |
-| GPT-6.2 Sol | 63.0% | 65.7% | 67.8% |
+| Model | 51-task mean | Physical hardware | Control pulses, prior | Control pulses, revised |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-6.2 Astra | 62.7% | 65.7% | 70.5% | 65.9% |
+| GPT-6.2 Sol | 60.2% | 65.7% | 67.8% | 58.2% |
 
-[Physical task](integrations/harbor/hardware_readout/README.md#readout-of-overlapping-physical-preparations) · [Showcase task scores](integrations/harbor/followup/band/README.md) · [Versioned scores and coverage](data/audits/benchmark-physical-band-51.json)
+[Physical task](integrations/harbor/hardware_readout/README.md#readout-of-overlapping-physical-preparations) · [Showcase task scores](integrations/harbor/followup/band/README.md) · [Versioned scores and coverage](data/audits/benchmark-band-51.json) · [Control-pulse failure analysis](data/audits/control-pulse-band-failures.json)
+
+Earlier scorecards: [previous calibration](data/audits/benchmark-calibration-51.json) · [hardware and showcase update](data/audits/benchmark-physical-band-51.json).
 
 ## Showcase calibration update
 
 All five revised showcase tasks scored between 66.0% and 66.8% on both GPT-6.2 Astra and GPT-6.2 Sol at high reasoning effort. [Latest task versions and scores](integrations/harbor/followup/band/README.md)
 
-## 51-task calibration
+## Earlier 51-task calibration
 
 GPT-6.2 Astra was the preselected model for the 67% target. GPT-6.2 Sol was the second calibration model. Each task has equal weight. Both models ran at high reasoning effort.
 
@@ -80,10 +82,10 @@ The showcase was prepared for Kaggle and Google DeepMind demos in Harbor format.
 
 These scores come from 10 final-version calibration rollouts and 128 case reviews. Both models ran each task at high reasoning effort. Reviewers traced all 43 failed rubric checks to the relevant submitted decision. [Independent evaluations of the revised showcase tasks](integrations/harbor/followup/README.md#independent-evaluation-of-the-revised-tasks).
 
-## Physical-hardware task
+## Earlier physical-hardware results
 
-The agent learns to infer a qubit's preparation from three successive readings. The evaluation uses 4,096 shots created using IQM Resonance on the physical Garnet processor, with 2,048 shots for calibration and 2,048 held out for grading. GPT-6.2 Astra and GPT-6.2 Sol both scored **98.9%**. [Task and failure analysis](integrations/harbor/hardware_readout/README.md)
+The first version asks the agent to infer a qubit's preparation from three successive readings. The evaluation uses 4,096 shots created using IQM Resonance on the physical Garnet processor, with 2,048 shots for calibration and 2,048 held out for grading. GPT-6.2 Astra and GPT-6.2 Sol both scored **98.9%**. [Task and failure analysis](integrations/harbor/hardware_readout/README.md)
 
-The revised task scored **89.9%** for Astra and **89.8%** for Sol on disagreeing reads in a fresh physical run. [Revised hardware task and scores](integrations/harbor/hardware_readout/README.md#discordant-measurements)
+The second version scored **89.9%** for Astra and **89.8%** for Sol on disagreeing reads in a fresh physical run. [Revised hardware task and scores](integrations/harbor/hardware_readout/README.md#discordant-measurements)
 
 See [site/README.md](site/README.md) to serve the static site. The [license](LICENSE) and [notice](NOTICE) identify the terms for the public software. The dataset and papers carry their own terms.

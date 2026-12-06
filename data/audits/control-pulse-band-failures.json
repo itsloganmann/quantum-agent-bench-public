@@ -1,0 +1,94 @@
+{
+  "task_version": "mixed-device-v3",
+  "evaluation": {
+    "gpt-6.2-astra": {
+      "rollouts_reviewed": 6,
+      "cases_reviewed": 12,
+      "total_checks_with_loss": 12,
+      "checks_with_submitted_decision": 12,
+      "by_rubric_check": {
+        "diag_compression": 2,
+        "diag_scale": 1,
+        "diagnosis": 2,
+        "fix_gap": 7
+      },
+      "primary_case_taxonomy": [
+        {
+          "path": [
+            "Diagnosis",
+            "Change magnitude",
+            "Compression estimate"
+          ],
+          "cases": 1
+        },
+        {
+          "path": [
+            "Diagnosis",
+            "Change magnitude",
+            "Drive scale estimate"
+          ],
+          "cases": 1
+        },
+        {
+          "path": [
+            "Full credit"
+          ],
+          "cases": 5
+        },
+        {
+          "path": [
+            "Repair",
+            "Pulse recovery",
+            "Insufficient held-out recovery"
+          ],
+          "cases": 5
+        }
+      ]
+    },
+    "gpt-6.2-sol": {
+      "rollouts_reviewed": 6,
+      "cases_reviewed": 12,
+      "total_checks_with_loss": 11,
+      "checks_with_submitted_decision": 11,
+      "by_rubric_check": {
+        "change_call": 1,
+        "diag_scale": 1,
+        "diagnosis": 1,
+        "fix_gap": 7,
+        "no_harm": 1
+      },
+      "primary_case_taxonomy": [
+        {
+          "path": [
+            "Diagnosis",
+            "Change detection",
+            "Missed change or false alarm"
+          ],
+          "cases": 1
+        },
+        {
+          "path": [
+            "Diagnosis",
+            "Change magnitude",
+            "Drive scale estimate"
+          ],
+          "cases": 1
+        },
+        {
+          "path": [
+            "Full credit"
+          ],
+          "cases": 4
+        },
+        {
+          "path": [
+            "Repair",
+            "Pulse recovery",
+            "Insufficient held-out recovery"
+          ],
+          "cases": 6
+        }
+      ]
+    }
+  }
+}
