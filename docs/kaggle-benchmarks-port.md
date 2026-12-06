@@ -33,9 +33,9 @@ Each task uses its own rubric and synthetic case set. We verified the model-faci
 | Gemini 3.8 Flash | 37.0% | 49.2% |
 | Gemini 4 Hydrogen | 12.5% | 42.3% |
 | Gemma 4 26B A4B | 0.0% | 10.6% |
-| Gemma 4 31B | 6.5% | — |
+| Gemma 4 31B | 6.5% | 0.0% |
 
-The table covers 29 verified model and task pairs and 464 reviewed cases. A dash marks a pair awaiting a verified score. Each percentage averages scores across 16 held-out cases in the relevant version 2 task. All models received the same inputs within each environment. Invalid submissions receive zero credit. The local Codex follow-up uses separate task versions.
+The table covers 30 verified model and task pairs and 480 reviewed cases. Each percentage averages scores across 16 held-out cases in the relevant version 2 task. All models received the same inputs within each environment. Invalid submissions receive zero credit. The local Codex follow-up uses separate task versions.
 
 ## Original error-correction port plan (November 8, 2026)
 
