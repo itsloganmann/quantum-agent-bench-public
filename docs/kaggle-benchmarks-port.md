@@ -25,9 +25,12 @@ Each task uses its own rubric and synthetic case set. We verified the model-faci
 | GPT-5.6 Luna | 0.0% | 9.2% |
 | GPT-5.4 mini | 0.0% | 0.0% |
 | GPT-5.4 nano | 6.3% | 0.0% |
+| gpt-oss-120b | 6.3% | 4.5% |
+| Claude Haiku 4.5 | 0.0% | 0.0% |
 | Claude Haiku 5.5 | 0.0% | 0.0% |
 | Claude Opus 5.5 | 0.0% | 0.0% |
 | Gemini 3 Flash Preview | 2.5% | 57.7% |
+| Gemini 3.1 Flash-Lite Preview | 0.0% | 7.8% |
 | Gemini 3.5 Flash-Lite | 50.0% | 4.0% |
 | Gemini 3.6 Flash | 0.3% | 60.5% |
 | Gemini 3.8 Flash | 37.0% | 49.2% |
@@ -35,7 +38,7 @@ Each task uses its own rubric and synthetic case set. We verified the model-faci
 | Gemma 4 26B A4B | 0.0% | 10.6% |
 | Gemma 4 31B | 6.5% | 0.0% |
 
-The table covers 30 verified model and task pairs and 480 reviewed cases. Each percentage averages scores across 16 held-out cases in the relevant version 2 task. All models received the same inputs within each environment. Invalid submissions receive zero credit. The local Codex follow-up uses separate task versions.
+The table covers 36 verified model and task pairs and 576 reviewed cases. Each percentage averages scores across 16 held-out cases in the relevant version 2 task. All models received the same inputs within each environment. Invalid submissions receive zero credit. The local Codex follow-up uses separate task versions.
 
 ## Original error-correction port plan (November 8, 2026)
 
