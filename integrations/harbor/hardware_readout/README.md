@@ -52,3 +52,13 @@ A second run on the physical Garnet processor produced 8,192 shots, created usin
 The two rollouts yielded 12 probability checks with lost credit. Each check was linked to the corresponding probability in the submitted answer. The measured pattern overlap accounted for most of the loss in both rollouts. Multiple preparations can give the same pattern. The records establish the submitted probabilities and their scores. [Scoring code](discordant/verify.py)
 
 To export, the operator provides a sealed directory with calibration counts, grading counts, and their hashes. Each split must have at least 20 discordant shots per preparation. Only calibration counts go in the agent image. Harbor 0.27.0 replayed the calibration lookup and an empty submission with zero exceptions. [Harbor export script](discordant/pack.py)
+
+## Readout of overlapping physical preparations
+
+Two different pulses prepared partially overlapping quantum states on one qubit of the real IQM Garnet chip. The labels describe which circuit ran. Each circuit measured the qubit three times. In the ideal circuit, the two pulses give a first-read 1 with probabilities of 33% and 67%. The two settings swap which label goes with which pulse. The model learns the label for each read pattern from calibration counts. The grader checks balanced accuracy on separate shots.
+
+One fresh job created using IQM Resonance provided 4,096 calibration shots and 4,096 test shots. GPT-6.2 Astra scored **65.7%** and GPT-6.2 Sol scored **65.7%**. A single constant label would score 50.0%. The best choice on the observed test patterns would score 65.8%.
+
+The two pulse states can give the same readings. That overlap contributes to the lost credit even when the model picks the most frequent label. The score includes all observed read patterns.
+
+[Task](weak_preparation/task/instruction.md) · [Native circuits](weak_preparation/circuits.py) · [Verifier](weak_preparation/verify.py) · [Results](weak_preparation/results.json)

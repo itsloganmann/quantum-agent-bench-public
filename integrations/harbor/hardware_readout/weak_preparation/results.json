@@ -1,0 +1,44 @@
+{
+  "task": "hardware-readout-weak-preparation-v3",
+  "reasoning_effort": "high",
+  "evaluation_shots": 4096,
+  "calibration_shots": 4096,
+  "score": "mean accuracy across the two settings and two preparation labels",
+  "target_range": [
+    0.6,
+    0.7
+  ],
+  "models": {
+    "gpt-6.2-astra": {
+      "score": 0.657470703125,
+      "valid_submission": true,
+      "cases_reviewed": 16,
+      "checks_with_loss": 16,
+      "linked_to_submission": 16,
+      "earlier_exposed_evidence": 0,
+      "loss_components": {
+        "observed_overlap": 0.341796875,
+        "above_empirical_minimum": 0.000732421875
+      }
+    },
+    "gpt-6.2-sol": {
+      "score": 0.657470703125,
+      "valid_submission": true,
+      "cases_reviewed": 16,
+      "checks_with_loss": 16,
+      "linked_to_submission": 16,
+      "earlier_exposed_evidence": 0,
+      "loss_components": {
+        "observed_overlap": 0.341796875,
+        "above_empirical_minimum": 0.000732421875
+      }
+    }
+  },
+  "both_in_target_band": true,
+  "baselines": {
+    "constant_output": 0.5,
+    "first_read_without_setting": 0.505615234375,
+    "calibration_lookup": 0.657470703125
+  },
+  "empirical_pattern_limit": 0.658203125
+}

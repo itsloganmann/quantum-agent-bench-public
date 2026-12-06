@@ -18,6 +18,17 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 | Error correction | 15 | Diagnoses a change in a Stim circuit and writes a decoder that predicts logical errors from new detector measurements. |
 | Readout | 15 | Uses measurements from known qubit states to diagnose readout drift and improve how readings are assigned to 0 or 1. |
 
+## Hardware and showcase calibration
+
+Both frontier models ran all 51 tasks at high reasoning effort. Every task has equal weight. The hardware task and all five showcase tasks met the 60–70% target for both models. The table uses the published 15-task control-pulse scores.
+
+| Model | 51-task mean | Physical hardware | Control pulses |
+| --- | ---: | ---: | ---: |
+| GPT-6.2 Astra | 64.1% | 65.7% | 70.5% |
+| GPT-6.2 Sol | 63.0% | 65.7% | 67.8% |
+
+[Physical task](integrations/harbor/hardware_readout/README.md#readout-of-overlapping-physical-preparations) · [Showcase task scores](integrations/harbor/followup/band/README.md) · [Versioned scores and coverage](data/audits/benchmark-physical-band-51.json)
+
 ## Showcase calibration update
 
 All five revised showcase tasks scored between 66.0% and 66.8% on both GPT-6.2 Astra and GPT-6.2 Sol at high reasoning effort. [Latest task versions and scores](integrations/harbor/followup/band/README.md)
