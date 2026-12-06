@@ -22,6 +22,7 @@ Each task uses its own rubric and synthetic case set. We verified the model-faci
 | GPT-6.2 Astra | 49.9% | 0.0% |
 | GPT-6.2 Sol | 14.4% | 0.0% |
 | GPT-6 Luna | 1.8% | 13.0% |
+| GPT-5.6 Sol | 20.7% | 6.3% |
 | GPT-5.6 Luna | 0.0% | 9.2% |
 | GPT-5.4 mini | 0.0% | 0.0% |
 | GPT-5.4 nano | 6.3% | 0.0% |
@@ -35,10 +36,11 @@ Each task uses its own rubric and synthetic case set. We verified the model-faci
 | Gemini 3.6 Flash | 0.3% | 60.5% |
 | Gemini 3.8 Flash | 37.0% | 49.2% |
 | Gemini 4 Hydrogen | 12.5% | 42.3% |
+| Gemini 4 Argon | 2.5% | 0.9% |
 | Gemma 4 26B A4B | 0.0% | 10.6% |
 | Gemma 4 31B | 6.5% | 0.0% |
 
-The table covers 36 verified model and task pairs and 576 reviewed cases. Each percentage averages scores across 16 held-out cases in the relevant version 2 task. All models received the same inputs within each environment. Invalid submissions receive zero credit. The local Codex follow-up uses separate task versions.
+The table covers 40 verified model and task pairs and 640 reviewed cases. Each percentage averages scores across 16 held-out cases in the relevant version 2 task. All models received the same inputs within each environment. Invalid submissions receive zero credit. The local Codex follow-up uses separate task versions.
 
 ## Original error-correction port plan (November 8, 2026)
 
