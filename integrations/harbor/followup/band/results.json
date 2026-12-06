@@ -1,0 +1,55 @@
+{
+  "target_range": [
+    0.6,
+    0.7
+  ],
+  "reasoning_effort": "high",
+  "evaluation_rollouts": 10,
+  "case_reviews": 192,
+  "checks_linked_to_submissions": 192,
+  "earlier_trace_links": 0,
+  "native_harbor_version": "0.27.0",
+  "native_errors": 0,
+  "tasks": {
+    "pulse-budget-v4": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.668060302734375,
+        "gpt-6.2-sol": 0.668060302734375
+      },
+      "best_observed_result": 0.6680603027,
+      "case_reviews_per_rollout": 16
+    },
+    "detector-transfer-v4": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.659883035210787,
+        "gpt-6.2-sol": 0.659883035210787
+      },
+      "best_observed_result": 0.6598830352,
+      "case_reviews_per_rollout": 32
+    },
+    "readout-window-v3": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.6684341430664062,
+        "gpt-6.2-sol": 0.6684341430664062
+      },
+      "best_observed_result": 0.6706466675,
+      "case_reviews_per_rollout": 16
+    },
+    "pulse-retune-v4": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.6668548583984375,
+        "gpt-6.2-sol": 0.6668548583984375
+      },
+      "best_observed_result": 0.6668548584,
+      "case_reviews_per_rollout": 16
+    },
+    "pqc-migration-v5": {
+      "model_scores": {
+        "gpt-6.2-astra": 0.6657867431640625,
+        "gpt-6.2-sol": 0.6657867431640625
+      },
+      "best_observed_result": 0.6657867432,
+      "case_reviews_per_rollout": 16
+    }
+  }
+}

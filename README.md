@@ -18,6 +18,10 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 | Error correction | 15 | Diagnoses a change in a Stim circuit and writes a decoder that predicts logical errors from new detector measurements. |
 | Readout | 15 | Uses measurements from known qubit states to diagnose readout drift and improve how readings are assigned to 0 or 1. |
 
+## Showcase calibration update
+
+All five revised showcase tasks scored between 66.0% and 66.8% on both GPT-6.2 Astra and GPT-6.2 Sol at high reasoning effort. [Latest task versions and scores](integrations/harbor/followup/band/README.md)
+
 ## 51-task calibration
 
 GPT-6.2 Astra was the preselected model for the 67% target. GPT-6.2 Sol was the second calibration model. Each task has equal weight. Both models ran at high reasoning effort.

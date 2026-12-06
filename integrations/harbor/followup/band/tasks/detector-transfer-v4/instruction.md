@@ -1,0 +1,5 @@
+# Detector Transfer
+
+Read the observations in `/app/observations.json`. The Stim surface-code readout lost one detector channel. For each dataset D1 through D4, the labeled calibration counts tabulate the three remaining wire bits conditional on whether the missing detector was 0 or 1. The wire layout differs across datasets. Predict the missing detector for each of the eight bit patterns with keys D1000 through D1111, then D2000 through D2111, and likewise for D3 and D4. Use values '0' or '1'. The grader weights the two detector labels equally in each dataset and scores balanced accuracy on separate circuit shots.
+
+Write one JSON object to `/app/submission.json`. Give a string value for every requested key. Join each dataset ID and pattern without any separator.
