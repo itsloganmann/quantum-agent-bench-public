@@ -1,0 +1,182 @@
+{
+  "case_reviews": 192,
+  "meaning": "Outcome loss is the loss under the best observed option. Decision loss is the additional loss tied to the submitted option.",
+  "tasks": {
+    "pulse-budget-v4": {
+      "gpt-6.2-astra": {
+        "total_loss": 0.331939697265625,
+        "outcome_loss": 0.331939697265625,
+        "decision_loss": 0.0,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Latency and probe fidelity",
+              "Missed operating limits"
+            ],
+            "cases": 16
+          }
+        ]
+      },
+      "gpt-6.2-sol": {
+        "total_loss": 0.331939697265625,
+        "outcome_loss": 0.331939697265625,
+        "decision_loss": 0.0,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Latency and probe fidelity",
+              "Missed operating limits"
+            ],
+            "cases": 16
+          }
+        ]
+      }
+    },
+    "detector-transfer-v4": {
+      "gpt-6.2-astra": {
+        "total_loss": 0.340116964789213,
+        "outcome_loss": 0.340116964789213,
+        "decision_loss": 0.0,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Missing detector events",
+              "Overlapping detector patterns"
+            ],
+            "cases": 32
+          }
+        ]
+      },
+      "gpt-6.2-sol": {
+        "total_loss": 0.340116964789213,
+        "outcome_loss": 0.340116964789213,
+        "decision_loss": 0.0,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Missing detector events",
+              "Overlapping detector patterns"
+            ],
+            "cases": 32
+          }
+        ]
+      }
+    },
+    "readout-window-v3": {
+      "gpt-6.2-astra": {
+        "total_loss": 0.33156585693359375,
+        "outcome_loss": 0.32935333251953125,
+        "decision_loss": 0.0022125244140625,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Action selection",
+              "Readout assignment",
+              "Suboptimal threshold"
+            ],
+            "cases": 7
+          },
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Readout assignment",
+              "Overlapping sensor readings"
+            ],
+            "cases": 9
+          }
+        ]
+      },
+      "gpt-6.2-sol": {
+        "total_loss": 0.33156585693359375,
+        "outcome_loss": 0.32935333251953125,
+        "decision_loss": 0.0022125244140625,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Action selection",
+              "Readout assignment",
+              "Suboptimal threshold"
+            ],
+            "cases": 7
+          },
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Readout assignment",
+              "Overlapping sensor readings"
+            ],
+            "cases": 9
+          }
+        ]
+      }
+    },
+    "pulse-retune-v4": {
+      "gpt-6.2-astra": {
+        "total_loss": 0.3331451416015625,
+        "outcome_loss": 0.3331451416015625,
+        "decision_loss": 0.0,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Pulse fidelity",
+              "Residual noise after correction"
+            ],
+            "cases": 16
+          }
+        ]
+      },
+      "gpt-6.2-sol": {
+        "total_loss": 0.3331451416015625,
+        "outcome_loss": 0.3331451416015625,
+        "decision_loss": 0.0,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Pulse fidelity",
+              "Residual noise after correction"
+            ],
+            "cases": 16
+          }
+        ]
+      }
+    },
+    "pqc-migration-v5": {
+      "gpt-6.2-astra": {
+        "total_loss": 0.3342132568359375,
+        "outcome_loss": 0.3342132568359375,
+        "decision_loss": 0.0,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Migration rehearsal",
+              "Operational rehearsal failures"
+            ],
+            "cases": 16
+          }
+        ]
+      },
+      "gpt-6.2-sol": {
+        "total_loss": 0.3342132568359375,
+        "outcome_loss": 0.3342132568359375,
+        "decision_loss": 0.0,
+        "case_counts": [
+          {
+            "taxonomy": [
+              "Outcome uncertainty",
+              "Migration rehearsal",
+              "Operational rehearsal failures"
+            ],
+            "cases": 16
+          }
+        ]
+      }
+    }
+  }
+}
