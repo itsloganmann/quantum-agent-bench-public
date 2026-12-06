@@ -1,0 +1,80 @@
+{
+  "basis": "Every scored check was reviewed against the submitted decision and exposed trajectory.",
+  "taxonomy_order": [
+    "L1 source",
+    "L2 failure category",
+    "L3 observed outcome or decision"
+  ],
+  "counts_by_model": {
+    "gpt-6.2-astra": {
+      "rollouts": 18,
+      "windows_reviewed": 144,
+      "checks_with_losses": 144,
+      "checks_linked_to_submission": 144,
+      "outcomes_failed_with_best_observed_policy": 496059,
+      "additional_failed_outcomes": 4189,
+      "outcomes": 1900544,
+      "taxonomy_counts": [
+        {
+          "levels": [
+            "Held-out performance",
+            "Operating variability",
+            "Errors under best available policy"
+          ],
+          "windows": 118
+        },
+        {
+          "levels": [
+            "Repair",
+            "Policy selection",
+            "Changed an adequate nominal setting"
+          ],
+          "windows": 1
+        },
+        {
+          "levels": [
+            "Repair",
+            "Policy selection",
+            "Selected a lower-scoring setting"
+          ],
+          "windows": 25
+        }
+      ]
+    },
+    "gpt-6.2-sol": {
+      "rollouts": 18,
+      "windows_reviewed": 144,
+      "checks_with_losses": 144,
+      "checks_linked_to_submission": 144,
+      "outcomes_failed_with_best_observed_policy": 496059,
+      "additional_failed_outcomes": 4913,
+      "outcomes": 1900544,
+      "taxonomy_counts": [
+        {
+          "levels": [
+            "Held-out performance",
+            "Operating variability",
+            "Errors under best available policy"
+          ],
+          "windows": 117
+        },
+        {
+          "levels": [
+            "Repair",
+            "Policy selection",
+            "Changed an adequate nominal setting"
+          ],
+          "windows": 2
+        },
+        {
+          "levels": [
+            "Repair",
+            "Policy selection",
+            "Selected a lower-scoring setting"
+          ],
+          "windows": 25
+        }
+      ]
+    }
+  }
+}

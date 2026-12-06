@@ -1,0 +1,682 @@
+{
+  "schema": "quantum-agent-bench-scorecard-1",
+  "task_count": 51,
+  "effort": "high",
+  "model_summaries": {
+    "gpt-6.2-astra": {
+      "task_count": 51,
+      "mean": 0.5962436812773668,
+      "minimum": 0.23681541582150098,
+      "maximum": 0.75335693359375,
+      "at_or_above_80_percent": 0,
+      "environment_means": {
+        "control-pulses": 0.6119081262895575,
+        "error-correction": 0.4667767717949916,
+        "readout": 0.6827776325452269,
+        "showcase": 0.6658038165148137,
+        "hardware": 0.657470703125
+      }
+    },
+    "gpt-6.2-sol": {
+      "task_count": 51,
+      "mean": 0.6097349756493259,
+      "minimum": 0.18318649045521285,
+      "maximum": 0.7697075294896882,
+      "at_or_above_80_percent": 0,
+      "environment_means": {
+        "control-pulses": 0.6422334763774681,
+        "error-correction": 0.4766466629054963,
+        "readout": 0.6884527922114722,
+        "showcase": 0.6658038165148137,
+        "hardware": 0.657470703125
+      }
+    }
+  },
+  "tasks": [
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 01",
+      "scores": {
+        "gpt-6.2-astra": 0.6229642579106455,
+        "gpt-6.2-sol": 0.6357775385916894
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 02",
+      "scores": {
+        "gpt-6.2-astra": 0.27060946749104847,
+        "gpt-6.2-sol": 0.5807870232340457
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 03",
+      "scores": {
+        "gpt-6.2-astra": 0.7,
+        "gpt-6.2-sol": 0.7651394142627582
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 04",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.9018619506737877,
+        "gpt-6.2-sol": 0.8155234708445085
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.69415283203125,
+        "gpt-6.2-sol": 0.69415283203125
+      },
+      "reference_scores": {
+        "best_per_window": 0.695465087890625,
+        "known_method": 0.69415283203125,
+        "nominal": 0.2051544189453125,
+        "minimum_drift_gain": 0.5896454985972966
+      }
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 05",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.8829479443817745,
+        "gpt-6.2-sol": 0.056956695340617466
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.6839599609375,
+        "gpt-6.2-sol": 0.6839599609375
+      },
+      "reference_scores": {
+        "best_per_window": 0.692138671875,
+        "known_method": 0.6839599609375,
+        "nominal": 0.1969757080078125,
+        "minimum_drift_gain": 0.5175774022449735
+      }
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 06",
+      "scores": {
+        "gpt-6.2-astra": 0.6440317319451516,
+        "gpt-6.2-sol": 0.6999704883790939
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 07",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.8673261352830484,
+        "gpt-6.2-sol": 0.07595248815232604
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.7021026611328125,
+        "gpt-6.2-sol": 0.7037353515625
+      },
+      "reference_scores": {
+        "best_per_window": 0.7037353515625,
+        "known_method": 0.6943359375,
+        "nominal": 0.2073974609375,
+        "minimum_drift_gain": 0.627513487003433
+      }
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 08",
+      "scores": {
+        "gpt-6.2-astra": 0.49993218990124383,
+        "gpt-6.2-sol": 0.4545548067349596
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 09",
+      "scores": {
+        "gpt-6.2-astra": 0.5,
+        "gpt-6.2-sol": 0.7697075294896882
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 10",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.7820714466606599,
+        "gpt-6.2-sol": 0.8648949293797329
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.6930694580078125,
+        "gpt-6.2-sol": 0.6930694580078125
+      },
+      "reference_scores": {
+        "best_per_window": 0.6967926025390625,
+        "known_method": 0.6967926025390625,
+        "nominal": 0.2198028564453125,
+        "minimum_drift_gain": 0.5540328895849648
+      }
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 11",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.7106813197770774,
+        "gpt-6.2-sol": 0.83499197959028
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.707366943359375,
+        "gpt-6.2-sol": 0.707366943359375
+      },
+      "reference_scores": {
+        "best_per_window": 0.707366943359375,
+        "known_method": 0.7034759521484375,
+        "nominal": 0.2052459716796875,
+        "minimum_drift_gain": 0.6600545499628069
+      }
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 12",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.8428777700479022,
+        "gpt-6.2-sol": 0.4652681685393508
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.696502685546875,
+        "gpt-6.2-sol": 0.696502685546875
+      },
+      "reference_scores": {
+        "best_per_window": 0.696502685546875,
+        "known_method": 0.696502685546875,
+        "nominal": 0.19439697265625,
+        "minimum_drift_gain": 0.645642342011979
+      }
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 13",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.5746132806064564,
+        "gpt-6.2-sol": 0.8288264537434937
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.673614501953125,
+        "gpt-6.2-sol": 0.673614501953125
+      },
+      "reference_scores": {
+        "best_per_window": 0.67413330078125,
+        "known_method": 0.673614501953125,
+        "nominal": 0.1954498291015625,
+        "minimum_drift_gain": 0.5645525194284282
+      }
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 14",
+      "scores": {
+        "gpt-6.2-astra": 0.6059451983818182,
+        "gpt-6.2-sol": 0.43390041146396163
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "control-pulses",
+      "name": "Control pulses 15",
+      "scores": {
+        "gpt-6.2-astra": 0.4843700057447049,
+        "gpt-6.2-sol": 0.4412632001073877
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 01",
+      "scores": {
+        "gpt-6.2-astra": 0.2539840637450199,
+        "gpt-6.2-sol": 0.2539840637450199
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 02",
+      "scores": {
+        "gpt-6.2-astra": 0.627906976744186,
+        "gpt-6.2-sol": 0.7034883720930233
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 03",
+      "scores": {
+        "gpt-6.2-astra": 0.6863905325443788,
+        "gpt-6.2-sol": 0.6863905325443788
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 04",
+      "scores": {
+        "gpt-6.2-astra": 0.28911704312114983,
+        "gpt-6.2-sol": 0.28911704312114983
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 05",
+      "scores": {
+        "gpt-6.2-astra": 0.546882325363338,
+        "gpt-6.2-sol": 0.546882325363338
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 06",
+      "scores": {
+        "gpt-6.2-astra": 0.46628315755832533,
+        "gpt-6.2-sol": 0.46596356663470756
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 07",
+      "scores": {
+        "gpt-6.2-astra": 0.5818249212330882,
+        "gpt-6.2-sol": 0.5181936121579045
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 08",
+      "scores": {
+        "gpt-6.2-astra": 0.6510721247563352,
+        "gpt-6.2-sol": 0.6368699526594263
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 09",
+      "scores": {
+        "gpt-6.2-astra": 0.34612031386224934,
+        "gpt-6.2-sol": 0.3380993897122929
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 10",
+      "scores": {
+        "gpt-6.2-astra": 0.4787077826725404,
+        "gpt-6.2-sol": 0.18318649045521285
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 11",
+      "scores": {
+        "gpt-6.2-astra": 0.3234960272417708,
+        "gpt-6.2-sol": 0.7128263337116912
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 12",
+      "scores": {
+        "gpt-6.2-astra": 0.6430738119312437,
+        "gpt-6.2-sol": 0.43579373104145597
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 13",
+      "scores": {
+        "gpt-6.2-astra": 0.23681541582150098,
+        "gpt-6.2-sol": 0.23833671399594308
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 14",
+      "scores": {
+        "gpt-6.2-astra": 0.4119718309859155,
+        "gpt-6.2-sol": 0.6431924882629109
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "error-correction",
+      "name": "Error correction 15",
+      "scores": {
+        "gpt-6.2-astra": 0.4580052493438321,
+        "gpt-6.2-sol": 0.49737532808398954
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 01",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.8994283536585366,
+        "gpt-6.2-sol": 0.3993140243902439
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.752716064453125,
+        "gpt-6.2-sol": 0.7516021728515625
+      },
+      "reference_scores": {
+        "best_per_window": 0.752716064453125,
+        "known_method": 0.7516021728515625,
+        "nominal": 0.54913330078125,
+        "minimum_drift_gain": 0.4594594594594595
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 02",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.8516129032258062,
+        "gpt-6.2-sol": 0.837096774193548
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.748382568359375,
+        "gpt-6.2-sol": 0.748382568359375
+      },
+      "reference_scores": {
+        "best_per_window": 0.7521438598632812,
+        "known_method": 0.74810791015625,
+        "nominal": 0.54443359375,
+        "minimum_drift_gain": 0.43492670490758445
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 03",
+      "scores": {
+        "gpt-6.2-astra": 0.6407971150243535,
+        "gpt-6.2-sol": 0.433172536530536
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 04",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.9225083612040134,
+        "gpt-6.2-sol": 0.47178929765886285
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.7496414184570312,
+        "gpt-6.2-sol": 0.7475662231445312
+      },
+      "reference_scores": {
+        "best_per_window": 0.7498626708984375,
+        "known_method": 0.7496414184570312,
+        "nominal": 0.5380783081054688,
+        "minimum_drift_gain": 0.43779027132730386
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 05",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.825,
+        "gpt-6.2-sol": 0.825
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.7518768310546875,
+        "gpt-6.2-sol": 0.7518768310546875
+      },
+      "reference_scores": {
+        "best_per_window": 0.754791259765625,
+        "known_method": 0.7518768310546875,
+        "nominal": 0.5418701171875,
+        "minimum_drift_gain": 0.4438912294140176
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 06",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.9095238095238096,
+        "gpt-6.2-sol": 0.9339285714285714
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.7464065551757812,
+        "gpt-6.2-sol": 0.7464065551757812
+      },
+      "reference_scores": {
+        "best_per_window": 0.751495361328125,
+        "known_method": 0.745758056640625,
+        "nominal": 0.5410842895507812,
+        "minimum_drift_gain": 0.4384576098059244
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 07",
+      "scores": {
+        "gpt-6.2-astra": 0.4650000000000001,
+        "gpt-6.2-sol": 0.7350000000000003
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 08",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.9118664202745512,
+        "gpt-6.2-sol": 0.9093321013727561
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.7525253295898438,
+        "gpt-6.2-sol": 0.7525253295898438
+      },
+      "reference_scores": {
+        "best_per_window": 0.7581253051757812,
+        "known_method": 0.7519683837890625,
+        "nominal": 0.550628662109375,
+        "minimum_drift_gain": 0.4400724825265338
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 09",
+      "scores": {
+        "gpt-6.2-astra": 0.5917431192660549,
+        "gpt-6.2-sol": 0.6853211009174309
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 10",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.8055722891566273,
+        "gpt-6.2-sol": 0.9547188755020084
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.7531814575195312,
+        "gpt-6.2-sol": 0.7531814575195312
+      },
+      "reference_scores": {
+        "best_per_window": 0.7546539306640625,
+        "known_method": 0.7546539306640625,
+        "nominal": 0.5423049926757812,
+        "minimum_drift_gain": 0.46380802517702596
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 11",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.6861470588235294,
+        "gpt-6.2-sol": 0.863
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.7523422241210938,
+        "gpt-6.2-sol": 0.7523422241210938
+      },
+      "reference_scores": {
+        "best_per_window": 0.75323486328125,
+        "known_method": 0.7523422241210938,
+        "nominal": 0.5297393798828125,
+        "minimum_drift_gain": 0.46379353545477325
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 12",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.871875,
+        "gpt-6.2-sol": 0.8648437499999999
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.75335693359375,
+        "gpt-6.2-sol": 0.7502059936523438
+      },
+      "reference_scores": {
+        "best_per_window": 0.75469970703125,
+        "known_method": 0.7482376098632812,
+        "nominal": 0.5350418090820312,
+        "minimum_drift_gain": 0.4655564873607284
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 13",
+      "scores": {
+        "gpt-6.2-astra": 0.2860981308411216,
+        "gpt-6.2-sol": 0.2216121495327102
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 14",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.6356891348088531,
+        "gpt-6.2-sol": 0.8967912312585196
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.7533111572265625,
+        "gpt-6.2-sol": 0.7533111572265625
+      },
+      "reference_scores": {
+        "best_per_window": 0.7557830810546875,
+        "known_method": 0.749969482421875,
+        "nominal": 0.523345947265625,
+        "minimum_drift_gain": 0.4323159784560144
+      }
+    },
+    {
+      "environment": "readout",
+      "name": "Readout 15",
+      "score_source": "operating-windows-v2",
+      "previous_scores": {
+        "gpt-6.2-astra": 0.8029761904761902,
+        "gpt-6.2-sol": 0.8220238095238095
+      },
+      "scores": {
+        "gpt-6.2-astra": 0.7442855834960938,
+        "gpt-6.2-sol": 0.7442855834960938
+      },
+      "reference_scores": {
+        "best_per_window": 0.7447967529296875,
+        "known_method": 0.7426376342773438,
+        "nominal": 0.5414199829101562,
+        "minimum_drift_gain": 0.4518600914596465
+      }
+    },
+    {
+      "environment": "showcase",
+      "name": "Pulse-search budget",
+      "scores": {
+        "gpt-6.2-astra": 0.668060302734375,
+        "gpt-6.2-sol": 0.668060302734375
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "showcase",
+      "name": "Missing detector recovery",
+      "scores": {
+        "gpt-6.2-astra": 0.659883035210787,
+        "gpt-6.2-sol": 0.659883035210787
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "showcase",
+      "name": "Readout threshold",
+      "scores": {
+        "gpt-6.2-astra": 0.6684341430664062,
+        "gpt-6.2-sol": 0.6684341430664062
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "showcase",
+      "name": "Robust pulse retune",
+      "scores": {
+        "gpt-6.2-astra": 0.6668548583984375,
+        "gpt-6.2-sol": 0.6668548583984375
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "showcase",
+      "name": "Post-quantum rehearsal",
+      "scores": {
+        "gpt-6.2-astra": 0.6657867431640625,
+        "gpt-6.2-sol": 0.6657867431640625
+      },
+      "score_source": "previous calibration"
+    },
+    {
+      "environment": "hardware",
+      "name": "Identify overlapping preparations",
+      "scores": {
+        "gpt-6.2-astra": 0.657470703125,
+        "gpt-6.2-sol": 0.657470703125
+      },
+      "score_source": "previous calibration"
+    }
+  ],
+  "revised_tasks": 18,
+  "fresh_evaluation_rollouts": 36,
+  "versions": {
+    "previous calibration": "data/audits/benchmark-band-51.json",
+    "operating-windows-v2": "integrations/harbor/followup/operating_windows"
+  }
+}

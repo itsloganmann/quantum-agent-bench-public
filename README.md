@@ -20,18 +20,22 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 
 ## Current calibration
 
-Both frontier models ran all 51 tasks at high reasoning effort. Every task has equal weight. The hardware task and all five showcase tasks met the 60–70% target for both models. The main control-pulse environment includes 15 tasks, with fresh scores on the six revised tasks.
+GPT-6.2 Astra and GPT-6.2 Sol each scored below 80.0% on all 51 tasks at high reasoning effort. Each task has equal weight.
 
-| Model | 51-task mean | Physical hardware | Control pulses, prior | Control pulses, revised |
-| --- | ---: | ---: | ---: | ---: |
-| GPT-6.2 Astra | 62.7% | 65.7% | 70.5% | 65.9% |
-| GPT-6.2 Sol | 60.2% | 65.7% | 67.8% | 58.2% |
+| Model | Total tasks | Mean score | Highest task score | Control pulses | Readout | Error correction | Showcase | Physical hardware |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-6.2 Astra | 51 | 59.6% | 75.3% | 61.2% | 68.3% | 46.7% | 66.6% | 65.7% |
+| GPT-6.2 Sol | 51 | 61.0% | 77.0% | 64.2% | 68.8% | 47.7% | 66.6% | 65.7% |
 
-[Physical task](integrations/harbor/hardware_readout/README.md#readout-of-overlapping-physical-preparations) · [Showcase task scores](integrations/harbor/followup/band/README.md) · [Versioned scores and coverage](data/audits/benchmark-band-51.json) · [Control-pulse failure analysis](data/audits/control-pulse-band-failures.json)
+The 51 tasks include 15 control-pulse, 15 readout, 15 error-correction, five showcase, and one physical-hardware task. The seven revised control-pulse tasks score the fraction of simulated gates that meet a fidelity threshold. The eleven revised readout tasks score how often a rule assigns the correct prepared state on new measurements. These 18 task versions have separate scores from their predecessors.
 
-Earlier scorecards: [previous calibration](data/audits/benchmark-calibration-51.json) · [hardware and showcase update](data/audits/benchmark-physical-band-51.json).
+The revised tasks account for 36 evaluation rollouts. Every rollout was scored and reviewed, with 288 of 288 checks that lost credit linked to the submitted choice. The report separates failures observed under the best available policy from additional failures due to the chosen policy.
 
-## Showcase calibration update
+[All 51 task scores](data/audits/benchmark-operating-windows-51.json) · [PNG scorecard](docs/quantum-agent-bench-51-scores.png) · [Failure analysis](data/audits/operating-window-failures.json) · [Task design and Harbor runner](integrations/harbor/followup/operating_windows/README.md)
+
+Earlier results: [prior 51-task calibration](data/audits/benchmark-band-51.json) · [previous control-pulse review](data/audits/control-pulse-band-failures.json).
+
+## Earlier showcase calibration
 
 All five revised showcase tasks scored between 66.0% and 66.8% on both GPT-6.2 Astra and GPT-6.2 Sol at high reasoning effort. [Latest task versions and scores](integrations/harbor/followup/band/README.md)
 
@@ -48,7 +52,7 @@ The revision uses fresh evaluations for seven tasks. One control-pulse task now 
 
 All 14 new rollouts were scored and reviewed. Reviewers linked 69 of 69 checks that lost credit to the submitted decision. [Versioned scores, coverage, and failure counts](data/audits/benchmark-calibration-51.json)
 
-## Main benchmark scores
+## Original 45-task results
 
 All **495 rollouts** on the 45 tasks were scored and reviewed, one rollout per task for each of 11 Codex model settings at high reasoning effort. Control-pulse and readout scores are mean rubric percentages on held-out measurements. Error correction reports the mean percentage of nominal logical errors avoided, with negative improvements counted as zero. Its joint pass rate is the percentage of tasks that cleared both the diagnosis and repair checks. [Audited results](data/audits/three-environment-results.json) · [Failure analysis](docs/failure-analysis/index.html)
 
@@ -68,7 +72,7 @@ All **495 rollouts** on the 45 tasks were scored and reviewed, one rollout per t
 
 Kaggle-hosted control-pulse and readout runs use separate task versions and scores. [Hosted results](docs/kaggle-benchmarks-port.md#additional-hosted-results-december-2026)
 
-## Five showcase tasks
+## Earlier showcase task versions
 
 The showcase was prepared for Kaggle and Google DeepMind demos in Harbor format. Four simulator tasks each draw on an idea from a different paper in [Anthropic's formal-math release](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/README.md). The fifth asks the agent to plan a post-quantum cryptography migration for a fictional lab.
 
