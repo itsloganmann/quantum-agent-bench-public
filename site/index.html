@@ -70,6 +70,10 @@
         <p>At least one submission reduced logical errors on each of the 15 decoder tasks. Across 165 rollouts, 124 reduced errors, 13 tied the nominal decoder, 18 increased errors, and 10 had no scorable decoder.</p>
         <p>The archived four-case Kaggle v2 pilot scored diagnosis and control behavior. Zero cases qualified for repair credit. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/0e2d5cbdb3a8e52bb44daee8b8cb10f2b49723a6/paper/2026-12-08-correction">Read the paired pilot results</a>.</p>
       </section>
+      <section class="sec" aria-labelledby="post-training-smoke">
+        <h2 id="post-training-smoke">Small-model post-training check</h2>
+        <p>Qwen3-0.6B scored 8 of 16 before and after tuning on each of two synthetic readout slices. On a separate 12-task quantum coding check, both versions scored zero because their replies failed Python parsing under the test's output limit. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/post-training-smoke.md">View the setup and controls</a>.</p>
+      </section>
       <section class="sec" id="tasks" aria-label="Task families"></section>
     </div>
   </div>

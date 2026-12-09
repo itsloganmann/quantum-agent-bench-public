@@ -9,6 +9,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Public replay kit](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) and [source pinned by the paper](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch)
 - [AI Commons disclosed readout replay](docs/ai-commons-readout.md) · Claude Opus 5.5 scored 53.75% on eight public synthetic cases.
 - [Fresh physical readout replay](docs/garnet-replay.md) · two archived model rules scored 67.02% on a fresh IQM Garnet acquisition.
+- [Small-model post-training check](docs/post-training-smoke.md) · a Qwen3-0.6B adapter showed no gain on two synthetic readout slices or a separate quantum coding check.
 
 ## Tasks
 
