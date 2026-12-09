@@ -42,3 +42,23 @@ GPT-6.2 Astra and GPT-6.2 Sol each ran six earlier control-pulse tasks and four 
 At medium effort, Astra scored 80.75% on Readout 07. Its Control pulses 02 and Readout 13 submissions earned zero. The pulse submission recovered no repair or diagnosis credit. On Readout 13, both change calls failed their gate, including one case where the submitted classifier would otherwise have earned partial repair credit.
 
 The review traced 60 rubric checks that lost credit to the submitted response. Fifty-nine had a specific final field, and one could only be tied to the full answer. Each model and effort has one rollout per task.
+
+### Matched low effort
+
+All 20 low-effort grades replayed on those same ten task versions. The comparison keeps the original task weights.
+
+| Task | Astra low | Sol low |
+| --- | ---: | ---: |
+| Control pulses 01 | 0.15% | 62.26% |
+| Control pulses 02 | 0.00% | 26.74% |
+| Control pulses 08 | 49.05% | 51.28% |
+| Control pulses 09 | 50.93% | 21.69% |
+| Control pulses 14 | 39.63% | 16.86% |
+| Control pulses 15 | 47.61% | 44.13% |
+| Readout 03 | 33.18% | 59.28% |
+| Readout 07 | 83.25% | 87.50% |
+| Readout 09 | 53.67% | 15.00% |
+| Readout 13 | 7.50% | 14.79% |
+| Mean | 36.50% | 39.95% |
+
+On Readout 07, Astra scored 83.25% and Sol scored 87.50%, above the difficulty target. Astra also scored zero on Control pulses 02. The review tied all 67 checks that lost credit to the submitted response, including 66 to named final fields. These are single rollouts for each model, task and effort.
