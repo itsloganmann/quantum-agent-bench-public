@@ -16,7 +16,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Codex reasoning-effort comparison](integrations/harbor/followup/operating_windows/README.md#matched-reasoning-efforts) · GPT-6.2 Astra and Sol each scored within about 0.1 percentage point across low, medium, high, extra-high, max and ultra effort on 18 matched tasks. GPT-6.1 Terra and Sol also have matched medium-effort results.
 - [Mixed-device pulse reasoning effort](integrations/harbor/followup/operating_windows/README.md#separate-mixed-device-pulse-comparison) · eight matched low- and medium-effort grades on two other pulse tasks. Astra scored 50.00% at low effort and 87.57% at medium effort on Control pulses 03.
 - [Showcase and Garnet reasoning effort](integrations/harbor/followup/band/README.md#matched-medium-effort) · GPT-6.2 Astra and Sol had identical grades across all six reasoning settings on the five showcase tasks and the original IQM Garnet readout task.
-- [Earlier pulse and readout reasoning effort](docs/codex-51-task-high-effort.md#matched-medium-effort-on-ten-earlier-tasks) · 40 matched low- and medium-effort grades on ten earlier task versions.
+- [Earlier pulse and readout reasoning effort](docs/codex-51-task-high-effort.md#matched-medium-effort-on-ten-earlier-tasks) · 60 matched low-, medium- and extra-high-effort grades on ten earlier task versions.
 - [51-task Codex scorecard](docs/codex-51-task-high-effort.md) · 408 reviewed rollouts across eight models at high reasoning effort. The scorecard shows 403 grades and five unscored attempts.
 
 ## Tasks

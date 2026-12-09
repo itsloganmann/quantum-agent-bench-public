@@ -62,3 +62,26 @@ All 20 low-effort grades replayed on those same ten task versions. The compariso
 | Mean | 36.50% | 39.95% |
 
 On Readout 07, Astra scored 83.25% and Sol scored 87.50%, above the difficulty target. Astra also scored zero on Control pulses 02. The review tied all 67 checks that lost credit to the submitted response, including 66 to named final fields. These are single rollouts for each model, task and effort.
+
+
+### Matched extra-high effort
+
+All 20 extra-high grades replayed from the same ten earlier versions, prompts and graders.
+
+| Task | Astra extra-high | Sol extra-high |
+| --- | ---: | ---: |
+| Control pulses 01 | 65.23% | 19.72% |
+| Control pulses 02 | 98.62% | 26.97% |
+| Control pulses 08 | 48.91% | 45.46% |
+| Control pulses 09 | 77.44% | 79.72% |
+| Control pulses 14 | 75.96% | 59.78% |
+| Control pulses 15 | 84.22% | 47.66% |
+| Readout 03 | 61.86% | 60.99% |
+| Readout 07 | 43.75% | 56.25% |
+| Readout 09 | 76.24% | 76.24% |
+| Readout 13 | 16.83% | 30.29% |
+| Mean | 64.91% | 50.31% |
+
+Astra scored 98.62% on Control pulses 02 at extra-high effort. At low and medium effort it earned zero on the same inputs and rubric. The extra-high reply earned full diagnosis credit and nearly all the available pulse repair credit. These are single rollouts for each model and setting.
+
+Review traced 58 rubric checks that lost credit back to their terminal replies. 58 had a specific final response field.
