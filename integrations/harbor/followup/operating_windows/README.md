@@ -35,7 +35,16 @@ GPT-6.2 Astra and Sol each completed 18 new medium-effort rollouts on the same t
 | `gpt-6.2-astra` | 69.16% | 75.01% | 72.74% | 72.83% |
 | `gpt-6.2-sol` | 69.24% | 75.03% | 72.78% | 72.80% |
 
-The observed mean differences were 0.09 percentage points for Astra and 0.02 points for Sol. The comparison uses one rollout per task, model and setting on these 18 inputs.
+The observed mean differences were 0.09 percentage points for Astra and 0.02 points for Sol at medium versus high effort.
+
+Both models also completed all 18 low-effort grades with the same inputs and scorer. All 36 low-effort grades and their per-window trajectory reviews replayed from the submitted answers.
+
+| Model ID | Low control pulses | Low readout | Low overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6.2-astra` | 69.15% | 75.00% | 72.73% | 72.83% |
+| `gpt-6.2-sol` | 69.19% | 74.97% | 72.72% | 72.80% |
+
+The low-to-high mean differences were 0.10 percentage points for Astra and 0.08 points for Sol. The comparison uses one rollout per task, model and effort setting on these 18 inputs. It measures choices among the supplied policies in these simulations.
 
 ## Try a new set of windows in Harbor
 
