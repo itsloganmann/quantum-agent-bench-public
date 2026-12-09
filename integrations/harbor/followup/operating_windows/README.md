@@ -11,7 +11,7 @@ These measurements reflect simulated operating conditions and the supplied polic
 
 ## Matched Codex models
 
-Four subscription-backed Codex models completed the same 18 sealed operating-window v2 tasks at high reasoning effort, seven control-pulse tasks and eleven readout tasks. The overall mean weights each task equally.
+Eight subscription-backed Codex models completed the same 18 sealed operating-window v2 tasks at high reasoning effort, seven control-pulse tasks and eleven readout tasks. The overall mean weights each task equally. The table covers 144 scored rollouts.
 
 | Model ID | Control pulses | Readout | Overall | Scored tasks |
 | --- | ---: | ---: | ---: | ---: |
@@ -19,6 +19,10 @@ Four subscription-backed Codex models completed the same 18 sealed operating-win
 | `gpt-6.2-sol` | 69.32% | 75.02% | 72.80% | 18/18 |
 | `gpt-6.1-terra` | 69.22% | 74.83% | 72.65% | 18/18 |
 | `gpt-6.1-sol` | 69.30% | 74.98% | 72.77% | 18/18 |
+| `gpt-6-astra` | 69.24% | 75.00% | 72.76% | 18/18 |
+| `gpt-6-sol` | 69.30% | 74.90% | 72.72% | 18/18 |
+| `gpt-6-luna` | 69.26% | 74.89% | 72.70% | 18/18 |
+| `gpt-5.6-luna` | 58.98% | 74.68% | 68.57% | 18/18 |
 
 Five Terra responses and eleven GPT-6.1 Sol responses used commands in the initial no-tool runs. Those attempts were unscored. The replacement attempts used the same inputs with the shell tool disabled. Every grade in the table was reproduced with the pinned grader against the exact submitted answer. The earlier Astra and Sol results retain their original task version and scoring.
 
