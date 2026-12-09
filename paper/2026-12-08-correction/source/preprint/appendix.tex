@@ -1,0 +1,128 @@
+\section{Extended methods and audit contract}
+\subsection{Attempt linkage and source limits}
+\label{app:provenance}
+Each score selects one attempt per task and configuration. The private archive retains every attempt, including interruptions. The 704 historical rows lack attempt identifiers, so linkage selects the last matching untagged record. Decoder source matches in all 704 rows. Report objects match in all 541 cases with an archived report, and 163 rows lack such an object. Identical historical reruns are indistinguishable under this linkage.
+
+Two damaged gzip archives yielded 27 complete selected records before compression errors. Verification of those records covers the recovered decoder and report fields against the score rows. The damaged archives limit checksum verification.
+
+The replication archives CLI standard output and standard error before parsing and preserves the normalized events. Attempt identifiers and file hashes bind each scored result to its capture. Reviews use the emitted streams, measured outcomes, and the decoder snapshot. The first 56 replication episodes use decoder snapshots retained after scoring, so source-based subtypes for these cases carry additional uncertainty.
+
+\FreshAttemptAudit{}
+
+For two tool-budget stops, the harness returned an error without a score. We preserved the original error records and available output. One attempt had saved a decoder and report. We scored both attempts with the frozen scorer, which counted the missing decoder as a failure. We ran no replacement model episodes. The original exception details and CLI exit codes are unavailable, and output after the stops could not be verified. We retain the original episode durations and separately record when scoring occurred.
+
+The reviewer processes the complete archived input in contiguous sections of at most 500,000 characters. Saved offsets and hashes verify coverage. For long trajectories, a final judgment combines every section review with the measured facts. If repeating the decoder source would exceed the CLI input limit, the synthesis uses the source evidence from the section reviews. The original stream bytes and section requests remain available in the private archive. The review covers emitted tool actions, outputs, and available reasoning summaries. The CLI capture exposes collaboration events. Child-agent actions and reasoning enter the audit only when the CLI emits them.
+
+\subsection{Ground truth and diagnostic attributes}
+The simulator plants fault scope, stationarity, mechanism, and changed physical qubits. For a reported qubit set $Q_r$ and true changed set $Q_t$, localization is
+\begin{equation}
+J(Q_r,Q_t)=\frac{|Q_r\cap Q_t|}{|Q_r\cup Q_t|}.
+\end{equation}
+The localization gate requires $J\geq0.5$ on local or moving faults. Reporting every qubit is therefore penalized when the fault is genuinely local. The report's adequacy classification and mechanism accuracy are retained separately. The headline diagnosis criterion checks scope, stationarity, and applicable localization; it does not add mechanism correctness after observing the results. A local report marked nonstationary is accepted for a moving fault under the stored equivalence.
+
+The oracle uses the true simulator noise and shotwise regimes. It is privileged relative to the agent and does not establish optimal decoding. The custom nonstationary reference searches a hypothesis bank constructed for the benchmark grammar using the pre-drift circuit, a simulation seed, and detector data. It is neither information-matched to an arbitrary general agent nor an independently reproduced adaptive decoder from the literature. Reference gates establish decoding headroom; they do not prove that every diagnosis field is statistically identifiable from a finite deployment batch.
+
+\subsection{Frozen visible-only baseline}
+\label{app:baseline}
+Adequacy compares deployment detector means with 20,000 nominal simulated shots (seed 0). The statistic is the maximum absolute mean difference divided by $\sqrt{p(1-p)(1/n+1/m)}$, where $p$ is the pooled detector rate clipped to $[10^{-4},0.9999]$. The complete statistic is calibrated with 99 whole-shot label permutations using seed 1. The p-value is $(1+\#\{T_{\rm null}\geq T_{\rm obs}\})/100$; inadequacy is reported at $p\leq0.01$.
+
+Stationarity uses non-overlapping blocks of 32, 128, and 512 shots, retaining a scale only when at least four blocks fit. Each scale discards its incomplete final block and estimates detector means from its complete prefix. The statistic is the maximum standardized block deviation over eligible scales, blocks, and detectors. Ninety-nine whole-shot order permutations (seed 2) calibrate the complete statistic, with inclusive ties and the same truncation. Fewer than 128 shots are unsupported. This measures order dependence, not every possible nonstationary latent process.
+
+For an inadequate model, localization unions qubits in adaptive-bank hypotheses assigned to at least 50 deployment shots. The complete bank is retained, including hypotheses not selected during deployment. Indices outside the circuit's declared physical qubits are rejected. A union covering at least half of the circuit qubits is called global; otherwise it is local, including an empty union that can fail. An adequate model reports scope none. Confidence is fixed at 50; permutation p-values are not posterior confidence.
+
+The baseline chooses nominal correlated matching for adequate models, pairwise-refit correlated matching for global faults, and the adaptive decoder for local faults. Its mechanism report is a fixed heuristic: none for adequate, all for local, and readout for global. Fitting runs in the no-network sandbox with a 3,600-second limit. Hidden decoder scoring has a fixed 300-second limit. Timeouts, unsupported cases, and exceptions remain in the all-candidate denominator. The 92 fresh candidates change locations and shot seeds inside selected families; they are not unseen-family tasks.
+
+\section{Extended descriptive results}
+\label{app:extended}
+\begin{table*}[t]
+\centering\small
+\caption{Coverage of trajectory reviews by cohort. Development includes 529 Codex episodes and four historical Claude episodes from an incomplete configuration; only complete Codex configurations enter the percentage table. Rule columns use each cohort's scoring and eligibility contract. Review columns use the saved transcript annotations. The earlier experiments retain 47 eligibility exclusions.}
+\begin{tabular}{lrrrrrr}\toprule
+Population & Episodes & Rule included & Rule pass & Review pass & Review failure & Review excluded\\\midrule
+Development tasks &533&533&144&146&387&0\\
+Earlier experiments &171&124&42&52&117&2\\
+Fresh-seed evaluation &\FreshCoverageRow\\
+\midrule
+All recorded episodes &\TotalCoverageRow\\\bottomrule
+\end{tabular}
+\par\medskip
+\caption{Task pass rate on the 23 tasks selected during development. N/A indicates an unsupported setting.}
+\label{tab:development-scores}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Model & Low & Medium & High & Very high & Maximum & Ultra\\\midrule
+GPT-5.6-Luna & 0.0\% & 0.0\% & 0.0\% & 4.3\% & 13.0\% & N/A\\
+GPT-5.6-Sol & 17.4\% & 17.4\% & 34.8\% & 30.4\% & 47.8\% & 30.4\%\\
+GPT-5.6-Terra & 0.0\% & 0.0\% & 4.3\% & 8.7\% & 26.1\% & 30.4\%\\
+GPT-6-Astra & 60.9\% & 56.5\% & 56.5\% & 43.5\% & 65.2\% & 60.9\%\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+
+
+Among the 533 historical development episodes, 478 had a submitted diagnosis report. Of those reports, 321 were correct (67.2\% of submitted reports and 60.2\% of all episodes). The historical 322 count included one missing report and missing decoder for which the parser's default matched the unchanged control; we exclude that row from correct submitted reports. All 321 actual correct reports had scored decoder outcomes. Under the relative repair rule, 144 passed and 177 failed. The historical joint pass count (144/533) is unchanged. Twenty-three complete configurations used the same 23 post-selected tasks. A separate partial configuration used only four and is outside the balanced comparison.
+
+\subsection{Resource use and fresh-seed predictions}
+\FreshToolAudit{}
+
+The archived completed-tool-call counts cover all 533 development episodes. Among the 36 budget-exhausted episodes, 22 record 40 completed calls, four record 39, and ten record 41. The runner counts started calls for stopping and completed calls for the archived summary, so the nominal budget and final completed count are distinct. Some scored and successful episodes also approach the budget; the distribution alone cannot identify a harmful strategy or a benefit from additional calls.
+
+Before fresh evaluation, predictions anticipated localization over-reporting, a possible dwell-time association, and expensive adaptive decoding. Across 92 candidates, the baseline recognizes adequacy correctly in all 92, gives the full correct diagnosis in 41, and correctly identifies the mechanism in 36. In the 80 localized baseline cases, 71 predicted more qubits than truth, six the same number, and three fewer. Mean predicted and true set sizes were 27.875 and 15.913. The mean false-positive count was 12.063 qubits. The full baseline had 18 scoring timeouts. All 16 distance-7 candidates timed out, compared with two of 72 distance-5 and zero of four distance-9 candidates. Distance varies with template and decoder path.
+
+For localized cases with an explicit trailing dwell, dwell 30 has 20 rows with mean/median localization 0.409/0.334; dwell 40 has eight with 0.649/0.632; and dwell 60 has 20 with 0.630/0.717. Longer-dwell groups exceed dwell 30, but mean and median are not monotonic across 40 and 60. The comparison remains confounded. It does not identify the causal effect of dwell.
+
+The hierarchical bootstrap uses 10,000 draws with frozen seed 20261108, resampling families, templates within families, and replicates within templates. Sampled clusters retain their original member count. Intervals are descriptive because there are few families. One episode per configuration and candidate leaves model-sampling variance unmeasured.
+
+\subsection{Rule--judge disagreement}
+The seven current development disagreements are shown below. Four assignments imply sufficient repair despite a measured recovery below 0.5. We preserve the original judgments and measured outcomes rather than silently reconciling them.
+
+\begin{table}[ht]
+\centering\small
+\caption{All development rule--judge disagreements. A dagger marks a measured repair-floor contradiction.}
+\begin{tabular}{llr}\toprule
+Rule leaf & Judge leaf & Count\\\midrule
+Nominal unchanged & Plain fitted & 2\\
+Plain fitted & Diagnosis failure$^\dagger$ & 1\\
+Plain fitted & Passed$^\dagger$ & 1\\
+Plain fitted & Under-adapted & 1\\
+Under-adapted & Diagnosis failure$^\dagger$ & 1\\
+Under-adapted & Passed$^\dagger$ & 1\\\bottomrule
+\end{tabular}
+\end{table}
+
+Forty-seven disagreements in the earlier experiments arise from an environmental eligibility policy. A required-module import error excludes the episode even if the agent later recovers. All 47 traces contain that error. The judge assigns 10 passes, 30 plain-fitted, three nominal-unchanged, two diagnosis-failure, one harmful, and one broken-decoder label.
+
+\section{Literature boundary and reproducibility}
+\label{app:artifacts}
+The source-by-source novelty matrix covers adaptive QEC, learned decoding/control, quantum-code benchmarks, scientific agents, and trajectory/judge evaluation. The contribution remains the joint diagnosis-and-repair contract and audited corpus, not a new decoder or a universal first. The online SSI environment already tasks agents with surface-code decoder development: \url{https://openssi.dev/ssi-index/environments/surface-code-decoding/} (verified project artifact, not a paper). The main text cites the relevant primary papers; the source bundle records the detailed overlap and search queries.
+
+We checked all 30 bibliography entries against primary records. Journal entries use publisher metadata. Preprints use arXiv dates and identifiers. The source bundle records the search through 26 November 2026 and describes how each cited work relates to the benchmark.
+
+The source bundle includes aggregate plotting inputs, pinned package versions, reference checks, style provenance, and file hashes. The paper uses the official ICML 2026 preprint style. Workshops may require a different template or anonymized submission.
+
+
+\section{Evidence for the paired pilot}
+\label{app:paired-pilot}
+We recreated each archived model-facing prompt and matched all eight per task byte for byte. We pinned the scorer bundles and archived replies before replay. The same simulator inputs and scoring seeds were used for the fixed no-change policy and the archived response. Both were passed through the original format validator and grader. For pulses we kept the archived nominal waveform. For readout we reused the old labeled Gaussian parameters. Percentages in Table~\ref{tab:pilot-pairs} are equal-weight case-level errors, after converting the pulse grader's log loss to raw coherent infidelity. A blank candidate has no physical measurement because its response failed validation. The rubric composite assigns zero to those rows.
+
+\begin{table}[h]
+\centering\small
+\caption{Local paired regrades of archived Gemini 3.8 Flash cases. Error rates are percentages. Case indices are local to each task.}
+\label{tab:pilot-pairs}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Pulse infidelity} & \multicolumn{2}{c}{Readout error} \\
+Case & Old & Candidate & Old & Candidate \\
+\midrule
+1 & 0.0923 & -- & 4.96 & 2.24 \\
+2 & 0.0088 & -- & 5.85 & 5.10 \\
+3 & 0.0088 & 0.0088 & 24.49 & 18.43 \\
+4 & 0.1200 & -- & 4.36 & 3.79 \\
+5 & 0.0818 & 0.0818 & 2.38 & 2.38 \\
+6 & 0.1098 & 0.1438 & 2.00 & -- \\
+7 & 0.0088 & 0.0088 & 2.46 & 2.44 \\
+8 & 0.0088 & 0.0088 & 1.62 & -- \\
+
+\bottomrule
+\end{tabular}
+\end{table}

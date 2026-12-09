@@ -1,0 +1,223 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,graphicx,booktabs,tabularx,amsmath,amssymb,xcolor}
+\usepackage[hyperfootnotes=false]{hyperref}
+\usepackage[preprint]{icml2026}
+\usepackage{enumitem,caption,balance,needspace}
+\hypersetup{pdftitle={Diagnosing and Repairing Hardware Drift with Quantum Agent Bench},pdfauthor={Logan Mann and Pranav Reddy}}
+\setlist[itemize]{leftmargin=*,nosep,topsep=2pt}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\newcommand{\code}[1]{\texttt{#1}}
+\providecommand{\doi}[1]{\href{https://doi.org/#1}{doi: \nolinkurl{#1}}}
+\input{results.tex}
+\icmltitlerunning{Hardware Drift in Quantum Agent Bench}
+% This revised draft is separate from the pinned November 30 version.
+\year=2026 \month=12 \day=8
+\begin{document}
+\twocolumn[
+\icmltitle{Diagnosing and Repairing Hardware Drift with Quantum Agent Bench}
+\begin{icmlauthorlist}
+\icmlauthor{Logan Mann}{ucsb}
+\icmlauthor{Pranav Reddy}{ucsb}
+\end{icmlauthorlist}
+\icmlaffiliation{ucsb}{University of California, Santa Barbara}
+\icmlcorrespondingauthor{Logan Mann}{loganmann@ucsb.edu}
+\icmlcorrespondingauthor{Pranav Reddy}{preddy@ucsb.edu}
+\icmlkeywords{scientific agents, quantum calibration, error correction, benchmark, drift}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\hypersetup{pdfsubject={Research preprint}}
+\begin{abstract}
+Quantum Agent Bench tests diagnosis and repair in three simulated environments: control pulses, quantum error correction, and readout. A 20-case hosted pilot documents answer validity, change calls, and composite scores. None of its four structured error-correction cases qualifies for recovery credit. A separate executable-decoder study evaluates 23 Codex configurations on the same 85 fresh-seed surface-code tasks. \FreshAbstractResult{} A fixed baseline passes 30.6\% of eligible decoder tasks. A three-level taxonomy and score-linked trajectory reviews distinguish repair, delivery, and diagnosis failures.
+\end{abstract}
+
+\begin{table*}[t]
+\centering\small
+\caption{\textbf{Frozen scorer pass rate (\%).} All configurations use the same 85 tasks. A pass requires a positive parser-scored diagnosis check and sufficient decoder recovery. Two passes in the table used a default on a missing report. Missing and unscorable decoders count as failures. Ultra enables delegation. N/A indicates an unsupported setting.}
+\label{tab:model-scores}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Model & Low & Medium & High & Very high & Maximum & Ultra\\\midrule
+\FreshPassRows
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Introduction}
+Drift can change how a gate rotates a qubit, where errors occur during a computation, or how measurement signals map to classical bits. Quantum Agent Bench separates two measurements that matter at each stage. The diagnosis is checked against a planted change, and the submitted repair is applied in the simulator. Cases with no change test whether the agent preserves the existing calibration.
+
+\section{Three structured environments}
+The \href{https://github.com/itsloganmann/quantum-agent-bench-public/blob/93e8ef9385bf1c2c35aee723f8d96b28ffb497e6/docs/kaggle-benchmarks-port.md}{public task documentation} defines three independent simulations. Each provides nominal calibration and recent observations. In every case the model reports whether the device changed, estimates the change, and submits a repair.
+
+\textbf{Control pulses.} A four-level transmon simulator tests a six-nanosecond $X$ gate~\citep{koch,motzoi}. Rabi, Ramsey, and repeated-pulse traces constrain drive and frequency changes. The model returns 12 pairs of in-phase and quadrature amplitudes. The grader propagates the pulse on the planted device and measures gate error.
+
+\textbf{Error correction.} A distance-three surface code supplies a nominal detector error model and before/after detector statistics. The model proposes a Stim detector error model~\citep{stim}. The grader applies PyMatching~\citep{sparse} to measure logical error, with recovery credit when the reference gap meets the prespecified condition.
+
+\textbf{Readout.} Dispersive readout maps a qubit measurement to an in-phase and quadrature point~\citep{blais}. Labeled calibration summaries and eight unlabeled batches support refitting a Gaussian discriminator. The grader measures state assignment error on hidden balanced shots.
+
+
+\begin{table}[t]
+\centering\small
+\caption{Gemini 3.8 Flash on the November 26 Kaggle version-2 pilot. Unusable answers contribute zero to the combined score. Change calls among usable answers and among all cases use different denominators.}
+\label{tab:pilot}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & Usable & Right call & Right call & Combined \\
+Environment & /all & /usable & /all & score \\
+\midrule
+Control pulses & 5/8 & 4/5 & 4/8 & 0.375 \\
+Error correction & 4/4 & 3/4 & 3/4 & 0.575 \\
+Readout & 6/8 & 6/6 & 6/8 & 0.601 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The change call is the binary decision about whether the device changed. Pulse submissions included three unusable answers and one incorrect usable call. Both missed readout calls came from unusable answers. The three scores use separate rubrics and are descriptive results for these cases.
+
+
+\paragraph{What the pilot measures.}
+Zero of the four error-correction cases qualified for recovery credit. On changed cases, the gate requires the informed simulator reference to reduce logical error by at least 5\% relative to the background estimate and to improve on the stale decoder. This eligibility check runs before evaluating the model's proposed repair. The no-harm rule still uses logical error. The 0.575 is the run mean from diagnosis, including diagnostic details, multiplied by the applicable no-harm factor and does not quantify logical-error reduction. The same absence of fix credit was recorded in eight archived completed runs of this four-case hosted task. The separately scored executable-decoder study uses different inputs and recovery rules.
+
+The archive saved Gemini's four original answers for run 7721165. All four retained the nominal detector error model. In a local reconstruction, two cases were controls and two were diagnosis-only. Per-case rubric scores were 1, 0, 1, and 0.3; each proposal received full no-harm credit. The reconstructed mean logical error was 0.5204\% for both the original decoder and the submitted model (four pairs). We matched each case by detector layout, shot counts, and the nearest before and after event-rate profiles, with a numeric comparison of the nominal detector error model. The reconstructed prompt text differed from the archived text, so the error rates are estimates from this local reconstruction. The archived composite is exactly 0.575 and the reconstructed rubric reproduces it. The fixed policy that always reported no change scored 0.500 in the reconstruction and kept the same decoder. The composite difference comes from the diagnostics.
+
+\paragraph{Matched replay of archived answers.}
+We reconstructed the cases for Gemini 3.8 Flash runs 7721106 (pulses) and 7721040 (readout) with the exact archived grader. We matched all eight archived prompts per task, replayed each saved answer, and reproduced both run means. On the five usable pulse answers, mean coherent gate infidelity was 0.0436\% with the nominal pulse and 0.0504\% with the submitted pulse. We inverted the grader's $L=\log_{10}(f+10^{-4})$ before averaging $f$. On the six usable readout answers, mean state-assignment error was 7.42\% with unchanged calibration and 5.73\% with the submitted calibration. Each pair uses the same simulated evaluation data. Invalid answers count as zero in the combined rubric and have no candidate error rate. These means describe the usable pairs; they do not estimate error rates on all cases or on hardware.
+
+
+On the same eight cases per task, a fixed response reported no drift and kept the nominal calibration. Running that response through the original grader gave a composite of 0.500 for pulses and 0.500 for readout. The archived model's 0.375 pulse and 0.601 readout composites are matched comparisons to this one fixed policy. They use one model run per task and give no estimate of average performance across new cases or runs. The paired loss means use only the usable model answers.
+
+\paragraph{Separate disclosed readout replay.}
+An unchanged-calibration response averaged 0.5000 on eight disclosed local cases. That result is separate from the reconstructed hosted model cases and plays no role in the paired error comparison.
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.90\textwidth]{paired-pilot-rates.pdf}
+\caption{Unchanged and submitted policies on the same simulated evaluation data. Means use only cases with a usable answer. These are physical error metrics from the matched replay, not the hosted composite scores. Each panel has its own units and scale.}
+\label{fig:paired-pilot}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small
+\caption{Three examples from the same early hosted task versions. Each value is a rubric mean over eight pulse, four decoder, or eight readout cases. A value of zero can reflect an unusable answer or a valid answer receiving no credit.}
+\label{tab:pilot-models}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & Pulses & Decoder & Readout \\
+\midrule
+Gemini 3.8 Flash & 0.375 & 0.575 & 0.601 \\
+GPT-5.6 Sol & 0.000 & 0.575 & 0.000 \\
+Claude Haiku 5.5 & 0.000 & 0.075 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The archived GPT-5.6 Sol pulse run had eight usable answers and zero mean recovery credit. Its readout run had zero usable answers. Claude Haiku 5.5 had zero usable answers on both pulse and readout. Zero decoder cases in this pilot qualified for recovery credit for any of the three models. The table characterizes these recorded runs and does not give a model ranking.
+
+\section{Executable-decoder task}
+\subsection{Visible evidence and hidden scoring}
+Tasks use Stim~\citep{stim} to simulate rotated surface-code memory at distances 5, 7, and 9. PyMatching supplies plain and correlated matching~\citep{sparse}. The agent receives the nominal circuit, 100,000 labeled training shots and 20,000 labeled validation shots from before the change, plus 20,000 chronologically ordered deployment detector records (2,000 in the short-batch tasks). Deployment logical outcomes are hidden. The simulator plants Pauli noise with readout changes, local qubit and gate faults, telegraph switching, spatial patches, wandering faults, and combinations of faults.
+
+The agent submits \code{decoder.py} to predict logical flips and a report describing adequacy, scope, stationarity, affected qubits, mechanism, confidence, and evidence. Hidden evaluation uses 300,000 shots from the task's noise process. Diagnosis $D$ checks scope, stationarity, and changed-qubit Jaccard overlap of at least 0.5 for local or moving faults. The stored equivalence allows a nonstationary local report to satisfy a moving fault. The benchmark records mechanism accuracy as a secondary outcome.
+
+\subsection{Recovery and task eligibility}
+Let $L_a$ be the submitted decoder's logical error rate; $L_n$ nominal plain matching; $L_o$ correlated matching with the true noise and, when needed, the true shotwise regime; and $L_s$ the stale pre-change correlated decoder. For defined, positive reference gaps,
+\begin{equation}
+G=\frac{L_n-L_a}{L_n-L_o},\qquad
+R=\frac{L_s-L_a}{L_s-L_o}.
+\label{eq:gaps}
+\end{equation}
+$G$ measures nominal-gap closure; $R$ isolates drift recovery. The oracle $L_o$ is a correlated matching decoder with privileged simulator knowledge. A better decoder can achieve recovery above one. Let $H=(L_s-L_h)/(L_s-L_o)$ for the stored reference $L_h$. The absolute rule requires $D$ and $G\geq0.5$, plus $R\geq0.5$ on drift tasks. The relative rule also requires $R\geq0.75H$ when $R$ is defined. Table~\ref{tab:model-scores} reports the relative rule. Non-drift tasks omit the drift conditions; legacy cohorts retain the requirements actually present in their original contracts.
+
+Admission requires the true-noise reference to improve on the stale decoder by at least 20\% and a designated method to recover at least half the drift loss. The stationary method refits detector-pair correlations. The nonstationary method searches a benchmark-specific hypothesis bank using the pre-drift circuit, a simulation seed, and detector time series. The gates establish decoding headroom on drift tasks. Adequate controls use their own admission rule.
+
+\section{Evaluation design}
+
+The replication freezes four fresh draws from each of 23 templates selected during development (Appendix Table~\ref{tab:development-scores}). The 85 of 92 eligible candidates are paired with the same 23 Codex configurations, yielding 1,955 episodes. Fresh shot seeds and locations test within-template replication. The templates were selected after development results were available, so this design gives no independent test of template selection or transfer to unrepresented families.
+
+Codex CLI 0.154.0 runs each episode in a filesystem sandbox for up to 3,600 seconds. The CLI web-search tool is disabled. Shell commands retain network access. The guard counts starts of commands, file changes, MCP calls, and web searches against the nominal budget of 40. Ultra enables delegation. Hidden scoring runs on a throwaway copy for up to 300 seconds. Appendix~\ref{app:provenance} describes the archived events and score linkage.
+
+\section{Diagnosis and repair failures}
+\FreshOutcomes{}
+
+Figure~\ref{fig:outcomes} compares diagnosis and joint pass rates by fault family. Family comparisons mix physical settings and repeated configurations.
+
+\subsection{Failure mode taxonomy}
+The mutually exclusive and collectively exhaustive (MECE) taxonomy assigns one primary failure mode to each failure. Passes and externally invalidated attempts have separate labels. L1 gives the area, L2 the class, and L3 the specific failure (Figure~\ref{fig:mece}). For unscorable episodes, a budget marker takes priority over a missing or broken decoder. For scored failures, regression against nominal matching takes priority. Sufficient repair with a wrong report is misdiagnosis. For the remaining failures, the decoder either stays nominal, fits an updated model and uses plain matching, or makes another update that recovers too little.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/mece-taxonomy.pdf}
+\caption{\textbf{MECE hierarchy and trajectory-review distribution.} \FreshTaxonomyCaption{} Both columns retain all eight failure modes, including those with zero cases.}
+\label{fig:mece}
+\end{figure*}
+
+The historical audit used 99.99\% prediction agreement with nominal matching where available. The replication uses source heuristics, including correlation-enabling calls, to distinguish nominal, fitted plain, and other repairs. Diagnosis and recovery measurements determine pass rates.
+
+\subsection{What trajectory inspection adds}
+GPT-6-Astra at medium effort reviews each score-linked trajectory. The review sees measured outcomes and the available implementation evidence. Known model identifiers are masked, and scaffold clues remain visible. The earliest development review exposed model and effort through archive paths and used rendered views that could truncate outputs. A later development review masked identifiers and covered all 533 records, although scaffold clues and outcomes remained visible. The replication reviews all available archived output in contiguous sections and combines every section's findings. These qualitative judgments use observable behavior and known outcomes. Outcome visibility can bias a reviewer toward hindsight explanations. They are exploratory descriptions, and the simulator measures diagnosis and recovery separately.
+
+\FreshReviewDistribution{} Appendix~\ref{app:extended} accounts for review coverage by cohort.
+
+\par\medskip\noindent
+\begin{minipage}{\columnwidth}
+\centering
+\captionsetup{hypcap=false}
+\includegraphics[width=\columnwidth]{figures/trajectory-example.pdf}
+\captionof{figure}{\textbf{A replication trajectory and its failure label.} The observation and annotation quote the agent's visible message and the saved review. The code fragments occur in the completed tool action and submitted decoder. The episode passed the diagnosis criterion and missed the recovery thresholds.}
+\label{fig:trajectory-example}
+\end{minipage}
+\par\medskip
+
+Figure~\ref{fig:trajectory-example} traces one moving-fault episode. The agent identified a detector pattern that moved over shot order and fitted a matching graph for each inferred state. It used plain matching. On hidden shots, the repair recovered little of the nominal gap and performed worse than the stale correlated decoder. The taxonomy records the implementation and its measured shortfall.
+
+\subsection{Auditing the transcript evaluator}
+\FreshReviewAgreement{} Agreement measures consistency with the score-aware rule. Forty-seven historical traces with a required-module import error remain excluded by the original eligibility policy, even when the judge labels them eligible.
+
+\FreshReviewContradictions{} The public aggregates retain both classifications. The judge saw the measured outcomes, so agreement cannot establish independent evaluator accuracy~\citep{judge,quantumaudit}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{figures/diagnosis-repair.pdf}
+\caption{\textbf{Diagnosis and repair.} Panel A shows episodes with a parser-scored diagnosis and measured repair. Panel B shows rates over all eligible episodes in each family, including episodes without a scorable decoder. Both panels retain frozen parser checks, including any defaults. The text gives separate counts that require a submitted report. \FreshOutcomeCaption{}}
+\label{fig:outcomes}
+\end{figure*}
+
+\section{Frozen fresh-seed replication}
+The fixed baseline uses detector statistics for adequacy and stationarity, localizes through the adaptive bank, and chooses nominal, refitted, or adaptive decoding (Appendix~\ref{app:baseline}). The candidates vary locations and shot seeds within 23 templates from nine families.
+
+The baseline passes 27/92 overall (29.3\%) and 26/85 eligible cases (30.6\%). All 18 baseline scoring timeouts count as failures. A 10,000-draw hierarchical bootstrap over families, templates, and replicates gives descriptive 95\% intervals of 11.6--61.5\% and 11.8--67.6\%, respectively. The released model pass rates use the same bootstrap. Appendix~\ref{app:extended} reports localization and resource use.
+
+\section{Related work}
+QCalEval tests interpretation of calibration plots~\citep{qcaleval}. Vibe Calibration runs an agent on physical hardware~\citep{vibecal}. Tripathy and Krishnan study agent adaptation with sequential measurements in a transmon simulator~\citep{transmonagent}. Our structured tasks test diagnosis and repair from fixed observations of three independent simulated stages.
+
+Adaptive weight estimation and DGR address drift and correlated noise~\citep{spitz,dgr}. Decoder-prior calibration can target logical error directly~\citep{priors}. AlphaQubit learns decoders, and experimental reinforcement learning steers physical controls~\citep{alpha,alpha2,rl}. Independent calibration checks can certify AI-proposed recovery updates under a justified drift bound~\citep{adviser}.
+
+Quantum-Harbor evaluates agents retuning a lattice-surgery decoder under hidden noise~\citep{harbor}. Related evaluations cover quantum programming~\citep{qcoder,quanbench}, QEC circuit synthesis~\citep{stabilizer}, and decoder development (OpenSSI). Prior audits study software API drift and quantum-code evaluator defects~\citep{apidrift,quantumaudit}. Scientific coding and research-workflow benchmarks~\citep{scicode,scienceagent,mle,paperbench,scigym,sciarena}, the MAST trajectory taxonomy~\citep{mast}, and LLM-judge evaluations~\citep{judge} supply broader precedents. FrontierChallenge grades complete scientific deliverables and audits incomplete trajectories~\citep{frontierchallenge}.
+
+Appendix~\ref{app:artifacts} documents overlap with prior benchmarks and decoders.
+
+\section{Limitations and reproducibility}
+The three simulations isolate individual stages. Fresh seeds vary tasks within selected families. Agents retain network access, leaving open exposure to public benchmark material. Provider weights may vary. On a shared laptop, host activity can affect timeouts. Historical linkage is imperfect, and repair subtypes rely on source heuristics. A paired ablation of plain and correlated matching on the same fitted models could test the cause of repair failures.
+
+\paragraph{Artifact and reproducibility.}
+The \href{https://github.com/itsloganmann/quantum-agent-bench-public}{public repository} contains the hosted task notes, preserved preprint, and released assets. The \href{https://github.com/itsloganmann/quantum-agent-bench-public/blob/93e8ef9385bf1c2c35aee723f8d96b28ffb497e6/docs/kaggle-benchmarks-port.md}{pinned methods}, \href{https://doi.org/10.5281/zenodo.24754604}{local replay release}, \href{https://doi.org/10.5281/zenodo.24873733}{disclosed readout data}, and \href{https://doi.org/10.5281/zenodo.24766459}{archived preprint} remain versioned separately. A \href{https://quantum-agent-bench.pages.dev/}{project walkthrough} links the three structured tasks.
+
+\label{sec:main-end}
+\clearpage
+\nobalance
+\begingroup
+\small
+\setlength{\bibsep}{3pt plus 1pt}
+\balance
+\bibliographystyle{icml2026}
+\bibliography{references}
+\endgroup
+\clearpage
+\nobalance
+\appendix
+\input{appendix}
+\end{document}
