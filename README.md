@@ -56,6 +56,8 @@ All 14 new rollouts were scored and reviewed. Reviewers linked 69 of 69 checks t
 
 All **495 rollouts** on the 45 tasks were scored and reviewed, one rollout per task for each of 11 Codex model settings at high reasoning effort. Control-pulse and readout scores are mean rubric percentages on held-out measurements. Error correction reports the mean percentage of nominal logical errors avoided, with negative improvements counted as zero. Its joint pass rate is the percentage of tasks that cleared both the diagnosis and repair checks. [Audited results](data/audits/three-environment-results.json) · [Failure analysis](docs/failure-analysis/index.html)
 
+In the 15-task error-correction suite, at least one submission reduced logical errors relative to the nominal decoder on each task. Of 165 rollouts, 124 reduced errors, 13 matched the nominal error rate, 18 increased errors, and 10 had no scorable decoder. The archived four-case Kaggle v2 pilot used a different task and rubric. Two cases were unchanged controls, two scored diagnosis only, and zero qualified for repair credit. [December 8 paired pilot results](paper/2026-12-08-correction/)
+
 | Model | Control pulses | Error correction | Readout | Error-correction joint pass |
 | --- | ---: | ---: | ---: | ---: |
 | gpt-6.2-astra | 71.2% | 46.7% | 74.0% | 66.7% |
