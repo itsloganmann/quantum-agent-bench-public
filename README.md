@@ -8,7 +8,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Public software v0.3.0](https://doi.org/10.5281/zenodo.24754604), [readout data](https://doi.org/10.5281/zenodo.24873733), and [instructions for the eight-case replay](docs/readout-release.md)
 - [Public replay kit](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) and [source pinned by the paper](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch)
 - [AI Commons disclosed readout replay](docs/ai-commons-readout.md) · Claude Opus 5.5 scored 53.75% on eight public synthetic cases.
-- [Fresh physical readout replay](docs/garnet-replay.md) · two archived model rules scored 67.02% on a fresh IQM Garnet acquisition.
+- [Physical readout on IQM Garnet](docs/garnet-replay.md) · all eight models matched the calibration lookup at 65.75% on the original acquisition. Two archived rules scored 67.02% on a fresh acquisition.
 - [Small-model post-training check](docs/post-training-smoke.md) · a Qwen3-0.6B adapter showed no gain on two synthetic readout slices or a separate quantum coding check.
 - [UCSB College IT evaluations](docs/ucsb-college-it-evaluation.md) · verified results for all five generation models and both retrieval endpoints. Each task version has its own score table.
 - [Error-correction baseline and difficulty](docs/qec-baseline-calibration.md) · on 12 fresh cases, Astra scored 99.72% and Sol scored 89.73% at high effort. The version missed the below-80% difficulty target.
@@ -41,9 +41,9 @@ The revised tasks account for 36 evaluation rollouts. Every rollout was scored a
 
 Earlier results: [prior 51-task calibration](data/audits/benchmark-band-51.json) · [previous control-pulse review](data/audits/control-pulse-band-failures.json).
 
-## Earlier showcase calibration
+## Showcase calibration
 
-All five revised showcase tasks scored between 66.0% and 66.8% on both GPT-6.2 Astra and GPT-6.2 Sol at high reasoning effort. [Latest task versions and scores](integrations/harbor/followup/band/README.md)
+All eight Codex models completed the five revised showcase tasks on the same held-out cases at high effort. They tied on four tasks. On the post-quantum migration task, GPT-5.6 Luna scored 62.29% and the other seven scored 66.58%. [Task versions and scores](integrations/harbor/followup/band/README.md)
 
 ## Earlier 51-task calibration
 

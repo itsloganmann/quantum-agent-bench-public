@@ -12,4 +12,8 @@ The December 9 replication acquired **8,192 physical shots** on IQM Garnet. Each
 
 The two previously submitted rules each scored 65.75% on the earlier acquisition. Here the archived model outputs were frozen and replayed on an independently acquired grading set. The 67.02% rows measure repeatability of those rules on Garnet. The lookup uses only the separate fresh calibration group. The result covers one device and protocol.
 
+## Eight models on the original acquisition
+
+At high reasoning effort, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, and GPT-5.6 Luna all scored **65.75%** balanced accuracy. The calibration lookup also scored **65.75%**. The first-reading rule scored **50.56%** and the constant rule scored **50.00%**. The best mapping on the realized grading outcomes scored **65.82%**. All eight grades used the same sealed task prompt and archived IQM Garnet measurements. The six added model runs used those existing acquisitions.
+
 Created using IQM Resonance. [Existing hardware task and grader](../integrations/harbor/hardware_readout/)

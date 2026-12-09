@@ -16,4 +16,15 @@ Both models achieved the best observed score on four tasks. On readout, the thre
 
 All 192 checks with lost credit were linked to decisions in the final responses. Harbor 0.27.0 reproduced the reference and empty-submission checks for all five tasks with zero infrastructure errors. [Verified scores](results.json)
 
+## Eight-model comparison
+
+All 40 high-effort rollouts were graded on the same five task versions and held-out cases. The six added models used the ChatGPT subscription. Each task score is the percentage of outcome credit awarded by its rubric.
+
+| Codex model | Pulse-search budget | Missing detector recovery | Readout threshold | Robust pulse retune | Post-quantum migration |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna` | 66.81% | 65.99% | 66.84% | 66.69% | 66.58% |
+| `gpt-5.6-luna` | 66.81% | 65.99% | 66.84% | 66.69% | 62.29% |
+
+The grades distinguish one migration result in this cohort. The best available choices on the realized cases earned about 66–67% of outcome credit.
+
 Run the [export script](export.py) with a new private 32-byte hexadecimal seed and a split name. The agent container sees a calibration observation file. The independent outcomes stay inside the verifier container. The generator uses NumPy and Stim. Subsequent rollouts on new simulator cases have their own score receipts. [Earlier showcase versions](../README.md)
