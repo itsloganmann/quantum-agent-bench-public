@@ -18,4 +18,6 @@ At high reasoning effort, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol
 
 GPT-6.2 Astra and GPT-6.2 Sol also completed the same task at medium reasoning effort. Both graded at **65.75%** on the original archived measurements, exactly matching their high-effort scores. Both new submissions replayed with the same grader. The medium-effort comparison uses one submission per model and the original calibration and grading acquisitions.
 
+At low reasoning effort, both models again scored **65.75%**. Both submissions replayed with the same grader and original measurements.
+
 Created using IQM Resonance. [Existing hardware task and grader](../integrations/harbor/hardware_readout/)
