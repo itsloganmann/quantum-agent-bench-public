@@ -27,4 +27,8 @@ All 40 high-effort rollouts were graded on the same five task versions and held-
 
 The grades distinguish one migration result in this cohort. The best available choices on the realized cases earned about 66–67% of outcome credit.
 
+## Matched medium effort
+
+GPT-6.2 Astra and GPT-6.2 Sol each completed the same five showcase tasks at medium effort on the ChatGPT subscription. Each medium-effort result exactly matched its high-effort score in the table above. The ten new grades replayed with the same held-out inputs and graders. Both models also scored 65.75% at medium and high effort on the [original Garnet acquisition](../../../../docs/garnet-replay.md#eight-models-on-the-original-acquisition).
+
 Run the [export script](export.py) with a new private 32-byte hexadecimal seed and a split name. The agent container sees a calibration observation file. The independent outcomes stay inside the verifier container. The generator uses NumPy and Stim. Subsequent rollouts on new simulator cases have their own score receipts. [Earlier showcase versions](../README.md)

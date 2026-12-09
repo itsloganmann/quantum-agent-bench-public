@@ -14,6 +14,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Error-correction baseline and difficulty](docs/qec-baseline-calibration.md) · on 12 fresh cases, Astra scored 99.72% and Sol scored 89.73% at high effort. The version missed the below-80% difficulty target.
 - [Codex operating-window comparison](integrations/harbor/followup/operating_windows/README.md#matched-codex-models) · eight models have complete high-effort scores on the same 18 simulated control-pulse and readout tasks.
 - [Codex reasoning-effort comparison](integrations/harbor/followup/operating_windows/README.md#matched-reasoning-efforts) · GPT-6.2 Astra and Sol each scored within about 0.1 percentage point across low, medium and high effort on 18 matched tasks.
+- [Showcase and Garnet reasoning effort](integrations/harbor/followup/band/README.md#matched-medium-effort) · GPT-6.2 Astra and Sol matched their high-effort scores on all five showcase tasks and the original IQM Garnet readout task.
 - [51-task Codex scorecard](docs/codex-51-task-high-effort.md) · 408 reviewed rollouts across eight models at high reasoning effort. The scorecard shows 403 grades and five unscored attempts.
 
 ## Tasks

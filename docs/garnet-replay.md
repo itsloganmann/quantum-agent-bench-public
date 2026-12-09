@@ -16,4 +16,6 @@ The two previously submitted rules each scored 65.75% on the earlier acquisition
 
 At high reasoning effort, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Astra, GPT-6 Sol, GPT-6 Luna, and GPT-5.6 Luna all scored **65.75%** balanced accuracy. The calibration lookup also scored **65.75%**. The first-reading rule scored **50.56%** and the constant rule scored **50.00%**. The best mapping on the realized grading outcomes scored **65.82%**. All eight grades used the same sealed task prompt and archived IQM Garnet measurements. The six added model runs used those existing acquisitions.
 
+GPT-6.2 Astra and GPT-6.2 Sol also completed the same task at medium reasoning effort. Both graded at **65.75%** on the original archived measurements, exactly matching their high-effort scores. Both new submissions replayed with the same grader. The medium-effort comparison uses one submission per model and the original calibration and grading acquisitions.
+
 Created using IQM Resonance. [Existing hardware task and grader](../integrations/harbor/hardware_readout/)
