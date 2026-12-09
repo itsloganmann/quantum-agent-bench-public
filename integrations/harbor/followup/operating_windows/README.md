@@ -55,6 +55,15 @@ At ultra effort, all 36 grades also replayed on the same 18 tasks.
 
 Astra's ultra mean was 0.10 percentage points below its high-effort mean. Sol's mean differed by less than 0.01 percentage points.
 
+At extra-high effort (`xhigh`), all 36 grades replayed on the same inputs and scorer.
+
+| Model ID | Extra-high control pulses | Extra-high readout | Extra-high overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6.2-astra` | 69.30% | 75.03% | 72.80% | 72.83% |
+| `gpt-6.2-sol` | 69.24% | 75.01% | 72.77% | 72.80% |
+
+Both models scored 0.03 percentage points below their high-effort means.
+
 ## Separate mixed-device pulse comparison
 
 The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
