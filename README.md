@@ -11,6 +11,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Fresh physical readout replay](docs/garnet-replay.md) · two archived model rules scored 67.02% on a fresh IQM Garnet acquisition.
 - [Small-model post-training check](docs/post-training-smoke.md) · a Qwen3-0.6B adapter showed no gain on two synthetic readout slices or a separate quantum coding check.
 - [UCSB College IT replay](docs/ucsb-college-it-evaluation.md) · GPT-OSS 120B scored 34.72% on eight disclosed synthetic readout cases.
+- [Error-correction baseline and difficulty](docs/qec-baseline-calibration.md) · GPT-6.2 Astra and Sol scored 72.04% and 72.08% on the harder development version at high effort.
 
 ## Tasks
 
