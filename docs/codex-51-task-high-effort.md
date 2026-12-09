@@ -20,3 +20,25 @@ Each task has equal weight in a mean. The shared 46-task column uses the same ta
 The combined results use 25 original task versions, [18 operating-window v2 tasks](../integrations/harbor/followup/operating_windows/README.md#matched-codex-models), two mixed-device v3 pulse tasks, [five showcase tasks](../integrations/harbor/followup/band/README.md#eight-model-comparison) and [the original Garnet data](garnet-replay.md#eight-models-on-the-original-acquisition). The eight-model release adds coverage on the same archived versions.
 
 Four scores reached 80% on three readout tasks on their original versions. GPT-6.1 Terra scored 83.3% on Readout 07. GPT-6 Astra scored 90.0% on Readout 09 and 80.5% on Readout 13. GPT-6 Sol scored 80.8% on Readout 13.
+
+## Matched medium effort on ten earlier tasks
+
+GPT-6.2 Astra and GPT-6.2 Sol each ran six earlier control-pulse tasks and four earlier readout tasks at medium effort. Every grade replayed on the exact inputs and scorers used for its high-effort comparison. These ten versions use a different rubric and task mix from the operating-window and mixed-device comparisons.
+
+| Task | Astra medium | Astra high | Sol medium | Sol high |
+| --- | ---: | ---: | ---: | ---: |
+| Control pulses 01 | 65.65% | 62.30% | 13.08% | 63.58% |
+| Control pulses 02 | 0.00% | 27.06% | 59.29% | 58.08% |
+| Control pulses 08 | 50.25% | 49.99% | 45.39% | 45.46% |
+| Control pulses 09 | 50.00% | 50.00% | 71.16% | 76.97% |
+| Control pulses 14 | 63.98% | 60.59% | 71.18% | 43.39% |
+| Control pulses 15 | 44.14% | 48.44% | 44.12% | 44.13% |
+| Readout 03 | 57.13% | 64.08% | 45.04% | 43.32% |
+| Readout 07 | 80.75% | 46.50% | 35.75% | 73.50% |
+| Readout 09 | 58.62% | 59.17% | 65.23% | 68.53% |
+| Readout 13 | 0.00% | 28.61% | 20.20% | 22.16% |
+| Mean | 47.05% | 49.67% | 47.04% | 53.91% |
+
+At medium effort, Astra scored 80.75% on Readout 07. Its Control pulses 02 and Readout 13 submissions earned zero. The pulse submission recovered no repair or diagnosis credit. On Readout 13, both change calls failed their gate, including one case where the submitted classifier would otherwise have earned partial repair credit.
+
+The review traced 60 rubric checks that lost credit to the submitted response. Fifty-nine had a specific final field, and one could only be tied to the full answer. Each model and effort has one rollout per task.
