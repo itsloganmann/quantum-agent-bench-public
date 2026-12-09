@@ -10,8 +10,8 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [AI Commons disclosed readout replay](docs/ai-commons-readout.md) · Claude Opus 5.5 scored 53.75% on eight public synthetic cases.
 - [Fresh physical readout replay](docs/garnet-replay.md) · two archived model rules scored 67.02% on a fresh IQM Garnet acquisition.
 - [Small-model post-training check](docs/post-training-smoke.md) · a Qwen3-0.6B adapter showed no gain on two synthetic readout slices or a separate quantum coding check.
-- [UCSB College IT replay](docs/ucsb-college-it-evaluation.md) · GPT-OSS 120B scored 34.72% on eight disclosed synthetic readout cases.
-- [Error-correction baseline and difficulty](docs/qec-baseline-calibration.md) · GPT-6.2 Astra and Sol scored 72.04% and 72.08% on the harder development version at high effort.
+- [UCSB College IT replay](docs/ucsb-college-it-evaluation.md) · GPT-OSS 120B scored 34.72% with the original inputs and 59.38% with a separately versioned compact prompt.
+- [Error-correction baseline and difficulty](docs/qec-baseline-calibration.md) · on 12 fresh cases, Astra scored 99.72% and Sol scored 89.73% at high effort. The version missed the below-80% difficulty target.
 
 ## Tasks
 

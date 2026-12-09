@@ -12,6 +12,20 @@ Two models completed the same eight disclosed version 1 synthetic readout cases 
 
 The fixed public answer scored 50.00%. GPT-OSS 120B earned points on all four controls and zero on all four changed cases. On those four, three replies called the case unchanged and one supplied an invalid discriminator shape. All eight Gemma replies failed JSON validation. The three unscored models returned HTTP 499 on each attempted case. These results describe the disclosed synthetic batch.
 
+## Compact input version
+
+On the same eight disclosed cases, we replaced raw labeled calibration rows with counts, means and covariances for each prepared label. The deployment I/Q values were rounded to five decimals with the same shot order and batch membership. The scorer and output limit stayed the same. The new representation changes what the model sees, so its results have their own version.
+
+| UCSB College IT model ID | Scored cases | Mean score |
+| --- | ---: | ---: |
+| `gpt-oss-120b` | 8/8 | 59.38% |
+| `gemma-4-26b-a4b-it` | 8/8 | 0.00% |
+| `gemma-4-31b` | 8/8 | 0.00% |
+| `qwen3.8-27b` | 8/8 | 0.00% |
+| `gemma-4-26b-a4b-it-qat` | 7/8 | Incomplete |
+
+Both completed Gemma panels failed reply validation on all eight cases. Qwen failed reply validation on seven and failed the change check on the remaining case. The quantized Gemma endpoint returned HTTP 499 on one case after a sequential retry. The incomplete panel has no comparable mean.
+
 ## Documentation retrieval check
 
 We froze 12 queries and one intended source per query over eight public documentation excerpts at commit `bd3bfef9c5793ea33a7419dd333734c456fec8a0`. Each method ranked the same eight excerpts. Mean reciprocal rank averages one divided by the intended source's rank. Recall at 3 counts queries where that source appears among the first three. The reranking endpoint accepted the requested model alias and did not include a served model ID in its responses. This is a small documentation lookup check with task-specific labels.

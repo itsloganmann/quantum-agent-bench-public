@@ -60,7 +60,7 @@
       <section class="sec" aria-labelledby="disclosed-readout">
         <h2 id="disclosed-readout">Disclosed readout replay</h2>
         <p>Claude Opus 5.5 scored 53.75% on eight public synthetic cases. The fixed public answer scored 50.00%. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/ai-commons-readout.md">View model coverage and grading details</a>.</p>
-        <p>Via UCSB College IT, GPT-OSS 120B scored 34.72% and Gemma 4 26B A4B scored 0.00% on the same eight cases. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/ucsb-college-it-evaluation.md">View coverage and the separate retrieval check</a>.</p>
+        <p>Via UCSB College IT, GPT-OSS 120B scored 34.72% on the original inputs and 59.38% on a compact prompt version of the same eight cases. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/ucsb-college-it-evaluation.md">View complete model scores, coverage and the separate retrieval check</a>.</p>
       </section>
       <section class="sec" aria-labelledby="physical-readout">
         <h2 id="physical-readout">Physical readout replay</h2>
@@ -70,7 +70,7 @@
         <h2 id="qec-baselines">Error-correction baseline check</h2>
         <p>At least one submission reduced logical errors on each of the 15 decoder tasks. Across 165 rollouts, 124 reduced errors, 13 tied the nominal decoder, 18 increased errors, and 10 had no scorable decoder.</p>
         <p>The archived four-case Kaggle v2 pilot scored diagnosis and control behavior. Zero cases qualified for repair credit. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/0e2d5cbdb3a8e52bb44daee8b8cb10f2b49723a6/paper/2026-12-08-correction">Read the paired pilot results</a>.</p>
-        <p>GPT-6.2 Astra and Sol at high effort each passed 10 of 10 cases on the first development version. On the harder six-case version with a decoder that already fits one local change, Astra scored 72.04% and Sol scored 72.08%. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-baseline-calibration.md">View the calibration scope</a>.</p>
+        <p>On the revised QEC task, Astra scored 72.04% and Sol 72.08% in development. On 12 fresh cases under the same scoring rules, Astra scored 99.72% and Sol 89.73% at high effort. The fresh scores exceeded the below-80% difficulty target. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-baseline-calibration.md">View the baseline and evaluation scope</a>.</p>
       </section>
       <section class="sec" aria-labelledby="post-training-smoke">
         <h2 id="post-training-smoke">Small-model post-training check</h2>

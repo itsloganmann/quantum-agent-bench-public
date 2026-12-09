@@ -16,3 +16,14 @@ In each repair case, the submitted adjustment reduced logical errors by 65 to 23
 The second development version showed only 2,400 shots per input window and used a baseline fitted to the deployment observations with one local adjustment. Agent submissions could specify two adjustments. Two unchanged controls, two diagnosis-only cases and two repair cases were matched across models. On this six-case check, Astra scored **72.04%** and Sol **72.08%**, both at high reasoning effort.
 
 Both models improved one repair case and worsened the other. On 300,000 fresh simulated shots per case, Astra's two repairs changed the logical-error count by −447 and +56 versus the fitted baseline. Sol's changed it by −449 and +67. Both called one unchanged control a change. These six development cases give preliminary difficulty evidence. They are outside the final held-out study and leaderboard.
+
+## Frozen 12-case follow-up
+
+We generated 12 fresh simulated inputs under the same version before running either model. Each panel included four unchanged controls, four diagnosis-only cases and four repair cases. The two models shared the same scoring rules and independently sampled test shots for each case.
+
+| Model | Six-case development mean | Frozen 12-case mean | Repair cases with fewer logical errors |
+| --- | ---: | ---: | ---: |
+| GPT-6.2 Astra, high | 72.04% | 99.72% | 4/4 |
+| GPT-6.2 Sol, high | 72.08% | 89.73% | 4/4 |
+
+Both models improved every repair case relative to the one-change fit. Astra lost some recovery credit on one repair. Sol lost recovery credit on two repairs and falsely called one unchanged control a change. The harder version still exceeded the below-80% target on fresh cases. Keep these follow-up scores separate from the released leaderboard and from the earlier development means.
