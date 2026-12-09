@@ -8,6 +8,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Public software v0.3.0](https://doi.org/10.5281/zenodo.24754604), [readout data](https://doi.org/10.5281/zenodo.24873733), and [instructions for the eight-case replay](docs/readout-release.md)
 - [Public replay kit](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) and [source pinned by the paper](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch)
 - [AI Commons disclosed readout replay](docs/ai-commons-readout.md) · Claude Opus 5.5 scored 53.75% on eight public synthetic cases.
+- [Fresh physical readout replay](docs/garnet-replay.md) · two archived model rules scored 67.02% on a fresh IQM Garnet acquisition.
 
 ## Tasks
 
