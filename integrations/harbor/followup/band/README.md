@@ -35,4 +35,8 @@ GPT-6.2 Astra and GPT-6.2 Sol each completed the same five showcase tasks at med
 
 All ten low-effort showcase grades replayed on the same held-out inputs and graders. Both models matched their medium- and high-effort scores on all five tasks. On the separate original Garnet acquisition, both models again scored 65.75%.
 
+## All six reasoning settings
+
+At extra-high, max and ultra effort, all 30 showcase grades replayed on the same inputs and scorers as high effort. Both models again matched their earlier scores. Including the two separate original Garnet grades per effort, all 36 additional grades matched. Each model used one rollout per task and effort.
+
 Run the [export script](export.py) with a new private 32-byte hexadecimal seed and a split name. The agent container sees a calibration observation file. The independent outcomes stay inside the verifier container. The generator uses NumPy and Stim. Subsequent rollouts on new simulator cases have their own score receipts. [Earlier showcase versions](../README.md)

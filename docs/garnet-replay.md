@@ -20,4 +20,6 @@ GPT-6.2 Astra and GPT-6.2 Sol also completed the same task at medium reasoning e
 
 At low reasoning effort, both models again scored **65.75%**. Both submissions replayed with the same grader and original measurements.
 
+Both models also scored **65.75%** at extra-high, max and ultra effort on the original acquisition. All six of these submitted answers replayed against the same archived measurements.
+
 Created using IQM Resonance. [Existing hardware task and grader](../integrations/harbor/hardware_readout/)
