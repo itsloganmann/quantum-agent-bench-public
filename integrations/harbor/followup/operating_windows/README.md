@@ -46,6 +46,17 @@ Both models also completed all 18 low-effort grades with the same inputs and sco
 
 The low-to-high mean differences were 0.10 percentage points for Astra and 0.08 points for Sol. The comparison uses one rollout per task, model and effort setting on these 18 inputs. It measures choices among the supplied policies in these simulations.
 
+## Separate mixed-device pulse comparison
+
+The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
+
+| Task | Astra medium | Astra high | Sol medium | Sol high |
+| --- | ---: | ---: | ---: | ---: |
+| Control pulses 03 | 87.57% | 70.00% | 76.54% | 76.51% |
+| Control pulses 06 | 66.54% | 64.40% | 15.57% | 70.00% |
+
+Astra exceeded the 80% difficulty target at medium effort on Control pulses 03. On Control pulses 06, Sol's medium-effort answer missed the drive-compression check on both devices and recovered less of the available repair credit. Each row uses one rollout per model and effort. These grades describe the submitted choices on two tasks.
+
 ## Try a new set of windows in Harbor
 
 Run these commands from the repository root with uv and Docker available.
