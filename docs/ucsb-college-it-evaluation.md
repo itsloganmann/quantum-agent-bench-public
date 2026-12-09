@@ -26,6 +26,20 @@ On the same eight disclosed cases, we replaced raw labeled calibration rows with
 
 Both completed Gemma panels failed reply validation on all eight cases. Qwen failed reply validation on seven and failed the change check on the remaining case. The quantized Gemma endpoint returned HTTP 499 on one case after a sequential retry. The incomplete panel has no comparable mean.
 
+## Public operating-window examples
+
+We generated two new examples from the public operating-window task code, one for control pulses and one for readout. Each example has eight windows. Models used the same observations, options, scorer, and 2,048-token output limit. The table reports individual task scores. The examples are separate from the disclosed readout replay and the private 18-task operating-window scores. [Task contract and simulator](https://github.com/itsloganmann/quantum-agent-bench-public/tree/54f49d083e22b5a17661c487c76bdf4af80f44cd/integrations/harbor/followup/operating_windows)
+
+| UCSB College IT model ID | Control pulses | Readout |
+| --- | ---: | ---: |
+| `gemma-4-26b-a4b-it` | 63.12% | 74.51% |
+| `gemma-4-26b-a4b-it-qat` | 61.48% | 73.84% |
+| `gemma-4-31b` | 66.21% | 74.52% |
+| `gpt-oss-120b` | Unscored | 73.78% |
+| `qwen3.8-27b` | 64.60% | 74.70% |
+
+GPT-OSS 120B reached the output limit on the control-pulse example. Every generation endpoint in the verified catalog now has at least one score across the campus evaluations. The remaining incomplete panels retain their individual outcomes.
+
 ## Documentation retrieval check
 
 We froze 12 queries and one intended source per query over eight public documentation excerpts at commit `bd3bfef9c5793ea33a7419dd333734c456fec8a0`. Each method ranked the same eight excerpts. Mean reciprocal rank averages one divided by the intended source's rank. Recall at 3 counts queries where that source appears among the first three. The reranking endpoint accepted the requested model alias and did not include a served model ID in its responses. This is a small documentation lookup check with task-specific labels.
