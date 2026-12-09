@@ -186,10 +186,13 @@ footer.end a { color: var(--ink-2) } footer.end .links { display: flex; flex-wra
   .hero { grid-template-columns: minmax(0, 1fr); gap: 24px }
   .wall { grid-template-columns: repeat(2, minmax(0, 1fr)) }
 }
-@media (max-width: 720px) {
+@media (max-width: 960px) {
   :root { --nav-h: 80px }
-  .nav { flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 8px } .nav .ext a { display: none }
+  .nav { flex-wrap: wrap; gap: 4px 14px; padding-top: 10px; padding-bottom: 8px }
   .nav .main { order: 3; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 0 12px; overflow: visible }
+}
+@media (max-width: 720px) {
+  .nav .ext a { display: none }
   .stage .cap, .hs { display: none }
   .device { grid-template-columns: minmax(0, 1fr) } .stage { min-height: 320px; border-right: 0; border-bottom: 1px solid var(--rule) }
   .benches button { grid-template-columns: 76px minmax(0, 1fr) } .benches em { grid-column: 2; text-align: left }
