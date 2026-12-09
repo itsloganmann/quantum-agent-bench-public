@@ -26,6 +26,17 @@ Eight subscription-backed Codex models completed the same 18 sealed operating-wi
 
 Five Terra responses and eleven GPT-6.1 Sol responses used commands in the initial no-tool runs. Those attempts were unscored. The replacement attempts used the same inputs with the shell tool disabled. Every grade in the table was reproduced with the pinned grader against the exact submitted answer. The earlier Astra and Sol results retain their original task version and scoring.
 
+## Matched reasoning efforts
+
+GPT-6.2 Astra and Sol each completed 18 new medium-effort rollouts on the same task versions and inputs used at high effort. All 36 new grades replayed with the same scorer. Each task has equal weight.
+
+| Model ID | Medium control pulses | Medium readout | Medium overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6.2-astra` | 69.16% | 75.01% | 72.74% | 72.83% |
+| `gpt-6.2-sol` | 69.24% | 75.03% | 72.78% | 72.80% |
+
+The observed mean differences were 0.09 percentage points for Astra and 0.02 points for Sol. The comparison uses one rollout per task, model and setting on these 18 inputs.
+
 ## Try a new set of windows in Harbor
 
 Run these commands from the repository root with uv and Docker available.
