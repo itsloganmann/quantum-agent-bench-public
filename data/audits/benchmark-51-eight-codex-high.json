@@ -1,0 +1,836 @@
+{
+  "schema_version": 1,
+  "reasoning_effort": "high",
+  "model_ids": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol",
+    "gpt-6.1-terra",
+    "gpt-6.1-sol",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6-luna",
+    "gpt-5.6-luna"
+  ],
+  "tasks": [
+    {
+      "name": "Control pulses 01",
+      "environment": "control-pulses",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.6229642579106455,
+        "gpt-6.2-sol": 0.6357775385916894,
+        "gpt-6.1-terra": 0.16858492611774603,
+        "gpt-6.1-sol": 0.6222017012868404,
+        "gpt-6-astra": 0.6220564746687518,
+        "gpt-6-sol": 0.17966615431536312,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Control pulses 02",
+      "environment": "control-pulses",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.27060946749104847,
+        "gpt-6.2-sol": 0.5807870232340457,
+        "gpt-6.1-terra": 0.0,
+        "gpt-6.1-sol": 0.26330319323678797,
+        "gpt-6-astra": 0.2616142958617391,
+        "gpt-6-sol": 0.0,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Control pulses 03",
+      "environment": "control-pulses",
+      "version": "mixed-device-v3",
+      "scores": {
+        "gpt-6.2-astra": 0.7,
+        "gpt-6.2-sol": 0.7651394142627582,
+        "gpt-6.1-terra": 0.03438834848918886,
+        "gpt-6.1-sol": 0.519359794935722,
+        "gpt-6-astra": 0.7658380132894473,
+        "gpt-6-sol": 0.03166255020469667,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Control pulses 04",
+      "environment": "control-pulses",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.69415283203125,
+        "gpt-6.2-sol": 0.69415283203125,
+        "gpt-6.1-terra": 0.69415283203125,
+        "gpt-6.1-sol": 0.69415283203125,
+        "gpt-6-astra": 0.69415283203125,
+        "gpt-6-sol": 0.69415283203125,
+        "gpt-6-luna": 0.69415283203125,
+        "gpt-5.6-luna": 0.69415283203125
+      }
+    },
+    {
+      "name": "Control pulses 05",
+      "environment": "control-pulses",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.6839599609375,
+        "gpt-6.2-sol": 0.6839599609375,
+        "gpt-6.1-terra": 0.6839599609375,
+        "gpt-6.1-sol": 0.6839599609375,
+        "gpt-6-astra": 0.6839599609375,
+        "gpt-6-sol": 0.6839599609375,
+        "gpt-6-luna": 0.6839599609375,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Control pulses 06",
+      "environment": "control-pulses",
+      "version": "mixed-device-v3",
+      "scores": {
+        "gpt-6.2-astra": 0.6440317319451516,
+        "gpt-6.2-sol": 0.6999704883790939,
+        "gpt-6.1-terra": 0.1377385771218828,
+        "gpt-6.1-sol": 0.6652822218577304,
+        "gpt-6-astra": 0.6650962729605489,
+        "gpt-6-sol": 0.4601152361664116,
+        "gpt-6-luna": 9.384681093950491e-10,
+        "gpt-5.6-luna": 0.46324077850509054
+      }
+    },
+    {
+      "name": "Control pulses 07",
+      "environment": "control-pulses",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.7021026611328125,
+        "gpt-6.2-sol": 0.7037353515625,
+        "gpt-6.1-terra": 0.7021026611328125,
+        "gpt-6.1-sol": 0.7021026611328125,
+        "gpt-6-astra": 0.7021026611328125,
+        "gpt-6-sol": 0.7021026611328125,
+        "gpt-6-luna": 0.7037353515625,
+        "gpt-5.6-luna": 0.6943359375
+      }
+    },
+    {
+      "name": "Control pulses 08",
+      "environment": "control-pulses",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.49993218990124383,
+        "gpt-6.2-sol": 0.4545548067349596,
+        "gpt-6.1-terra": 0.11583082033403826,
+        "gpt-6.1-sol": 0.45249617857461966,
+        "gpt-6-astra": 0.4524994403290662,
+        "gpt-6-sol": 0.3935399868020909,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.16373322798676787
+      }
+    },
+    {
+      "name": "Control pulses 09",
+      "environment": "control-pulses",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.5,
+        "gpt-6.2-sol": 0.7697075294896882,
+        "gpt-6.1-terra": 0.21685774241254857,
+        "gpt-6.1-sol": 0.21573738400177378,
+        "gpt-6-astra": 0.21629050959667526,
+        "gpt-6-sol": 0.5120956410082629,
+        "gpt-6-luna": 4.025964473478209e-10,
+        "gpt-5.6-luna": 0.5168155779943716
+      }
+    },
+    {
+      "name": "Control pulses 10",
+      "environment": "control-pulses",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.6930694580078125,
+        "gpt-6.2-sol": 0.6930694580078125,
+        "gpt-6.1-terra": 0.6930694580078125,
+        "gpt-6.1-sol": 0.6930694580078125,
+        "gpt-6-astra": 0.6930694580078125,
+        "gpt-6-sol": 0.6930694580078125,
+        "gpt-6-luna": 0.6930694580078125,
+        "gpt-5.6-luna": 0.67486572265625
+      }
+    },
+    {
+      "name": "Control pulses 11",
+      "environment": "control-pulses",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.707366943359375,
+        "gpt-6.2-sol": 0.707366943359375,
+        "gpt-6.1-terra": 0.7021331787109375,
+        "gpt-6.1-sol": 0.707366943359375,
+        "gpt-6-astra": 0.7034759521484375,
+        "gpt-6-sol": 0.707366943359375,
+        "gpt-6-luna": 0.702850341796875,
+        "gpt-5.6-luna": 0.7021331787109375
+      }
+    },
+    {
+      "name": "Control pulses 12",
+      "environment": "control-pulses",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.696502685546875,
+        "gpt-6.2-sol": 0.696502685546875,
+        "gpt-6.1-terra": 0.696502685546875,
+        "gpt-6.1-sol": 0.696502685546875,
+        "gpt-6-astra": 0.696502685546875,
+        "gpt-6-sol": 0.696502685546875,
+        "gpt-6-luna": 0.696502685546875,
+        "gpt-5.6-luna": 0.696502685546875
+      }
+    },
+    {
+      "name": "Control pulses 13",
+      "environment": "control-pulses",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.673614501953125,
+        "gpt-6.2-sol": 0.673614501953125,
+        "gpt-6.1-terra": 0.673614501953125,
+        "gpt-6.1-sol": 0.673614501953125,
+        "gpt-6-astra": 0.673614501953125,
+        "gpt-6-sol": 0.673614501953125,
+        "gpt-6-luna": 0.673614501953125,
+        "gpt-5.6-luna": 0.6668548583984375
+      }
+    },
+    {
+      "name": "Control pulses 14",
+      "environment": "control-pulses",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.6059451983818182,
+        "gpt-6.2-sol": 0.43390041146396163,
+        "gpt-6.1-terra": 0.3659858204890677,
+        "gpt-6.1-sol": 0.6058546499230865,
+        "gpt-6-astra": 0.6004247506551073,
+        "gpt-6-sol": 0.14179521975819273,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Control pulses 15",
+      "environment": "control-pulses",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.4843700057447049,
+        "gpt-6.2-sol": 0.4412632001073877,
+        "gpt-6.1-terra": 0.0,
+        "gpt-6.1-sol": 0.4,
+        "gpt-6-astra": 0.6445552987312058,
+        "gpt-6-sol": 0.0,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Error correction 01",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.2539840637450199,
+        "gpt-6.2-sol": 0.2539840637450199,
+        "gpt-6.1-terra": 0.2539840637450199,
+        "gpt-6.1-sol": 0.42828685258964144,
+        "gpt-6-astra": 0.43227091633466136,
+        "gpt-6-sol": 0.2539840637450199,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Error correction 02",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.627906976744186,
+        "gpt-6.2-sol": 0.7034883720930233,
+        "gpt-6.1-terra": 0.627906976744186,
+        "gpt-6.1-sol": 0.627906976744186,
+        "gpt-6-astra": 0.627906976744186,
+        "gpt-6-sol": 0.0,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.017441860465116324
+      }
+    },
+    {
+      "name": "Error correction 03",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.6863905325443788,
+        "gpt-6.2-sol": 0.6863905325443788,
+        "gpt-6.1-terra": 0.6863905325443788,
+        "gpt-6.1-sol": 0.7869822485207101,
+        "gpt-6-astra": 0.6923076923076923,
+        "gpt-6-sol": 0.0,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Error correction 04",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.28911704312114983,
+        "gpt-6.2-sol": 0.28911704312114983,
+        "gpt-6.1-terra": 0.3041067761806981,
+        "gpt-6.1-sol": 0.3398357289527721,
+        "gpt-6-astra": 0.3991786447638604,
+        "gpt-6-sol": 0.28911704312114983,
+        "gpt-6-luna": 0.0012320328542093954,
+        "gpt-5.6-luna": 0.17351129363449685
+      }
+    },
+    {
+      "name": "Error correction 05",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.546882325363338,
+        "gpt-6.2-sol": 0.546882325363338,
+        "gpt-6.1-terra": 0.546882325363338,
+        "gpt-6.1-sol": 0.60056258790436,
+        "gpt-6-astra": 0.6038443506797937,
+        "gpt-6-sol": 0.420534458509142,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.27238631036099387
+      }
+    },
+    {
+      "name": "Error correction 06",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.46628315755832533,
+        "gpt-6.2-sol": 0.46596356663470756,
+        "gpt-6.1-terra": 0.46788111217641415,
+        "gpt-6.1-sol": 0.5471396612336209,
+        "gpt-6-astra": 0.5091083413231063,
+        "gpt-6-sol": 0.2806008309364014,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Error correction 07",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.5818249212330882,
+        "gpt-6.2-sol": 0.5181936121579045,
+        "gpt-6.1-terra": 0.42058441959597215,
+        "gpt-6.1-sol": 0.5882498301105826,
+        "gpt-6-astra": 0.49020819175881886,
+        "gpt-6-sol": 0.4654352257984803,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": null
+      }
+    },
+    {
+      "name": "Error correction 08",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.6510721247563352,
+        "gpt-6.2-sol": 0.6368699526594263,
+        "gpt-6.1-terra": 0.46588693957115007,
+        "gpt-6.1-sol": 0.24784182678919517,
+        "gpt-6-astra": 0.5140629351155667,
+        "gpt-6-sol": 0.2706766917293233,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Error correction 09",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.34612031386224934,
+        "gpt-6.2-sol": 0.3380993897122929,
+        "gpt-6.1-terra": 0.34088927637314737,
+        "gpt-6.1-sol": 0.4449869224062773,
+        "gpt-6-astra": 0.42127288578901484,
+        "gpt-6-sol": 0.3626852659110724,
+        "gpt-6-luna": null,
+        "gpt-5.6-luna": 0.0010462074978203585
+      }
+    },
+    {
+      "name": "Error correction 10",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.4787077826725404,
+        "gpt-6.2-sol": 0.18318649045521285,
+        "gpt-6.1-terra": 0.4676945668135095,
+        "gpt-6.1-sol": 0.1464757709251101,
+        "gpt-6-astra": 0.19346549192364162,
+        "gpt-6-sol": 0.3017621145374449,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Error correction 11",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.3234960272417708,
+        "gpt-6.2-sol": 0.7128263337116912,
+        "gpt-6.1-terra": 0.5788876276958003,
+        "gpt-6.1-sol": 0.3269012485811579,
+        "gpt-6-astra": 0.3280363223609535,
+        "gpt-6-sol": 0.2508513053348468,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0
+      }
+    },
+    {
+      "name": "Error correction 12",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.6430738119312437,
+        "gpt-6.2-sol": 0.43579373104145597,
+        "gpt-6.1-terra": 0.6430738119312437,
+        "gpt-6.1-sol": 0.4630940343781597,
+        "gpt-6-astra": 0.4499494438827098,
+        "gpt-6-sol": 0.05257836198179972,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": null
+      }
+    },
+    {
+      "name": "Error correction 13",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.23681541582150098,
+        "gpt-6.2-sol": 0.23833671399594308,
+        "gpt-6.1-terra": 0.18509127789046648,
+        "gpt-6.1-sol": 0.39198782961460443,
+        "gpt-6-astra": 0.23580121703853946,
+        "gpt-6-sol": 0.008113590263691661,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": 0.0005070993914806216
+      }
+    },
+    {
+      "name": "Error correction 14",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.4119718309859155,
+        "gpt-6.2-sol": 0.6431924882629109,
+        "gpt-6.1-terra": 0.6373239436619718,
+        "gpt-6.1-sol": 0.6455399061032865,
+        "gpt-6-astra": 0.6607981220657276,
+        "gpt-6-sol": 0.2887323943661972,
+        "gpt-6-luna": 0.4624413145539906,
+        "gpt-5.6-luna": null
+      }
+    },
+    {
+      "name": "Error correction 15",
+      "environment": "error-correction",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.4580052493438321,
+        "gpt-6.2-sol": 0.49737532808398954,
+        "gpt-6.1-terra": 0.4173228346456693,
+        "gpt-6.1-sol": 0.5695538057742783,
+        "gpt-6-astra": 0.48556430446194226,
+        "gpt-6-sol": 0.11942257217847771,
+        "gpt-6-luna": 0.0,
+        "gpt-5.6-luna": null
+      }
+    },
+    {
+      "name": "Readout 01",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.752716064453125,
+        "gpt-6.2-sol": 0.7516021728515625,
+        "gpt-6.1-terra": 0.7510833740234375,
+        "gpt-6.1-sol": 0.7512664794921875,
+        "gpt-6-astra": 0.7512664794921875,
+        "gpt-6-sol": 0.7512664794921875,
+        "gpt-6-luna": 0.75067138671875,
+        "gpt-5.6-luna": 0.7516021728515625
+      }
+    },
+    {
+      "name": "Readout 02",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.748382568359375,
+        "gpt-6.2-sol": 0.748382568359375,
+        "gpt-6.1-terra": 0.748382568359375,
+        "gpt-6.1-sol": 0.748382568359375,
+        "gpt-6-astra": 0.748382568359375,
+        "gpt-6-sol": 0.748382568359375,
+        "gpt-6-luna": 0.748382568359375,
+        "gpt-5.6-luna": 0.748382568359375
+      }
+    },
+    {
+      "name": "Readout 03",
+      "environment": "readout",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.6407971150243535,
+        "gpt-6.2-sol": 0.433172536530536,
+        "gpt-6.1-terra": 0.4125843012364183,
+        "gpt-6.1-sol": 0.3439490445859875,
+        "gpt-6-astra": 0.4071843387036349,
+        "gpt-6-sol": 0.5463110403397029,
+        "gpt-6-luna": 0.125,
+        "gpt-5.6-luna": 0.075
+      }
+    },
+    {
+      "name": "Readout 04",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.7496414184570312,
+        "gpt-6.2-sol": 0.7475662231445312,
+        "gpt-6.1-terra": 0.747344970703125,
+        "gpt-6.1-sol": 0.747344970703125,
+        "gpt-6-astra": 0.7496414184570312,
+        "gpt-6-sol": 0.747344970703125,
+        "gpt-6-luna": 0.7496414184570312,
+        "gpt-5.6-luna": 0.7496414184570312
+      }
+    },
+    {
+      "name": "Readout 05",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.7518768310546875,
+        "gpt-6.2-sol": 0.7518768310546875,
+        "gpt-6.1-terra": 0.743560791015625,
+        "gpt-6.1-sol": 0.7518768310546875,
+        "gpt-6-astra": 0.7518768310546875,
+        "gpt-6-sol": 0.7518768310546875,
+        "gpt-6-luna": 0.7518768310546875,
+        "gpt-5.6-luna": 0.7373886108398438
+      }
+    },
+    {
+      "name": "Readout 06",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.7464065551757812,
+        "gpt-6.2-sol": 0.7464065551757812,
+        "gpt-6.1-terra": 0.7468795776367188,
+        "gpt-6.1-sol": 0.743804931640625,
+        "gpt-6-astra": 0.7468795776367188,
+        "gpt-6-sol": 0.743804931640625,
+        "gpt-6-luna": 0.738067626953125,
+        "gpt-5.6-luna": 0.743804931640625
+      }
+    },
+    {
+      "name": "Readout 07",
+      "environment": "readout",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.4650000000000001,
+        "gpt-6.2-sol": 0.7350000000000003,
+        "gpt-6.1-terra": 0.8333333333333333,
+        "gpt-6.1-sol": 0.3524999999999992,
+        "gpt-6-astra": 0.3524999999999992,
+        "gpt-6-sol": 0.4999999999999991,
+        "gpt-6-luna": 0.15,
+        "gpt-5.6-luna": 0.4074999999999993
+      }
+    },
+    {
+      "name": "Readout 08",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.7525253295898438,
+        "gpt-6.2-sol": 0.7525253295898438,
+        "gpt-6.1-terra": 0.75146484375,
+        "gpt-6.1-sol": 0.7525253295898438,
+        "gpt-6-astra": 0.7509002685546875,
+        "gpt-6-sol": 0.7509002685546875,
+        "gpt-6-luna": 0.7519683837890625,
+        "gpt-5.6-luna": 0.7519683837890625
+      }
+    },
+    {
+      "name": "Readout 09",
+      "environment": "readout",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.5917431192660549,
+        "gpt-6.2-sol": 0.6853211009174309,
+        "gpt-6.1-terra": 0.5683486238532108,
+        "gpt-6.1-sol": 0.4651376146788983,
+        "gpt-6-astra": 0.8999999999999999,
+        "gpt-6-sol": 0.6288990825688069,
+        "gpt-6-luna": 0.42522935779816506,
+        "gpt-5.6-luna": 0.15
+      }
+    },
+    {
+      "name": "Readout 10",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.7531814575195312,
+        "gpt-6.2-sol": 0.7531814575195312,
+        "gpt-6.1-terra": 0.7518157958984375,
+        "gpt-6.1-sol": 0.7546539306640625,
+        "gpt-6-astra": 0.7546539306640625,
+        "gpt-6-sol": 0.7512893676757812,
+        "gpt-6-luna": 0.7546539306640625,
+        "gpt-5.6-luna": 0.7512893676757812
+      }
+    },
+    {
+      "name": "Readout 11",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.7523422241210938,
+        "gpt-6.2-sol": 0.7523422241210938,
+        "gpt-6.1-terra": 0.7523422241210938,
+        "gpt-6.1-sol": 0.7523422241210938,
+        "gpt-6-astra": 0.7523422241210938,
+        "gpt-6-sol": 0.7523422241210938,
+        "gpt-6-luna": 0.7523422241210938,
+        "gpt-5.6-luna": 0.7378082275390625
+      }
+    },
+    {
+      "name": "Readout 12",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.75335693359375,
+        "gpt-6.2-sol": 0.7502059936523438,
+        "gpt-6.1-terra": 0.7513885498046875,
+        "gpt-6.1-sol": 0.7482376098632812,
+        "gpt-6-astra": 0.7466354370117188,
+        "gpt-6-sol": 0.749114990234375,
+        "gpt-6-luna": 0.7482376098632812,
+        "gpt-5.6-luna": 0.7459640502929688
+      }
+    },
+    {
+      "name": "Readout 13",
+      "environment": "readout",
+      "version": "original three-environment evaluation",
+      "scores": {
+        "gpt-6.2-astra": 0.2860981308411216,
+        "gpt-6.2-sol": 0.2216121495327102,
+        "gpt-6.1-terra": 0.16471962616822544,
+        "gpt-6.1-sol": 0.7264018691588783,
+        "gpt-6-astra": 0.8049065420560751,
+        "gpt-6-sol": 0.8077102803738319,
+        "gpt-6-luna": 0.5,
+        "gpt-5.6-luna": 0.5
+      }
+    },
+    {
+      "name": "Readout 14",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.7533111572265625,
+        "gpt-6.2-sol": 0.7533111572265625,
+        "gpt-6.1-terra": 0.7533111572265625,
+        "gpt-6.1-sol": 0.7533111572265625,
+        "gpt-6-astra": 0.7533111572265625,
+        "gpt-6-sol": 0.7533111572265625,
+        "gpt-6-luna": 0.749969482421875,
+        "gpt-5.6-luna": 0.7533111572265625
+      }
+    },
+    {
+      "name": "Readout 15",
+      "environment": "readout",
+      "version": "operating-windows-v2",
+      "scores": {
+        "gpt-6.2-astra": 0.7442855834960938,
+        "gpt-6.2-sol": 0.7442855834960938,
+        "gpt-6.1-terra": 0.7339553833007812,
+        "gpt-6.1-sol": 0.7442855834960938,
+        "gpt-6-astra": 0.7442855834960938,
+        "gpt-6-sol": 0.7392044067382812,
+        "gpt-6-luna": 0.7426376342773438,
+        "gpt-5.6-luna": 0.7432632446289062
+      }
+    },
+    {
+      "name": "Pulse-search budget",
+      "environment": "showcase",
+      "version": "pulse-budget-v4",
+      "scores": {
+        "gpt-6.2-astra": 0.668060302734375,
+        "gpt-6.2-sol": 0.668060302734375,
+        "gpt-6.1-terra": 0.668060302734375,
+        "gpt-6.1-sol": 0.668060302734375,
+        "gpt-6-astra": 0.668060302734375,
+        "gpt-6-sol": 0.668060302734375,
+        "gpt-6-luna": 0.668060302734375,
+        "gpt-5.6-luna": 0.668060302734375
+      }
+    },
+    {
+      "name": "Missing detector recovery",
+      "environment": "showcase",
+      "version": "detector-transfer-v4",
+      "scores": {
+        "gpt-6.2-astra": 0.659883035210787,
+        "gpt-6.2-sol": 0.659883035210787,
+        "gpt-6.1-terra": 0.659883035210787,
+        "gpt-6.1-sol": 0.659883035210787,
+        "gpt-6-astra": 0.659883035210787,
+        "gpt-6-sol": 0.659883035210787,
+        "gpt-6-luna": 0.659883035210787,
+        "gpt-5.6-luna": 0.659883035210787
+      }
+    },
+    {
+      "name": "Readout threshold",
+      "environment": "showcase",
+      "version": "readout-window-v3",
+      "scores": {
+        "gpt-6.2-astra": 0.6684341430664062,
+        "gpt-6.2-sol": 0.6684341430664062,
+        "gpt-6.1-terra": 0.6684341430664062,
+        "gpt-6.1-sol": 0.6684341430664062,
+        "gpt-6-astra": 0.6684341430664062,
+        "gpt-6-sol": 0.6684341430664062,
+        "gpt-6-luna": 0.6684341430664062,
+        "gpt-5.6-luna": 0.6684341430664062
+      }
+    },
+    {
+      "name": "Robust pulse retune",
+      "environment": "showcase",
+      "version": "pulse-retune-v4",
+      "scores": {
+        "gpt-6.2-astra": 0.6668548583984375,
+        "gpt-6.2-sol": 0.6668548583984375,
+        "gpt-6.1-terra": 0.6668548583984375,
+        "gpt-6.1-sol": 0.6668548583984375,
+        "gpt-6-astra": 0.6668548583984375,
+        "gpt-6-sol": 0.6668548583984375,
+        "gpt-6-luna": 0.6668548583984375,
+        "gpt-5.6-luna": 0.6668548583984375
+      }
+    },
+    {
+      "name": "Post-quantum rehearsal",
+      "environment": "showcase",
+      "version": "pqc-migration-v5",
+      "scores": {
+        "gpt-6.2-astra": 0.6657867431640625,
+        "gpt-6.2-sol": 0.6657867431640625,
+        "gpt-6.1-terra": 0.6657867431640625,
+        "gpt-6.1-sol": 0.6657867431640625,
+        "gpt-6-astra": 0.6657867431640625,
+        "gpt-6-sol": 0.6657867431640625,
+        "gpt-6-luna": 0.6657867431640625,
+        "gpt-5.6-luna": 0.6229400634765625
+      }
+    },
+    {
+      "name": "Identify overlapping preparations",
+      "environment": "hardware",
+      "version": "hardware-readout-weak-preparation-v3",
+      "scores": {
+        "gpt-6.2-astra": 0.657470703125,
+        "gpt-6.2-sol": 0.657470703125,
+        "gpt-6.1-terra": 0.657470703125,
+        "gpt-6.1-sol": 0.657470703125,
+        "gpt-6-astra": 0.657470703125,
+        "gpt-6-sol": 0.657470703125,
+        "gpt-6-luna": 0.657470703125,
+        "gpt-5.6-luna": 0.657470703125
+      }
+    }
+  ],
+  "task_count": 51,
+  "planned_and_reviewed_rollouts": 408,
+  "scored_rollouts": 403,
+  "common_scored_tasks": 46,
+  "models": {
+    "gpt-6.2-astra": {
+      "scored": 51,
+      "unscored": 0,
+      "mean_on_common_scored_tasks": 0.6079876438649865,
+      "mean_all_51": 0.5962436812773668
+    },
+    "gpt-6.2-sol": {
+      "scored": 51,
+      "unscored": 0,
+      "mean_on_common_scored_tasks": 0.6231267219316753,
+      "mean_all_51": 0.6097349756493259
+    },
+    "gpt-6.1-terra": {
+      "scored": 51,
+      "unscored": 0,
+      "mean_on_common_scored_tasks": 0.5362312743073879,
+      "mean_all_51": 0.5318790765558402
+    },
+    "gpt-6.1-sol": {
+      "scored": 51,
+      "unscored": 0,
+      "mean_on_common_scored_tasks": 0.5904659745429226,
+      "mean_all_51": 0.5857423397597455
+    },
+    "gpt-6-astra": {
+      "scored": 51,
+      "unscored": 0,
+      "mean_on_common_scored_tasks": 0.6154889595429424,
+      "mean_all_51": 0.6043193154300699
+    },
+    "gpt-6-sol": {
+      "scored": 51,
+      "unscored": 0,
+      "mean_on_common_scored_tasks": 0.5076854850909343,
+      "mean_all_51": 0.48318404185135305
+    },
+    "gpt-6-luna": {
+      "scored": 50,
+      "unscored": 1,
+      "mean_on_common_scored_tasks": 0.3972670740480029,
+      "mean_all_51": null
+    },
+    "gpt-5.6-luna": {
+      "scored": 47,
+      "unscored": 4,
+      "mean_on_common_scored_tasks": 0.4136314913585743,
+      "mean_all_51": null
+    }
+  },
+  "measurement_note": "Each task uses its version-specific rubric. Error correction reports nonnegative improvement in logical error rate relative to the nominal decoder. Null marks a reviewed rollout with no measurable grade. Mean on common scored tasks gives every included task equal weight."
+}
