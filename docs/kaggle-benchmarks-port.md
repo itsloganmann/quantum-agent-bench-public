@@ -17,7 +17,7 @@ Each task uses its own rubric and synthetic case set. We verified the model-faci
 
 ## Additional public pilot results
 
-These 11 Kaggle runs cover 76 model responses across the published version 2 pilot tasks. Each cell gives the replayed score and the number of valid submissions out of the cases run. An empty cell means no verified result in this update.
+These 14 Kaggle runs cover 96 model responses across the published version 2 pilot tasks. Each cell gives the replayed score and the number of valid submissions out of the cases run. An empty cell means no verified result in this update.
 
 | Model | Control pulses | Readout | Structured error correction |
 | --- | ---: | ---: | ---: |
@@ -25,6 +25,7 @@ These 11 Kaggle runs cover 76 model responses across the published version 2 pil
 | GPT-5.4 nano | 37.5% (4/8) | 0.0% (0/8) | 7.5% (2/4) |
 | Gemini 3.1 Flash-Lite Preview | 0.0% (6/8) | 14.0% (3/8) | 7.5% (2/4) |
 | GPT-6 Luna | 5.0% (7/8) | 0.0% (0/8) | 57.5% (4/4) |
+| GPT-5.6 Luna | 0.0% (8/8) | 18.1% (3/8) | 40.0% (4/4) |
 
 For Gemini 4 Neon, all eight control-pulse responses reached 65,536 metered output tokens and contained empty final answers. The grader gave those submissions zero credit. The 16-case task results below use different test inputs.
 
