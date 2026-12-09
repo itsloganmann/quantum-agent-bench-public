@@ -10,3 +10,9 @@ We tested matching inputs with GPT-6.2 Astra and GPT-6.2 Sol at high reasoning e
 | GPT-6.2 Sol, high | 10/10 | 6/6 |
 
 In each repair case, the submitted adjustment reduced logical errors by 65 to 234 shots versus the unchanged decoder. These are difficulty calibration results outside the leaderboard. The perfect scores motivated a harder development version with simultaneous drift, fewer visible shots and a decoder that can already fit one change as the comparison.
+
+## Harder six-case development check
+
+The second development version showed only 2,400 shots per input window and used a baseline fitted to the deployment observations with one local adjustment. Agent submissions could specify two adjustments. Two unchanged controls, two diagnosis-only cases and two repair cases were matched across models. On this six-case check, Astra scored **72.04%** and Sol **72.08%**, both at high reasoning effort.
+
+Both models improved one repair case and worsened the other. On 300,000 fresh simulated shots per case, Astra's two repairs changed the logical-error count by −447 and +56 versus the fitted baseline. Sol's changed it by −449 and +67. Both called one unchanged control a change. These six development cases give preliminary difficulty evidence. They are outside the final held-out study and leaderboard.
