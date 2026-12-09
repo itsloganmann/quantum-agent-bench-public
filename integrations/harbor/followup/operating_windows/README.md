@@ -64,6 +64,15 @@ At extra-high effort (`xhigh`), all 36 grades replayed on the same inputs and sc
 
 Both models scored 0.03 percentage points below their high-effort means.
 
+At max effort, all 36 grades replayed on the same inputs and scorer.
+
+| Model ID | Max control pulses | Max readout | Max overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6.2-astra` | 69.30% | 75.09% | 72.84% | 72.83% |
+| `gpt-6.2-sol` | 69.24% | 75.05% | 72.79% | 72.80% |
+
+Both max-effort means differed from their high-effort means by less than 0.02 percentage points.
+
 ## Separate mixed-device pulse comparison
 
 The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
