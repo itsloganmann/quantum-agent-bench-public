@@ -1,0 +1,141 @@
+{
+  "pulse": {
+    "run_id": "7721106",
+    "notebook_sha256": "b74b5379e5c8841ed8482280c9d8a942173b15b4e3b557c7470dacede34ceafd",
+    "score": 0.375,
+    "paired": 5,
+    "old_pct": 0.04361784424924407,
+    "new_pct": 0.05041986141408383,
+    "cases": [
+      {
+        "case": 1,
+        "old_pct": 0.09230401765084603,
+        "new_pct": null
+      },
+      {
+        "case": 2,
+        "old_pct": 0.008825104142007325,
+        "new_pct": null
+      },
+      {
+        "case": 3,
+        "old_pct": 0.008825104142007325,
+        "new_pct": 0.008825104831622351
+      },
+      {
+        "case": 4,
+        "old_pct": 0.12002328704143743,
+        "new_pct": null
+      },
+      {
+        "case": 5,
+        "old_pct": 0.0818053865074386,
+        "new_pct": 0.08180538618925978
+      },
+      {
+        "case": 6,
+        "old_pct": 0.1098085223127598,
+        "new_pct": 0.14381860638629235
+      },
+      {
+        "case": 7,
+        "old_pct": 0.008825104142007325,
+        "new_pct": 0.008825104831622351
+      },
+      {
+        "case": 8,
+        "old_pct": 0.008825104142007325,
+        "new_pct": 0.008825104831622351
+      }
+    ]
+  },
+  "readout": {
+    "run_id": "7721040",
+    "notebook_sha256": "b98b04f702615da5e4c12db4c9f3bbf034602a92a7c11c272ac4f8228be27eb9",
+    "score": 0.6011286900594556,
+    "paired": 6,
+    "old_pct": 7.415277777777778,
+    "new_pct": 5.729166666666667,
+    "cases": [
+      {
+        "case": 1,
+        "old_pct": 4.958333333333333,
+        "new_pct": 2.2375
+      },
+      {
+        "case": 2,
+        "old_pct": 5.8500000000000005,
+        "new_pct": 5.095833333333333
+      },
+      {
+        "case": 3,
+        "old_pct": 24.4875,
+        "new_pct": 18.429166666666667
+      },
+      {
+        "case": 4,
+        "old_pct": 4.358333333333333,
+        "new_pct": 3.791666666666667
+      },
+      {
+        "case": 5,
+        "old_pct": 2.3791666666666664,
+        "new_pct": 2.3791666666666664
+      },
+      {
+        "case": 6,
+        "old_pct": 2.0,
+        "new_pct": null
+      },
+      {
+        "case": 7,
+        "old_pct": 2.458333333333333,
+        "new_pct": 2.4416666666666664
+      },
+      {
+        "case": 8,
+        "old_pct": 1.6208333333333336,
+        "new_pct": null
+      }
+    ]
+  },
+  "qec": {
+    "run_id": "7721165",
+    "score": 0.575,
+    "unchanged_score": 0.5,
+    "recovery_eligible": 0,
+    "pairs": 4,
+    "old_pct": 0.5203743032570358,
+    "new_pct": 0.5203743032570358,
+    "case_identity": "Reconstructed from the archived workload. Detector layout, shot counts, matching rate profiles and nominal model agree; prompt bytes differ."
+  },
+  "historical": {
+    "core_tasks": 23,
+    "unique_arm_task_pairs": 533,
+    "complete_arms": 23,
+    "partial_arms": 1,
+    "actual_submitted_reports": 478,
+    "actual_correct_reports": 321,
+    "defaults_counted_correct": 1,
+    "relative_repair_misses_among_actual_correct_reports": 177
+  },
+  "fresh_executable_replication": {
+    "episodes": 1955,
+    "reports_submitted": 1771,
+    "parser_positive": 1167,
+    "default_positive": 8,
+    "submitted_correct": 1159,
+    "relative_joint_frozen": 529,
+    "relative_joint_with_report": 527,
+    "correct_submitted_with_measured_repair": 1158,
+    "relative_repair_misses_among_correct_submitted_reports": 631,
+    "best_arm_frozen": [
+      59,
+      85
+    ],
+    "best_arm_with_report": [
+      58,
+      85
+    ]
+  }
+}
