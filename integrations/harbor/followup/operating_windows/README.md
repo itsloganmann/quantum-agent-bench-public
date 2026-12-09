@@ -93,6 +93,15 @@ The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and c
 
 Astra exceeded the 80% difficulty target at medium effort on Control pulses 03. On Control pulses 06, Sol's medium-effort answer missed the drive-compression check on both devices and recovered less of the available repair credit. Each row uses one rollout per model and effort. These grades describe the submitted choices on two tasks.
 
+### Matched low effort on both mixed-device tasks
+
+All four low-effort grades replayed on the same two-device inputs and grader as medium and high effort. Each row represents one rollout per model and effort.
+
+| Task | Astra low | Astra medium | Astra high | Sol low | Sol medium | Sol high |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Control pulses 03 | 50.00% | 87.57% | 70.00% | 74.90% | 76.54% | 76.51% |
+| Control pulses 06 | 18.33% | 66.54% | 64.40% | 66.54% | 15.57% | 70.00% |
+
 ## Try a new set of windows in Harbor
 
 Run these commands from the repository root with uv and Docker available.
