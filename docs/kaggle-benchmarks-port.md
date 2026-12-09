@@ -15,6 +15,20 @@ The [three-environment walkthrough](https://quantum-agent-bench.pages.dev/) cove
 
 Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. [The fixed readout replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) scored 0.5000 on eight disclosed synthetic cases. The hosted scores shown here used separate model submissions. The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) describes the tasks, scores, and limitations.
 
+## Additional public pilot results
+
+These 6 Kaggle runs cover 48 model responses across the published version 2 pilot tasks. Each cell gives the replayed score and the number of valid submissions out of the cases run. An empty cell means no verified result in this update.
+
+| Model | Control pulses | Readout | Structured error correction |
+| --- | ---: | ---: | ---: |
+| Gemini 4 Neon | 0.0% (0/8) | 0.0% (0/8) |  |
+| GPT-5.4 nano | 37.5% (4/8) | 0.0% (0/8) |  |
+| Gemini 3.1 Flash-Lite Preview | 0.0% (6/8) | 14.0% (3/8) |  |
+
+For Gemini 4 Neon, all eight control-pulse responses reached 65,536 metered output tokens and contained empty final answers. The grader gave those submissions zero credit. The 16-case task results below use different test inputs.
+
+[Kaggle pilot leaderboard](https://www.kaggle.com/benchmarks/loganmann24/quantum-bench/leaderboard)
+
 ## Additional hosted results (December 2026)
 
 | Model | Control pulses | Readout |
