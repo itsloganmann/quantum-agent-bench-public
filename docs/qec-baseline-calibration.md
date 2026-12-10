@@ -282,6 +282,11 @@ Both submissions independently replayed on the same original 300,000 simulated g
 
 The frozen score measures errors prevented relative to ordinary nominal matching. Astra passed all five frozen checks and made two fewer errors than adaptive correlated matching on this sample. Sol passed its report, diagnosis and adequacy checks and missed both repair checks. Its submitted decoder chose the most likely noise state per shot and used correlated matching for that state. The two-error difference for Astra is a near tie on the frozen sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+### Paired errors on the frozen Task 15 shots
+
+Astra and adaptive matching disagreed on 54 of the 300,000 logical predictions. Astra corrected 28 errors made by adaptive matching and introduced 26. Astra made fewer errors in three of six consecutive 50,000-shot blocks and more in the other three. Sol and adaptive matching disagreed on 202 predictions, with 48 corrected and 154 introduced. These differences describe the exact simulator sample used for the archived grades. The ordered blocks show variation within that sample.
+
+
 ## Reduced-observation QEC calibration v1
 
 The agent receives detector counts and correlations from 768 fit shots and 768 separate validation shots in each of three windows. Each output describes the noise and can make at most two decoder adjustments. The pooled comparison decoder uses the same visible shots and the same two-adjustment limit. The scoring also checks against the installed decoder and a fit-plus-validation comparator. On this case, the fit-plus-validation comparator retained the installed settings.
