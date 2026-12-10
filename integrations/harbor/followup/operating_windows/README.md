@@ -192,6 +192,17 @@ All 36 grades independently replayed on the same 18 sealed operating-window v2 t
 
 The overall mean weights each task equally, with one eligible rollout per model, task and effort. The rollout review linked all 288 scoring checks that lost credit to final submitted choices.
 
+### GPT-6 Luna and GPT-5.6 Luna at medium effort
+
+All 36 grades independently replayed on the same 18 frozen operating-window v2 tasks and grader used at max effort. Each model completed seven simulated control-pulse tasks and eleven simulated readout tasks.
+
+| Model ID | Control pulses | Readout | Overall |
+| --- | ---: | ---: | ---: |
+| `gpt-6-luna` | 65.53% | 73.22% | 70.23% |
+| `gpt-5.6-luna` | 68.74% | 74.27% | 72.12% |
+
+Each task has equal weight in the overall mean. Each model completed one rollout per task at this effort. The review linked all 288 grading deductions to final choices.
+
 ## Separate mixed-device pulse comparison
 
 The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
