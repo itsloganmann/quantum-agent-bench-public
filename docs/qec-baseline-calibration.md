@@ -40,6 +40,8 @@ A diagnostic replay found that three submitted decoders fell back to nominal mat
 
 We matched the original execution archive to the frozen test and reference files. The primary archive covers 15 original tasks and ten high-effort models. It has 138 numeric decoder grades from 150 planned settings. Six settings remain pending in that archive and six recorded scorer errors. The earlier suite summary also includes separate runs outside this primary archive.
 
+All six pending entries in the original archive belong to the decoder task that later adopted an accepted runtime revision. That revision has scores for all eight currently entitled high-effort models. Across the 15 current decoder tasks, 115 of 120 model settings have scores. Four archived submissions lacked the required artifacts and one called an unavailable PyMatching method.
+
 | Frozen comparison decoder | Grades with that comparison | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
 | Nominal matching | 138 | 116 | 9 | 13 |
@@ -50,3 +52,21 @@ We matched the original execution archive to the frozen test and reference files
 Each comparison uses the same 300,000 held-out simulated shots for the submission and its reference. The adaptive comparator is available for a subset of the original tasks. The rates and shot counts reproduce the integer error counts. A tie records equal totals. Prediction-by-prediction agreement requires a separate check, as in the medium-effort controls above.
 
 Three original tasks had equal error counts for the nominal correlated decoder and the true-noise correlated reference. Every original task had at least one measured high-effort result with a different error count from the nominal correlated decoder. These counts measure performance relative to each comparison decoder. They leave all frozen grades and pass criteria in place.
+
+## Reduced-observation QEC calibration v1
+
+The agent receives detector counts and correlations from 768 fit shots and 768 separate validation shots in each of three windows. Each output describes the noise and can make at most two decoder adjustments. The pooled comparison decoder uses the same visible shots and the same two-adjustment limit. The scoring also checks against the installed decoder and a fit-plus-validation comparator. On this case, the fit-plus-validation comparator retained the installed settings.
+
+We locked the fitted reference before measuring it on separate development samples. It prevented 4,355 and 4,466 logical errors relative to the pooled decoder on two independent development draws. A separate stationary control failed the repair qualification. Development and grading samples use distinct seeds.
+
+The table reports two independent grading draws of 4.8 million simulated shots per window. Within each draw, the compared decoders saw the same shots. The repair half of the grade requires confirmed improvement over every comparator and limits deterioration in any single window.
+
+| High-effort model or policy | Composite score | Logical errors prevented vs. pooled decoder, draw 1 / draw 2 | Repair gate |
+| --- | ---: | ---: | --- |
+| GPT-6.2 Astra | 47.72% | 3,394 / 3,309 | Missed on both draws |
+| GPT-6.2 Sol | 47.79% | 878 / 872 | Missed on both draws |
+| Fitted reference policy | — | 4,411 / 4,182 | Passed on both draws |
+
+Both model submissions passed the repair checks against the installed decoder. They missed the confidence-adjusted relative-gain requirement against the pooled decoder. Their grades include diagnosis credit and zero repair credit. We independently replayed both grades and linked eight deductions to the submitted decisions.
+
+This is a one-case simulation calibration of the reduced-observation version. It is separate from the original 15-task study and the 51-task leaderboard.

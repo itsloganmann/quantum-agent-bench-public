@@ -73,6 +73,25 @@ On the six tasks with grades for both models, Terra averaged 30.34% and Sol aver
 | Readout 09 | 71.83% | 59.72% |
 | Readout 13 | 7.50% | 13.75% |
 
+### GPT-6.1 Terra and Sol at extra-high effort on ten earlier tasks
+
+The batch attempted the same ten original pulse and readout tasks for each model. We independently replayed all 17 eligible grades. Terra has ten grades and Sol has seven. Sol has three unscored attempts, two after tool-registry calls and one after a timeout. We linked all 54 grading deductions to final submitted decisions.
+
+On the seven tasks with grades for both models, Terra averaged 35.59% and Sol averaged 54.96%. Each shared task has equal weight.
+
+| Task | GPT-6.1 Terra | GPT-6.1 Sol |
+| --- | ---: | ---: |
+| Control pulses 01 | 14.05% | 62.36% |
+| Control pulses 02 | 0.00% | Unscored |
+| Control pulses 08 | 45.45% | 46.88% |
+| Control pulses 09 | 71.68% | 21.63% |
+| Control pulses 14 | 60.45% | Unscored |
+| Control pulses 15 | 40.00% | Unscored |
+| Readout 03 | 48.12% | 58.36% |
+| Readout 07 | 23.33% | 35.25% |
+| Readout 09 | 46.51% | 90.00% |
+| Readout 13 | 0.00% | 70.20% |
+
 ### Matched low effort
 
 All 20 low-effort grades replayed on those same ten task versions. The comparison keeps the original task weights.
