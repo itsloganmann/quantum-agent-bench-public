@@ -41,6 +41,8 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [GPT-6.1 Sol on earlier control-pulse tasks](docs/codex-51-task-high-effort.md#gpt-61-sol-recovery-on-earlier-control-pulse-tasks) · Five verified grades from seven separate recovery attempts.
 - [51-task Codex scorecard](docs/codex-51-task-high-effort.md) · 408 reviewed rollouts across eight models at high reasoning effort. The scorecard shows 403 grades and five unscored attempts.
 
+- [Original error correction at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-three-original-stationary-controls) · six independently replayed grades from the first three stationary controls. GPT-6.2 Sol made 9 and 24 fewer errors than the pairwise-correlation comparator on tasks 02 and 03 on the same held-out shots.
+
 ## Tasks
 
 The [task coverage map](https://quantum-agent-bench.pages.dev/#task-coverage) shows **52 tasks**. The matched 51-task scorecard includes 45 core simulation tasks, four calibration and decoder probes, one post-quantum migration task, and one physical readout task. The additional European call pricing task has its own simulation scores.

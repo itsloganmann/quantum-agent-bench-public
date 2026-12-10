@@ -83,6 +83,18 @@ For each task, we took the lowest observed error count among nominal correlated 
 
 On four of the ten tasks with an adaptive decoder, its error count fell within ten of true-regime correlated matching on the same 300,000 shots per task. The true-regime decoder has privileged information and represents one reference method. The observed count differences can guide fresh qualification of a revised task.
 
+## Extra-high effort on three original stationary controls
+
+GPT-6.2 Astra and Sol each ran the first three original executable error-correction tasks at extra-high reasoning effort. These six results are interim coverage of the 30-setting panel. All six final submissions replayed on the frozen grader and passed all recorded report and execution checks. Each task used 300,000 held-out simulated shots shared by the submissions and reference decoders.
+
+| Task | Nominal matching errors | Nominal correlated errors | Pairwise-correlation decoder errors | Astra errors | Astra score | Sol errors | Sol score |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Error correction 01 | 1,004 | 749 | 734 | 749 | 25.40% | 749 | 25.40% |
+| Error correction 02 | 172 | 64 | 63 | 64 | 62.79% | 54 | 68.60% |
+| Error correction 03 | 169 | 53 | 52 | 53 | 68.64% | 28 | 83.43% |
+
+The original score is the fraction of nominal matching errors avoided, floored at zero. On these stationary controls the nominal noise model is adequate under the frozen diagnosis rule. Sol's submissions on tasks 02 and 03 made 9 and 24 fewer errors than the stronger pairwise-correlation comparator on the same shots. The other four submissions matched the nominal correlated error count. These outcomes describe the three stationary controls at one effort setting, with the original task versions and thresholds.
+
 ## Reduced-observation QEC calibration v1
 
 The agent receives detector counts and correlations from 768 fit shots and 768 separate validation shots in each of three windows. Each output describes the noise and can make at most two decoder adjustments. The pooled comparison decoder uses the same visible shots and the same two-adjustment limit. The scoring also checks against the installed decoder and a fit-plus-validation comparator. On this case, the fit-plus-validation comparator retained the installed settings.
