@@ -115,6 +115,17 @@ All 36 medium-effort grades replayed on the same 18 operating-window v2 tasks an
 
 For each model the mean differs from its matched high-effort result by less than 0.09 percentage points. Each of these 18 simulated tasks contributes equally to the mean, with one rollout per model and effort.
 
+### GPT-6.1 Terra and Sol at max effort
+
+All 36 max-effort grades replayed on the same 18 operating-window v2 tasks and pinned grader. Each model ran seven control-pulse tasks and eleven readout tasks.
+
+| Model ID | Max control pulses | Max readout | Max overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6.1-terra` | 69.24% | 75.00% | 72.76% | 72.65% |
+| `gpt-6.1-sol` | 69.24% | 75.03% | 72.78% | 72.77% |
+
+Each task contributes equally to the mean. The comparison now covers five matched reasoning settings for these two models, with one rollout per model, task and effort.
+
 ## Separate mixed-device pulse comparison
 
 The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
