@@ -104,6 +104,17 @@ All 36 extra-high grades replayed on the same 18 operating-window v2 tasks and p
 
 Across low, medium, high and extra-high effort, each model's overall means span less than 0.13 percentage points on this cohort. Each task contributes equally to the overall mean. There is one rollout per model, task and effort.
 
+### GPT-6 Astra and Sol at medium effort
+
+All 36 medium-effort grades replayed on the same 18 operating-window v2 tasks and scorer. Each model ran seven control-pulse and eleven readout tasks.
+
+| Model ID | Medium control pulses | Medium readout | Medium overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6-astra` | 69.24% | 74.96% | 72.74% | 72.76% |
+| `gpt-6-sol` | 69.11% | 74.87% | 72.63% | 72.72% |
+
+For each model the mean differs from its matched high-effort result by less than 0.09 percentage points. Each of these 18 simulated tasks contributes equally to the mean, with one rollout per model and effort.
+
 ## Separate mixed-device pulse comparison
 
 The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
