@@ -95,6 +95,16 @@ GPT-6.2 Astra and Sol each ran the first three original executable error-correct
 
 The original score is the fraction of nominal matching errors avoided, floored at zero. On these stationary controls the nominal noise model is adequate under the frozen diagnosis rule. Sol's submissions on tasks 02 and 03 made 9 and 24 fewer errors than the stronger pairwise-correlation comparator on the same shots. The other four submissions matched the nominal correlated error count. These outcomes describe the three stationary controls at one effort setting, with the original task versions and thresholds.
 
+## Extra-high effort on original error correction 04
+
+Both extra-high submissions passed the frozen report and execution checks and replayed exactly on the same 300,000 held-out simulated shots. This brings the original executable panel to eight replayed grades of 30 scheduled settings.
+
+| Nominal matching errors | Nominal correlated errors | Astra errors | Astra score | Sol errors | Sol score |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 4,870 | 4,536 | 3,462 | 28.91% | 3,245 | 33.37% |
+
+On this frozen sample, Astra and Sol made 1,074 and 1,291 fewer logical errors than nominal correlated matching, respectively. The benchmark scores in the table use nominal matching as their denominator.
+
 ## Reduced-observation QEC calibration v1
 
 The agent receives detector counts and correlations from 768 fit shots and 768 separate validation shots in each of three windows. Each output describes the noise and can make at most two decoder adjustments. The pooled comparison decoder uses the same visible shots and the same two-adjustment limit. The scoring also checks against the installed decoder and a fit-plus-validation comparator. On this case, the fit-plus-validation comparator retained the installed settings.
@@ -118,3 +128,20 @@ The table reports two independent grading draws of 4.8 million simulated shots p
 GPT-6.2 Astra and Sol both passed the repair checks against the installed decoder. They missed the confidence-adjusted relative-gain requirement against the pooled decoder. GPT-5.6 Luna earned 47.32 of 50 repair points and cleared all comparison gates on both draws. We independently replayed all eight grades and linked 37 deductions to the submitted decisions. The full panel uses the same inputs, task and rubric.
 
 This is a one-case simulation calibration of the reduced-observation version. It is separate from the original 15-task study and the 51-task leaderboard.
+
+### Extra-high effort on the reduced-observation case
+
+Seven of eight extra-high attempts returned a scorable submission on the same input and rubric. Every grade independently replayed on the same two grading draws used for the high-effort comparison. The eighth attempt timed out without a verified terminal answer.
+
+| Model | Composite score | Logical errors prevented vs. pooled decoder, draw 1 / draw 2 | Repair gate |
+| --- | ---: | ---: | --- |
+| GPT-6.2 Astra | 97.87% | 5,971 / 5,678 | Passed on both draws |
+| GPT-6.2 Sol | 47.74% | 1,662 / 1,494 | Missed on both draws |
+| GPT-6.1 Terra | 47.86% | −724 / −783 | Missed on both draws |
+| GPT-6.1 Sol | 47.87% | 2,399 / 2,260 | Missed on both draws |
+| GPT-6 Astra | 47.72% | 878 / 872 | Missed on both draws |
+| GPT-6 Sol | 47.86% | −3,249 / −3,756 | Missed on both draws |
+| GPT-6 Luna | 26.52% | −7,615 / −7,622 | Missed on both draws |
+| GPT-5.6 Luna | Unscored | — | — |
+
+Astra earned all 50 repair points and exceeded the target of a score below 80%. This supplementary result measures difficulty on one synthetic case.

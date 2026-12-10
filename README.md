@@ -18,6 +18,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Archived medium-effort QEC task scores](docs/qec-baseline-calibration.md#archived-medium-effort-qec-task-scores) · 29 verified grades across the original and accepted runtime versions. On the 14 tasks with grades for both models, GPT-6.2 Astra averaged 50.94% and Sol averaged 53.87%.
 - [Archived high-effort error-correction audit](docs/qec-baseline-calibration.md#archived-high-effort-executable-decoder-audit) · 138 original grades compared with exact frozen baselines. Against the nominal correlated decoder, 67 had fewer logical errors, 20 tied, and 51 had more.
 - [Reduced-observation QEC calibration](docs/qec-baseline-calibration.md#reduced-observation-qec-calibration-v1) · Eight high-effort models scored between 22.54% and 77.14% on the same reduced-observation QEC simulation. GPT-5.6 Luna earned the highest score on this case and was the only model to clear the repair gate.
+- [Reduced-observation QEC at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-the-reduced-observation-case) · Seven replayed grades from eight attempts. Astra cleared the repair gate on both draws and scored 97.87%.
 - [Codex operating-window comparison](integrations/harbor/followup/operating_windows/README.md#matched-codex-models) · eight models have complete high-effort scores on the same 18 simulated control-pulse and readout tasks.
 - [Codex reasoning-effort comparison](integrations/harbor/followup/operating_windows/README.md#matched-reasoning-efforts) · GPT-6.2 Astra and Sol each scored within about 0.1 percentage point across six reasoning settings on 18 matched tasks. At extra-high effort on those tasks, GPT-6.1 Terra scored 72.68% and GPT-6.1 Sol scored 72.77%.
 - [GPT-6 Astra and Sol at medium effort](integrations/harbor/followup/operating_windows/README.md#gpt-6-astra-and-sol-at-medium-effort) · 36 replayed grades on the same 18 operating-window tasks. GPT-6 Astra averaged 72.74% and GPT-6 Sol averaged 72.63%.
@@ -42,6 +43,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [51-task Codex scorecard](docs/codex-51-task-high-effort.md) · 408 reviewed rollouts across eight models at high reasoning effort. The scorecard shows 403 grades and five unscored attempts.
 
 - [Original error correction at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-three-original-stationary-controls) · six independently replayed grades from the first three stationary controls. GPT-6.2 Sol made 9 and 24 fewer errors than the pairwise-correlation comparator on tasks 02 and 03 on the same held-out shots.
+- [Original error correction 04 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-04) · Astra and Sol scored 28.91% and 33.37%. Eight of 30 scheduled original executable settings have replayed grades.
 
 ## Tasks
 
