@@ -181,6 +181,17 @@ All 36 ultra-effort grades replayed on the same 18 operating-window v2 tasks and
 
 Each task contributes equally to the mean, with one rollout per model, task and effort. Terra and Sol now have all six matched reasoning settings on these tasks. Both models round to the same ultra-effort mean at two decimal places.
 
+### GPT-6 Luna and GPT-5.6 Luna at max effort
+
+All 36 grades independently replayed on the same 18 sealed operating-window v2 tasks and pinned grader. Each model completed seven simulated control-pulse tasks and eleven simulated readout tasks.
+
+| Model ID | Max control pulses | Max readout | Max overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6-luna` | 69.11% | 74.95% | 72.68% | 72.70% |
+| `gpt-5.6-luna` | 69.04% | 74.88% | 72.61% | 68.57% |
+
+The overall mean weights each task equally, with one eligible rollout per model, task and effort. The rollout review linked all 288 scoring checks that lost credit to final submitted choices.
+
 ## Separate mixed-device pulse comparison
 
 The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
