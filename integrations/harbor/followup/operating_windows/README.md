@@ -124,7 +124,18 @@ All 36 max-effort grades replayed on the same 18 operating-window v2 tasks and p
 | `gpt-6.1-terra` | 69.24% | 75.00% | 72.76% | 72.65% |
 | `gpt-6.1-sol` | 69.24% | 75.03% | 72.78% | 72.77% |
 
-Each task contributes equally to the mean. The comparison now covers five matched reasoning settings for these two models, with one rollout per model, task and effort.
+Each task contributes equally to the mean, with one rollout per model, task and effort.
+
+### GPT-6.1 Terra and Sol at ultra effort
+
+All 36 ultra-effort grades replayed on the same 18 operating-window v2 tasks and pinned grader. Each model ran seven control-pulse tasks and eleven readout tasks.
+
+| Model ID | Ultra control pulses | Ultra readout | Ultra overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6.1-terra` | 69.26% | 74.98% | 72.76% | 72.65% |
+| `gpt-6.1-sol` | 69.24% | 75.00% | 72.76% | 72.77% |
+
+Each task contributes equally to the mean, with one rollout per model, task and effort. Terra and Sol now have all six matched reasoning settings on these tasks. Both models round to the same ultra-effort mean at two decimal places.
 
 ## Separate mixed-device pulse comparison
 
