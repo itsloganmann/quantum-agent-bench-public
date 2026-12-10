@@ -83,7 +83,20 @@ For each task, we took the lowest observed error count among nominal correlated 
 
 On four of the ten tasks with an adaptive decoder, its error count fell within ten of true-regime correlated matching on the same 300,000 shots per task. The true-regime decoder has privileged information and represents one reference method. The observed count differences can guide fresh qualification of a revised task.
 
-In the completed prediction replay of these ten comparisons, true-regime matching made fewer errors on eight tasks and more on two. The largest observed gaps were 2,636 fewer errors on task 07 and 855 fewer on task 09. Both are retrospective observations on one frozen sample per task. Fresh draws are required to establish usable repair headroom.
+In the completed prediction replay of these ten comparisons, true-regime matching made fewer errors on eight tasks and more on two. The largest observed gaps were 2,636 fewer errors on task 07 and 855 fewer on task 09. Both are retrospective observations on one frozen sample per task and motivated the fresh comparison below.
+
+### Fresh simulation check on original tasks 07 and 09
+
+We selected two unchanged decoders from the archived high-effort runs and first reproduced their frozen grades. We then evaluated them on two fresh 60,000-shot simulated draws per task using the original circuit conditions. Every comparison within a draw uses the same detector samples and logical outcomes. The known-model window receives the true circuit models and infers the state from the detector sequence. The labeled-state reference additionally receives the true noise state of every shot.
+
+| Task and draw | Adaptive reference errors | Known-model window errors | Labeled-state reference errors | Archived agent errors | Agent errors prevented vs. adaptive |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Error correction 07, draw 1 | 1,852 | 1,843 | 1,312 | 1,316 | 536 |
+| Error correction 07, draw 2 | 1,684 | 1,713 | 1,228 | 1,228 | 456 |
+| Error correction 09, draw 1 | 674 | 610 | 479 | 621 | 53 |
+| Error correction 09, draw 2 | 702 | 642 | 552 | 644 | 58 |
+
+The archived GPT-6.2 Astra submission on task 07 and GPT-6.1 Sol submission on task 09 improved on the adaptive reference in both draws. The known-model window recovered less than half the labeled-state gain on each draw. These selected decoder replays show that both original simulated tasks can measure repair on fresh samples. They are outside the leaderboard and the frozen grades retain their original denominators.
 
 ## Extra-high effort on three original stationary controls
 
