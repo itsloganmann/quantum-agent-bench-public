@@ -27,3 +27,11 @@ We generated 12 fresh simulated inputs under the same version before running eit
 | GPT-6.2 Sol, high | 72.08% | 89.73% | 4/4 |
 
 Both models improved every repair case relative to the one-change fit. Astra lost some recovery credit on one repair. Sol lost recovery credit on two repairs and falsely called one unchanged control a change. The harder version still exceeded the below-80% target on fresh cases. Keep these follow-up scores separate from the released leaderboard and from the earlier development means.
+
+## Medium-effort executable decoder audit
+
+GPT-6.2 Astra and Sol ran 28 attempts across 14 original simulated decoder cases at medium reasoning effort. We independently replayed 27 grades. Compared with the nominal correlated decoder on the same held-out shots, 24 grades had fewer logical errors, two had the same count, and one had more. The stronger offline adaptive decoder was available for 18 grades. Eight had fewer logical errors and ten had more than that comparator.
+
+Both nominal ties came from stationary controls. Each reproduced all 300,000 nominal predictions in its case. One other attempt recorded an execution timeout after the model turn completed. Regrading the retained submission offline reproduced the stationary control result with 749 logical errors on 300,000 shots. We retain the original execution failure and report this offline replay separately. The original archive omitted source hashes for the recovered files.
+
+A diagnostic replay found that three submitted decoders fell back to nominal matching when their native implementations were unavailable in the scoring sandbox. The revised task prompt explicitly says that the grader cannot compile or launch external programs. On one separate matched moving-fault case with that prompt, Astra made **1,673** logical errors and Sol made **1,462** on the same 300,000 simulated shots. The nominal correlated decoder made 2,724 and the offline adaptive comparator made 2,092. These are two runtime-revision results on one case. The frozen study and its scores retain their original versions.
