@@ -43,6 +43,17 @@ At medium effort, Astra scored 80.75% on Readout 07. Its Control pulses 02 and R
 
 The review traced 60 rubric checks that lost credit to the submitted response. Fifty-nine had a specific final field, and one could only be tied to the full answer. Each model and effort has one rollout per task.
 
+### GPT-6.1 Terra and Sol at medium effort on ten earlier tasks
+
+Twenty matched medium-effort grades independently replayed on the same six earlier control-pulse and four earlier readout tasks used above. Each task contributes equally to the overall mean.
+
+| Model ID | Control pulses | Readout | Overall |
+| --- | ---: | ---: | ---: |
+| `gpt-6.1-terra` | 10.96% | 63.73% | 32.07% |
+| `gpt-6.1-sol` | 42.63% | 50.25% | 45.68% |
+
+Three of Terra’s pulse scores rounded to 0.00%. All 62 rubric checks that lost credit link to the submitted answers. These grades use the earlier task versions and their original rubrics.
+
 ### Matched low effort
 
 All 20 low-effort grades replayed on those same ten task versions. The comparison keeps the original task weights.
