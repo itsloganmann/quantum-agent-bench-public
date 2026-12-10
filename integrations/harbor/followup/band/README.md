@@ -4,10 +4,10 @@ GPT-6.2 Astra and GPT-6.2 Sol each ran one high-effort rollout per task on fresh
 
 | Task | GPT-6.2 Astra | GPT-6.2 Sol | Best outcome on those cases |
 | --- | ---: | ---: | ---: |
-| [Pulse-search budget](tasks/pulse-budget-v4/instruction.md) | 66.8% | 66.8% | 66.8% |
-| [Missing detector recovery](tasks/detector-transfer-v4/instruction.md) | 66.0% | 66.0% | 66.0% |
-| [Readout threshold](tasks/readout-window-v3/instruction.md) | 66.8% | 66.8% | 67.1% |
-| [Robust pulse retune](tasks/pulse-retune-v4/instruction.md) | 66.7% | 66.7% | 66.7% |
+| [Budgeted pulse search](tasks/pulse-budget-v4/instruction.md) | 66.8% | 66.8% | 66.8% |
+| [Missing-detector recovery](tasks/detector-transfer-v4/instruction.md) | 66.0% | 66.0% | 66.0% |
+| [Readout threshold calibration](tasks/readout-window-v3/instruction.md) | 66.8% | 66.8% | 67.1% |
+| [Robust pulse retuning](tasks/pulse-retune-v4/instruction.md) | 66.7% | 66.7% | 66.7% |
 | [Post-quantum migration rehearsal](tasks/pqc-migration-v5/instruction.md) | 66.6% | 66.6% | 66.6% |
 
 The scores measure independent outcomes. They include the probability a valid search meets its budget, balanced classification of missing detector events and qubit states, the rate of acceptable pulse fidelity, and the readiness rate for compatible fictional migration schedules. The best-outcome column shows the best available choices on the realized test data. This quantifies loss from uncertainty and operating conditions even when a model chooses the best option. The panel made the same selections or tied in total reward on these five tasks.
@@ -20,7 +20,7 @@ All 192 checks with lost credit were linked to decisions in the final responses.
 
 All 40 high-effort rollouts were graded on the same five task versions and held-out cases. The six added models used the ChatGPT subscription. Each task score is the percentage of outcome credit awarded by its rubric.
 
-| Codex model | Pulse-search budget | Missing detector recovery | Readout threshold | Robust pulse retune | Post-quantum migration |
+| Codex model | Budgeted pulse search | Missing-detector recovery | Readout threshold calibration | Robust pulse retuning | Post-quantum migration |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `gpt-6.2-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-sol`, `gpt-6-luna` | 66.81% | 65.99% | 66.84% | 66.69% | 66.58% |
 | `gpt-5.6-luna` | 66.81% | 65.99% | 66.84% | 66.69% | 62.29% |
