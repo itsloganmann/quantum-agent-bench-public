@@ -97,6 +97,8 @@ GPT-6.2 Astra and Sol each ran the first three original executable error-correct
 
 The original score is the fraction of nominal matching errors avoided, floored at zero. On these stationary controls the nominal noise model is adequate under the frozen diagnosis rule. Sol's submissions on tasks 02 and 03 made 9 and 24 fewer errors than the stronger pairwise-correlation comparator on the same shots. The other four submissions matched the nominal correlated error count. These outcomes describe the three stationary controls at one effort setting, with the original task versions and thresholds.
 
+A prediction replay confirmed bit-for-bit agreement with nominal correlated matching for those four submissions. Relative to nominal correlated matching, Sol corrected 12 decisions and introduced two errors on task 02, and corrected 37 decisions and introduced 12 errors on task 03. The task 02 fallback retained its improvement when the optional native implementation was disabled. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on original error correction 04
 
 Both extra-high submissions passed the frozen report and execution checks and replayed exactly on the same 300,000 held-out simulated shots. This brings the original executable panel to eight replayed grades of 30 scheduled settings.
@@ -117,6 +119,18 @@ Both submissions reported the global readout-noise change and passed every recor
 | Sol | 3,245 | 3,245 | 4,210 | 1,529 | 564 |
 
 The fitted readout update therefore saved a net 1,074 errors for Astra and 965 for Sol within their respective fallback implementations. Sol’s nominal fallback also made 326 fewer errors than the standard nominal correlated decoder on this sample. The controls measure the submitted implementations on one fixed set of simulated shots. [Failure taxonomy and attribution scope](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Extra-high effort on original error correction 05
+
+Both original submissions independently replayed and passed every frozen binary check on the same 300,000 simulated shots. This brings the original executable panel to ten verified grades of 30 scheduled settings.
+
+| Nominal matching errors | Nominal correlated errors | True-regime correlated errors | Astra errors | Astra score | Sol errors | Sol score |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4,266 | 3,780 | 1,933 | 1,932 | 54.71% | 1,933 | 54.69% |
+
+The original scores use the 4,266 nominal matching errors as their denominator. The true-regime reference used privileged noise parameters. The one-error difference between the two submissions describes only this frozen sample.
+
+Both native-disabled controls reproduced the corresponding submitted predictions bit for bit. Restoring nominal noise inside each fallback gave 3,780 errors on both. The fitted local update corrected 2,469 predictions for each model and introduced 621 errors for Astra and 622 for Sol. This isolates net improvements of 1,848 and 1,847 errors on the same shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Reduced-observation QEC calibration v1
 
