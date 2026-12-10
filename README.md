@@ -8,6 +8,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Public software v0.3.0](https://doi.org/10.5281/zenodo.24754604), [readout data](https://doi.org/10.5281/zenodo.24873733), and [instructions for the eight-case replay](docs/readout-release.md)
 - [Public replay kit](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) and [source pinned by the paper](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch)
 - [AI Commons disclosed readout replay](docs/ai-commons-readout.md) · Claude Opus 5.5 scored 53.75% on eight public synthetic cases.
+- [European call pricing pilot](docs/quant-finance-pilot.md) · eight Codex models on a separate quantitative-finance task, with a runnable public Harbor package.
 - [Physical readout on IQM Garnet](docs/garnet-replay.md) · all eight models matched the calibration lookup at 65.75% on the original acquisition. Two archived rules scored 67.02% on a fresh acquisition.
 - [Small-model post-training check](docs/post-training-smoke.md) · a Qwen3-0.6B adapter showed no gain on two synthetic readout slices or a separate quantum coding check.
 - [UCSB College IT evaluations](docs/ucsb-college-it-evaluation.md) · verified results for all five generation models and both retrieval endpoints. Each task version has its own score table.

@@ -1,0 +1,27 @@
+schema_version = "1.2"
+artifacts = ["/app/candidate.py"]
+
+[metadata]
+name = "european-call-pricing-v0-public-examples"
+difficulty = "medium"
+category = "scientific-computing"
+tags = ["quantum", "quantitative-finance", "option-pricing", "qiskit"]
+
+[agent]
+timeout_sec = 600
+
+[verifier]
+timeout_sec = 180
+environment_mode = "separate"
+user = "root"
+
+[verifier.environment]
+allow_internet = false
+cpus = 1
+memory_mb = 2048
+
+[environment]
+build_timeout_sec = 300
+cpus = 1
+memory_mb = 2048
+storage_mb = 4096
