@@ -93,6 +93,17 @@ All 36 low-effort grades replayed on the same 18 operating-window v2 tasks and p
 
 The low-effort means were within 0.11 percentage points of both matched settings for each model. This comparison covers these 18 simulated tasks and one rollout per model, task and effort.
 
+### GPT-6.1 Terra and Sol at extra-high effort
+
+All 36 extra-high grades replayed on the same 18 operating-window v2 tasks and pinned grader. Each model ran seven control-pulse and eleven readout tasks.
+
+| Model ID | Extra-high control pulses | Extra-high readout | Extra-high overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6.1-terra` | 69.12% | 74.95% | 72.68% | 72.65% |
+| `gpt-6.1-sol` | 69.24% | 75.01% | 72.77% | 72.77% |
+
+Across low, medium, high and extra-high effort, each model's overall means span less than 0.13 percentage points on this cohort. Each task contributes equally to the overall mean. There is one rollout per model, task and effort.
+
 ## Separate mixed-device pulse comparison
 
 The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
