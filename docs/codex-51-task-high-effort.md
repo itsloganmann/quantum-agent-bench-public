@@ -105,3 +105,23 @@ All 20 max-effort grades replayed on the same ten earlier versions, prompts and 
 | Mean | 64.69% | 52.47% |
 
 Astra earned 97.90% on Control pulses 02. Sol earned zero on the same task because its submitted diagnosis and pulse earned zero credit. Review tied all 56 checks that lost credit to fields in the final replies. These are single-rollout scores per model, task and effort.
+
+### Matched ultra effort
+
+All 20 ultra-effort grades replayed on the same ten earlier versions, prompts and graders.
+
+| Task | Astra ultra | Sol ultra |
+| --- | ---: | ---: |
+| Control pulses 01 | 62.29% | 62.36% |
+| Control pulses 02 | 26.96% | 58.38% |
+| Control pulses 08 | 48.36% | 83.47% |
+| Control pulses 09 | 74.57% | 51.30% |
+| Control pulses 14 | 25.04% | 65.32% |
+| Control pulses 15 | 48.80% | 0.00% |
+| Readout 03 | 56.49% | 72.38% |
+| Readout 07 | 48.75% | 33.25% |
+| Readout 09 | 86.15% | 74.04% |
+| Readout 13 | 24.68% | 24.68% |
+| Mean | 50.21% | 52.52% |
+
+On Control pulses 15, Sol earned zero diagnosis and pulse repair credit. Review tied all 62 checks that lost credit to the fields in the final replies. These are single-rollout scores per model, task and effort.
