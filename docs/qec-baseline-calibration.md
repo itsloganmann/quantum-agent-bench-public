@@ -35,3 +35,18 @@ GPT-6.2 Astra and Sol ran 28 attempts across 14 original simulated decoder cases
 Both nominal ties came from stationary controls. Each reproduced all 300,000 nominal predictions in its case. One other attempt recorded an execution timeout after the model turn completed. Regrading the retained submission offline reproduced the stationary control result with 749 logical errors on 300,000 shots. We retain the original execution failure and report this offline replay separately. The original archive omitted source hashes for the recovered files.
 
 A diagnostic replay found that three submitted decoders fell back to nominal matching when their native implementations were unavailable in the scoring sandbox. The revised task prompt explicitly says that the grader cannot compile or launch external programs. On one separate matched moving-fault case with that prompt, Astra made **1,673** logical errors and Sol made **1,462** on the same 300,000 simulated shots. The nominal correlated decoder made 2,724 and the offline adaptive comparator made 2,092. These are two runtime-revision results on one case. The frozen study and its scores retain their original versions.
+
+## Archived high-effort executable decoder audit
+
+We matched the original execution archive to the frozen test and reference files. The primary archive covers 15 original tasks and ten high-effort models. It has 138 numeric decoder grades from 150 planned settings. Six settings remain pending in that archive and six recorded scorer errors. The earlier suite summary also includes separate runs outside this primary archive.
+
+| Frozen comparison decoder | Grades with that comparison | Fewer logical errors | Same count | More logical errors |
+| --- | ---: | ---: | ---: | ---: |
+| Nominal matching | 138 | 116 | 9 | 13 |
+| Nominal correlated matching | 138 | 67 | 20 | 51 |
+| Pairwise-correlation decoder | 138 | 60 | 2 | 76 |
+| Offline adaptive correlated decoder | 88 | 23 | 0 | 65 |
+
+Each comparison uses the same 300,000 held-out simulated shots for the submission and its reference. The adaptive comparator is available for a subset of the original tasks. The rates and shot counts reproduce the integer error counts. A tie records equal totals. Prediction-by-prediction agreement requires a separate check, as in the medium-effort controls above.
+
+Three original tasks had equal error counts for the nominal correlated decoder and the true-noise correlated reference. Every original task had at least one measured high-effort result with a different error count from the nominal correlated decoder. These counts measure performance relative to each comparison decoder. They leave all frozen grades and pass criteria in place.
