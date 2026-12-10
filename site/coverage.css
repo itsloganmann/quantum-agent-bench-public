@@ -1,0 +1,36 @@
+.coverage { margin: 14px 0 22px }
+.coverage-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px 24px; margin-bottom: 16px }
+.coverage-head h2 { margin: 0 0 4px; font: 600 clamp(22px, 3vw, 31px)/1.2 var(--f-ui); letter-spacing: -0.025em }
+.coverage-head p { margin: 0; color: var(--ink-2) }
+.coverage-total { display: flex; align-items: baseline; gap: 9px; white-space: nowrap; font: 12px var(--f-mono) }
+.coverage-total strong { color: var(--ink); font-size: 28px }
+.cov-control { --coverage-ink: var(--l-pulse) }
+.cov-qec { --coverage-ink: var(--l-qec) }
+.cov-readout { --coverage-ink: var(--l-readout) }
+.cov-probes { --coverage-ink: var(--l-flux) }
+.cov-apps { --coverage-ink: var(--acc) }
+.cov-hardware { --coverage-ink: var(--ok) }
+.coverage-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 0 0 12px; padding: 0; list-style: none }
+.coverage-strip li { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 3px 8px; padding: 9px 9px 7px; background: var(--panel); font: 11px/1.35 var(--f-mono) }
+.coverage-strip li::before { content: ""; position: absolute; inset: 0 auto auto 0; width: calc(100% * var(--count) / 15); height: 3px; background: var(--coverage-ink) }
+.coverage-strip b { color: var(--ink) }
+.coverage-core, .coverage-detail { display: grid; gap: 8px }
+.coverage-core { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 8px }
+.coverage-detail { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) minmax(0, .9fr) }
+.coverage-core > div, .coverage-detail > div { padding: 13px 15px; border: 1px solid var(--rule); border-top: 2px solid var(--coverage-ink); background: var(--sheet) }
+.coverage h3 { margin: 0 0 6px; font: 600 15px/1.35 var(--f-ui) }
+.coverage-core p, .coverage dd { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.4 }
+.coverage dl { display: grid; gap: 8px; margin: 0 }
+.coverage dt { font-size: 13.5px; font-weight: 600 }
+.coverage-detail > div > a, .coverage-more { display: inline-block; margin-top: 9px; font-size: 13px }
+@media (max-width: 840px) {
+  .coverage-strip { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .coverage-detail { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .coverage-detail .cov-probes { grid-row: span 2 }
+}
+@media (max-width: 540px) {
+  .coverage-head { align-items: flex-start; flex-direction: column }
+  .coverage-strip li { flex-direction: column; align-items: flex-start }
+  .coverage-core, .coverage-detail { grid-template-columns: 1fr }
+  .coverage-detail .cov-probes { grid-row: auto }
+}

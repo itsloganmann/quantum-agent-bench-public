@@ -15,6 +15,7 @@ const PAGES = {
 // links from earlier versions of the site working.
 const ROUTES = {
   home: ['home'], leaderboard: ['home', 'leaderboard'], tasks: ['home', 'tasks'], device: ['home', 'device'],
+  'task-coverage': ['home', 'task-coverage'],
   controls: ['hard-tier', 'controls'], time: ['hard-tier', 'time'], shortcuts: ['hard-tier', 'shortcuts'],
   failures: ['diagnose', 'failures'], 'diagnose-readout': ['readout', 'diagnose'], 'diagnose-pulse': ['pulse', 'diagnose'], 'diagnose-qec': ['decoder-task', 'diagnose'],
   definitions: ['method', 'definitions'], limits: ['method', 'limits'], canary: ['method', 'canary'], rebuild: ['method', 'rebuild'], run: ['method', 'run'], changelog: ['cite', 'changelog'],
@@ -94,7 +95,7 @@ function route() {
   }
   if (home && fresh) drawThumbs($('#tasks'))
   document.title = home ? 'Quantum Agent Bench' : `${f ? f.id : PAGES[page][1]} · Quantum Agent Bench`
-  const tab = home ? (sec === 'tasks' ? 'tasks' : 'home') : f ? 'tasks' : PAGES[page][2]
+  const tab = home ? (['tasks', 'task-coverage'].includes(sec) ? 'tasks' : 'home') : f ? 'tasks' : PAGES[page][2]
   document.querySelectorAll('#nav a').forEach((a) => (a.dataset.nav === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')))
   const target = sec ? document.getElementById(home ? sec : `sec-${sec}`) : null
   const byLink = clicked || current === null

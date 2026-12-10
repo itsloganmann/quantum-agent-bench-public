@@ -43,13 +43,23 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 
 ## Tasks
 
-**51 tasks total.** The main benchmark has **45 tasks** across three simulation environments. There are also **five showcase tasks** and **one physical-hardware task**.
+The [task coverage map](https://quantum-agent-bench.pages.dev/#task-coverage) shows **52 tasks**. The matched 51-task scorecard includes 45 core simulation tasks, four calibration and decoder probes, one post-quantum migration task, and one physical readout task. The additional European call pricing task has its own simulation scores.
 
 | Main environment | Tasks | What the agent does |
 | --- | ---: | --- |
 | Control pulses | 15 | Uses calibration measurements to choose how to adjust the signals that control qubits. |
 | Error correction | 15 | Diagnoses a change in a Stim circuit and writes a decoder that predicts logical errors from new detector measurements. |
 | Readout | 15 | Uses measurements from known qubit states to diagnose readout drift and improve how readings are assigned to 0 or 1. |
+
+| Additional task | What it tests |
+| --- | --- |
+| [Budgeted pulse search](integrations/harbor/followup/band/tasks/pulse-budget-v4/instruction.md) | Finding a working pulse within a fixed search budget |
+| [Missing-detector recovery](integrations/harbor/followup/band/tasks/detector-transfer-v4/instruction.md) | Inferring detector events from partial observations |
+| [Readout threshold calibration](integrations/harbor/followup/band/tasks/readout-window-v3/instruction.md) | Choosing a state-assignment threshold from calibration data |
+| [Robust pulse retuning](integrations/harbor/followup/band/tasks/pulse-retune-v4/instruction.md) | Keeping simulated gate fidelity acceptable across conditions |
+| [Post-quantum migration](integrations/harbor/followup/band/tasks/pqc-migration-v5/instruction.md) | Planning a classical rollout of quantum-resistant cryptography |
+| [European call pricing](docs/quant-finance-pilot.md) | Encoding an option payoff in a circuit and checking its simulated price |
+| [Qubit preparation inference](docs/garnet-replay.md) | Inferring preparation from repeated physical readout on IQM Garnet |
 
 ## Current calibration
 
@@ -109,14 +119,14 @@ Kaggle-hosted control-pulse and readout runs use separate task versions and scor
 
 ## Earlier showcase task versions
 
-The showcase was prepared for Kaggle and Google DeepMind demos in Harbor format. Four simulator tasks each draw on an idea from a different paper in [Anthropic's formal-math release](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/README.md). The fifth asks the agent to plan a post-quantum cryptography migration for a fictional lab.
+The earlier Harbor tasks include four simulator probes with methodological inspiration from [the formal-math release](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/README.md) and one post-quantum cryptography migration plan for a fictional lab.
 
 | Task | Inspiration | GPT-6.2 Astra | GPT-6.2 Sol |
 | --- | --- | ---: | ---: |
-| [Control-pulse calibration budget](integrations/harbor/followup/tasks/pulse-budget-v2/instruction.md) | [Anthropic paper 1](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) | 92.7% | 92.7% |
-| [Detector-format transfer](integrations/harbor/followup/tasks/detector-transfer-v2/instruction.md) | [Anthropic paper 2](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/02-search-svp-to-sis-and-lwe.pdf) | 98.8% | 98.8% |
-| [Readout validity window](integrations/harbor/followup/tasks/readout-window-v1/instruction.md) | [Anthropic paper 3](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/03-converse-of-the-dual-attack.pdf) | 86.6% | 74.6% |
-| [Control-pulse retune](integrations/harbor/followup/tasks/pulse-retune-v2/instruction.md) | [Anthropic paper 4](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/04-pke-from-gapsvp-classical.pdf) | 85.8% | 85.8% |
+| [Control-pulse calibration budget](integrations/harbor/followup/tasks/pulse-budget-v2/instruction.md) | [Quasi-polynomial quantum algorithms](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf) | 92.7% | 92.7% |
+| [Detector-format transfer](integrations/harbor/followup/tasks/detector-transfer-v2/instruction.md) | [Search SVP to SIS and LWE](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/02-search-svp-to-sis-and-lwe.pdf) | 98.8% | 98.8% |
+| [Readout validity window](integrations/harbor/followup/tasks/readout-window-v1/instruction.md) | [Converse of the dual attack](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/03-converse-of-the-dual-attack.pdf) | 86.6% | 74.6% |
+| [Control-pulse retune](integrations/harbor/followup/tasks/pulse-retune-v2/instruction.md) | [Classical public-key encryption from GapSVP](https://github.com/anthropics/formal-math/blob/44431b0b294e191241f480adc840c811fda1f44e/lattices/papers/04-pke-from-gapsvp-classical.pdf) | 85.8% | 85.8% |
 | [Post-quantum cryptography migration](integrations/harbor/followup/tasks/pqc-migration-v3/instruction.md) | [NIST migration guidance](https://csrc.nist.gov/pubs/ir/8547/final) | 98.0% | 98.2% |
 
 These scores come from 10 final-version calibration rollouts and 128 case reviews. Both models ran each task at high reasoning effort. Reviewers traced all 43 failed rubric checks to the relevant submitted decision. [Independent evaluations of the revised showcase tasks](integrations/harbor/followup/README.md#independent-evaluation-of-the-revised-tasks).
