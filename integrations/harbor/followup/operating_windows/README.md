@@ -126,6 +126,17 @@ All 36 max-effort grades replayed on the same 18 operating-window v2 tasks and s
 
 One GPT-6 Sol submission on Control pulses 05 returned malformed JSON and earned 0.00% across eight windows. Its grade is included in the mean. Each task contributes equally, with one rollout per model, task and effort.
 
+### GPT-6 Astra and Sol at low effort
+
+All 36 low-effort grades replayed on the same 18 operating-window v2 tasks and scorer. Each model ran seven control-pulse and eleven readout tasks.
+
+| Model ID | Low control pulses | Low readout | Low overall |
+| --- | ---: | ---: | ---: |
+| `gpt-6-astra` | 69.24% | 74.93% | 72.72% |
+| `gpt-6-sol` | 68.91% | 74.55% | 72.35% |
+
+Each task contributes equally, with one rollout per model, task and effort.
+
 ### GPT-6.1 Terra and Sol at max effort
 
 All 36 max-effort grades replayed on the same 18 operating-window v2 tasks and pinned grader. Each model ran seven control-pulse tasks and eleven readout tasks.
