@@ -39,3 +39,7 @@ The review is score-aware and model-assisted. Four development labels contradict
 The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) contains the hierarchy, distribution, and an exact visible tool-action excerpt with its quoted review label.
 
 The [public report](failure-analysis/index.html) shows the scoring and review labels alongside two worked examples.
+
+## Supplementary executable decoder audit
+
+For a graded decoder that passes its binary report and repair checks, the remaining logical error count can still explain a partial score. On original task 04, the last visible decisions specified a device-wide readout-noise fit and submitted executable decoders. An offline fallback control reproduced every scored prediction. Restoring the nominal readout setting inside that fallback then isolated the contribution of the fit. This is a partial-score attribution on a separate cohort, outside the failure population above. [Matched counts and control](qec-baseline-calibration.md#what-produced-the-improvement-on-task-04)

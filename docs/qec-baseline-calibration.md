@@ -83,6 +83,8 @@ For each task, we took the lowest observed error count among nominal correlated 
 
 On four of the ten tasks with an adaptive decoder, its error count fell within ten of true-regime correlated matching on the same 300,000 shots per task. The true-regime decoder has privileged information and represents one reference method. The observed count differences can guide fresh qualification of a revised task.
 
+In the completed prediction replay of these ten comparisons, true-regime matching made fewer errors on eight tasks and more on two. The largest observed gaps were 2,636 fewer errors on task 07 and 855 fewer on task 09. Both are retrospective observations on one frozen sample per task. Fresh draws are required to establish usable repair headroom.
+
 ## Extra-high effort on three original stationary controls
 
 GPT-6.2 Astra and Sol each ran the first three original executable error-correction tasks at extra-high reasoning effort. These six results are interim coverage of the 30-setting panel. All six final submissions replayed on the frozen grader and passed all recorded report and execution checks. Each task used 300,000 held-out simulated shots shared by the submissions and reference decoders.
@@ -104,6 +106,17 @@ Both extra-high submissions passed the frozen report and execution checks and re
 | 4,870 | 4,536 | 3,462 | 28.91% | 3,245 | 33.37% |
 
 On this frozen sample, Astra and Sol made 1,074 and 1,291 fewer logical errors than nominal correlated matching, respectively. The benchmark scores in the table use nominal matching as their denominator.
+
+### What produced the improvement on task 04
+
+Both submissions reported the global readout-noise change and passed every recorded binary check. The residual logical errors explain the partial scores. Each submitted decoder fitted a higher readout-flip rate and included an optional native-code path. In the original grading sandbox, forcing the fallback path reproduced every frozen prediction for both decoders. We then restored nominal readout noise inside that fallback while retaining the rest of each decoder.
+
+| Submission | Untouched errors | Fallback errors | Fallback with nominal readout noise | Errors fixed by restoring the fitted noise | Errors introduced by restoring the fitted noise |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Astra | 3,462 | 3,462 | 4,536 | 1,682 | 608 |
+| Sol | 3,245 | 3,245 | 4,210 | 1,529 | 564 |
+
+The fitted readout update therefore saved a net 1,074 errors for Astra and 965 for Sol within their respective fallback implementations. Sol’s nominal fallback also made 326 fewer errors than the standard nominal correlated decoder on this sample. The controls measure the submitted implementations on one fixed set of simulated shots. [Failure taxonomy and attribution scope](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Reduced-observation QEC calibration v1
 
