@@ -98,6 +98,19 @@ We selected two unchanged decoders from the archived high-effort runs and first 
 
 The archived GPT-6.2 Astra submission on task 07 and GPT-6.1 Sol submission on task 09 improved on the adaptive reference in both draws. The known-model window recovered less than half the labeled-state gain on each draw. These selected decoder replays show that both original simulated tasks can measure repair on fresh samples. They are outside the leaderboard and the frozen grades retain their original denominators.
 
+### Fresh simulation transfer on original tasks 11 and 13
+
+We fixed two archived high-effort submissions before drawing any new samples. These were selected from previously observed favorable comparisons. The original task 11 GPT-6.2 Sol submission reproduced 253 errors against 366 for adaptive matching. The original task 13 GPT-6.1 Sol submission reproduced 1,199 errors against 1,313. We evaluated the unchanged decoders on two fresh simulated draws per task, with 120,000 shots per draw. Within each draw both decoders saw the same detector records and were evaluated against the same logical labels.
+
+| Task and draw | Adaptive errors | Archived decoder errors | Fixed errors | Introduced errors | Net errors prevented |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Error correction 11, draw 1 | 133 | 101 | 55 | 23 | 32 |
+| Error correction 11, draw 2 | 159 | 114 | 69 | 24 | 45 |
+| Error correction 13, draw 1 | 524 | 504 | 124 | 104 | 20 |
+| Error correction 13, draw 2 | 509 | 493 | 122 | 106 | 16 |
+
+Both selected submissions made fewer logical errors than adaptive matching on both preselected draws. These paired counts describe transfer to fresh samples from the original simulator processes, with 480,000 shots across the four comparisons. The frozen leaderboard grades retain their original samples and denominators.
+
 ## Extra-high effort on three original stationary controls
 
 GPT-6.2 Astra and Sol each ran the first three original executable error-correction tasks at extra-high reasoning effort. These six results are interim coverage of the 30-setting panel. All six final submissions replayed on the frozen grader and passed all recorded report and execution checks. Each task used 300,000 held-out simulated shots shared by the submissions and reference decoders.
