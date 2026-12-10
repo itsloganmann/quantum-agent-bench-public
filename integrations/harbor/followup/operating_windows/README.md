@@ -148,6 +148,17 @@ All 36 extra-high-effort grades replayed on the same 18 operating-window v2 task
 
 Each task contributes equally, with one rollout per model, task and effort.
 
+### GPT-6 Astra and Sol at ultra effort
+
+All 36 ultra-effort grades replayed on the same 18 simulated operating-window v2 tasks and pinned scorer. Each model ran seven control-pulse and eleven readout tasks.
+
+| Model ID | Ultra control pulses | Ultra readout | Ultra overall |
+| --- | ---: | ---: | ---: |
+| `gpt-6-astra` | 69.24% | 74.97% | 72.74% |
+| `gpt-6-sol` | 69.24% | 75.00% | 72.76% |
+
+Each task contributes equally, with one eligible rollout per model, task and effort. Six initial attempts with tool activity were excluded. Their exact-input replays supply the six corresponding grades.
+
 ### GPT-6.1 Terra and Sol at max effort
 
 All 36 max-effort grades replayed on the same 18 operating-window v2 tasks and pinned grader. Each model ran seven control-pulse tasks and eleven readout tasks.
