@@ -207,7 +207,7 @@ A separate matched control on Task 11 Sol kept the fitted state posteriors, matc
 
 ## Extra-high effort on original error correction 12
 
-The two submissions independently replayed on the same original 300,000 simulated grading shots. Both passed the five frozen checks. GPT-6.2 Astra scored **64.31%** and GPT-6.2 Sol scored **77.45%**. Twenty-one of the 30 scheduled settings have public grades in this panel.
+The two submissions independently replayed on the same original 300,000 simulated grading shots. Both passed the five frozen checks. GPT-6.2 Astra scored **64.31%** and GPT-6.2 Sol scored **77.45%**. Twenty-one of the 30 scheduled settings had public grades at the Task 12 release.
 
 | Decoder | Logical errors | Frozen score |
 | --- | ---: | ---: |
@@ -219,6 +219,23 @@ The two submissions independently replayed on the same original 300,000 simulate
 | GPT-6.2 Sol | 223 | 77.45% |
 
 The frozen score measures errors prevented relative to ordinary nominal matching. Astra and Sol prevented eight and 138 more errors than adaptive correlated matching. Astra matched the logical error count of the decoder supplied with the true regime. Sol made 130 fewer errors than that reference. These counts compare complete decoders. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Extra-high effort on original error correction 13
+
+Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **40.42%** and GPT-6.2 Sol scored **43.81%**. Twenty-three of the 30 scheduled settings have public grades.
+
+| Decoder | Logical errors | Frozen score |
+| --- | ---: | ---: |
+| Ordinary nominal matching | 1,972 | |
+| Nominal correlated matching | 1,502 | |
+| Adaptive correlated matching | 1,313 | |
+| Correlated matching given the true regime | 1,155 | |
+| GPT-6.2 Astra | 1,175 | 40.42% |
+| GPT-6.2 Sol | 1,108 | 43.81% |
+
+The frozen score measures errors prevented relative to ordinary nominal matching. Astra made 138 fewer errors than adaptive correlated matching and passed all five frozen checks. Sol made 205 fewer errors than adaptive correlated matching. The rollout reached its tool-call limit while checking validation and had not written its required report. Its report, diagnosis, adequacy, and both repair checks failed. These checks measure requirements beyond the decoder's error count.
+
+In a matched control, removing only Sol's optional native backend increased errors from 1,108 to 1,512. The original executable with that dependency reproduced the archived grade. This control measures the effect of the optional backend on the same simulated sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Reduced-observation QEC calibration v1
 
