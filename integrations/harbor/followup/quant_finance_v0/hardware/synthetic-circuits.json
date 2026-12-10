@@ -1,0 +1,2917 @@
+{
+  "shots_per_circuit": 1024,
+  "cases": [
+    {
+      "case_id": "short-volatility-shift",
+      "exact_discrete_price": 1.0643187576852067,
+      "circuits": [
+        {
+          "name": "agent_0",
+          "width": 3,
+          "payoff_qubit": 2,
+          "gates": [
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                5.641260086145296
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                4.511278160727788
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                3.111268401224331
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                3.770401266625778
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                3.770401266625778
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.512784040553808
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.512784040553808
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            }
+          ],
+          "price_offset": 0,
+          "price_multiplier": 15.032575859331718
+        },
+        {
+          "name": "public_reference_0",
+          "width": 5,
+          "payoff_qubit": 2,
+          "gates": [
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                -1.5707963267948966
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                2.499667432555503
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                4.511278160727788
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                3.111268401224331
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                -2.356194490192345
+              ]
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -3.141592653589793
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -1.6935630029652913
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -1.5707963267948966
+              ]
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                2,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                0.4958649061601662
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                2,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -2.582126990824184
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                3.141592653589794
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                3.319305451161571
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.3930835292231185
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.7861670584462366
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.9262219219384527
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                4
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                4
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                3.4970182487333497
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.2153707316513405
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                4
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                4
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                4
+              ],
+              "parameters": []
+            }
+          ],
+          "price_offset": -11.623782113666456,
+          "price_multiplier": 38.28014008666463
+        }
+      ]
+    },
+    {
+      "case_id": "long-dividend-shift",
+      "exact_discrete_price": 8.751947621943636,
+      "circuits": [
+        {
+          "name": "public_reference_1",
+          "width": 5,
+          "payoff_qubit": 2,
+          "gates": [
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                -1.5707963267948966
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                2.294062843928968
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                3.9926642150840657
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                2.9804200905222267
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                -2.356194490192345
+              ]
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -3.141592653589786
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -1.6935630029652922
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -1.5707963267948966
+              ]
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                2,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                0.13285259027500695
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                2,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -2.219114674939024
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                3.1415926535897922
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                3.2467029879845395
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.4656859924001502
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.9313719848003004
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.7810169955843893
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                4
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                4
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                3.351813322379286
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.3605756580054038
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                3,
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -1.5707963267948966
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                4,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                2.356194490192345
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                3
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                3
+              ],
+              "parameters": [
+                1.5707963267948966
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                4
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                0.7853981633974483
+              ]
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                4
+              ],
+              "parameters": [
+                -0.7853981633974483
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                4
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "x",
+              "qubits": [
+                4
+              ],
+              "parameters": []
+            }
+          ],
+          "price_offset": -75.60043971480792,
+          "price_multiplier": 248.9719262281876
+        },
+        {
+          "name": "agent_1",
+          "width": 3,
+          "payoff_qubit": 2,
+          "gates": [
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                5.435655497518763
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                3.9926642150840657
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                1
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                1
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                2.9804200905222262
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                0
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                0
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                3.5519677274295103
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                3.5519677274295103
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                1,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.731217579750076
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            },
+            {
+              "gate": "cx",
+              "qubits": [
+                0,
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                2.731217579750076
+              ]
+            },
+            {
+              "gate": "sx",
+              "qubits": [
+                2
+              ],
+              "parameters": []
+            },
+            {
+              "gate": "rz",
+              "qubits": [
+                2
+              ],
+              "parameters": [
+                9.42477796076938
+              ]
+            }
+          ],
+          "price_offset": 0,
+          "price_multiplier": 97.77104679857176
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+# European call pricing pilot
+
+**Quantum Agent Bench** · Logan Mann and Pranav Reddy · December 2026
+
+The agent writes an executable quantum circuit for a European call on a synthetic
+risk-neutral grid. Hidden cases vary strike, maturity, volatility, interest rates and
+dividends beyond the public examples. The scorer checks the index distribution and
+each conditional payoff probability, then measures simulated price error and circuit
+cost. The finite-grid weighted payoff sum is the exact classical reference for the same
+inputs. A continuous Black–Scholes–Merton evaluation measures grid bias separately.
+
+[Run the public Harbor examples](../integrations/harbor/followup/quant_finance_v0/)
+
+## Development simulation
+
+All eight Codex models used the same prompt and high reasoning effort. One code artifact
+per model was tested on eight held-out synthetic development cases. Pricing tests drew
+128 seeded replicates of 1,024 shots per case. The composite rewards semantic correctness,
+finite-shot accuracy and two-qubit cost. A failed circuit earns zero for its case.
+
+| Model | Composite | Valid circuits | Simulated price MAE |
+| --- | ---: | ---: | ---: |
+| GPT-6.2 Astra | 84.84% | 8/8 | $0.554 |
+| GPT-6.2 Sol | 84.84% | 8/8 | $0.554 |
+| GPT-6.1 Terra | 42.34% | 8/8 | $9.177 |
+| GPT-6.1 Sol | 84.31% | 8/8 | $0.554 |
+| GPT-6 Astra | 84.75% | 8/8 | $0.554 |
+| GPT-6 Sol | 0.00% | 0/8 | unavailable |
+| GPT-6 Luna | 42.34% | 8/8 | $9.177 |
+| GPT-5.6 Luna | 42.34% | 8/8 | $9.177 |
+
+The project encoding reference scored 84.31% and the incomplete starter scored 45.40%.
+Three outputs used the wrong qubit order for a multiplexed rotation. One called an API
+absent from Qiskit 2.2.3. The two highest-scoring agents implemented the same open
+Gray-code construction and averaged 7.5 transpiled two-qubit gates versus 8.375 for
+the project reference. A seven-case matched simulation excluding the deterministic
+zero-payoff grid gave a $0.357 average error for classical Monte Carlo and a $2.452
+average error for Qiskit Finance 0.4.1 European-call payoff sampling with rescaling
+0.25. That public quantum baseline was evaluated in dollars with its prescribed
+decoder. It has a different encoding and is not assigned the composite code score.
+The corresponding exact finite-grid prices set the common target for both baseline
+estimates. Across all eight cases, the grid and continuous classical price differed by
+$0.327 on average in absolute value.
+
+The results measure this synthetic task at a fixed budget. Quantum advantage would
+require showing a lower end-to-end resource cost at matched accuracy against a strong
+classical method, including state preparation. Direct summation gives the exact answer
+on these small grids.
+
+## Relevant research
+
+- Stamatopoulos et al. established quantum payoff encoding for option pricing and tested
+  small circuits on IBM hardware. [Quantum, 2020](https://quantum-journal.org/papers/q-2020-07-06-291/)
+- Han et al. derived quantum query reductions under explicit sampling and oracle
+  assumptions for portfolio pricing and credit valuation adjustments. [Quantitative Finance, 2026](https://doi.org/10.1080/14697688.2026.2614573)
+- Jeon et al. built a quantum Monte Carlo compiler and evaluated it on pricing and risk
+  workloads. [OOPSLA, 2026](https://doi.org/10.1145/3839463)
+- Slim et al. used functional verification to evaluate model-written quantum programs
+  across three frameworks. [ICLR ICBINB workshop, 2026](https://openreview.net/forum?id=F3oZEssoRk)
+- Saqur et al. examined how price and implied-volatility objectives respond differently.
+  This pilot reports price in dollars and records low-vega cases separately.
+  [PIVOT preprint, 2026](https://arxiv.org/abs/2606.17065v1)
