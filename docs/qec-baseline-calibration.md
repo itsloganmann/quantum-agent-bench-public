@@ -203,6 +203,23 @@ Both submissions independently replayed on the same original 300,000 simulated g
 
 Both models correctly diagnosed moving localized noise. Astra passed both frozen repair checks, prevented 140 errors relative to nominal correlated matching, and made three more than the adaptive comparator. Sol made five more errors than nominal correlated matching and 148 more than adaptive matching. Sol missed both frozen repair checks. The frozen score measures errors prevented relative to ordinary nominal matching. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+A separate matched control on Task 11 Sol kept the fitted state posteriors, matching graphs, and posterior weighting. Suppressing only the adjustment that replaces the ambiguous-shot matching odds with an alternative-path estimate raised the error count from 514 to 593. The adjustment prevented 79 errors. Both results fell short of the frozen repair checks.
+
+## Extra-high effort on original error correction 12
+
+The two submissions independently replayed on the same original 300,000 simulated grading shots. Both passed the five frozen checks. GPT-6.2 Astra scored **64.31%** and GPT-6.2 Sol scored **77.45%**. Twenty-one of the 30 scheduled settings have public grades in this panel.
+
+| Decoder | Logical errors | Frozen score |
+| --- | ---: | ---: |
+| Ordinary nominal matching | 989 | |
+| Nominal correlated matching | 560 | |
+| Adaptive correlated matching | 361 | |
+| Correlated matching given the true regime | 353 | |
+| GPT-6.2 Astra | 353 | 64.31% |
+| GPT-6.2 Sol | 223 | 77.45% |
+
+The frozen score measures errors prevented relative to ordinary nominal matching. Astra and Sol prevented eight and 138 more errors than adaptive correlated matching. Astra matched the logical error count of the decoder supplied with the true regime. Sol made 130 fewer errors than that reference. These counts compare complete decoders. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Reduced-observation QEC calibration v1
 
 The agent receives detector counts and correlations from 768 fit shots and 768 separate validation shots in each of three windows. Each output describes the noise and can make at most two decoder adjustments. The pooled comparison decoder uses the same visible shots and the same two-adjustment limit. The scoring also checks against the installed decoder and a fit-plus-validation comparator. On this case, the fit-plus-validation comparator retained the installed settings.
