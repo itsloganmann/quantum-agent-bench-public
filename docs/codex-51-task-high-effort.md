@@ -54,6 +54,25 @@ Twenty matched medium-effort grades independently replayed on the same six earli
 
 Three of Terra’s pulse scores rounded to 0.00%. All 62 rubric checks that lost credit link to the submitted answers. These grades use the earlier task versions and their original rubrics.
 
+### GPT-6.1 Terra and Sol at ultra effort on ten earlier tasks
+
+The batch attempted the same ten original pulse and readout tasks for each model. We replayed all 16 eligible grades. Terra has ten grades and Sol has six. Four Sol attempts triggered tool-registry calls and remain unscored under the original tool-free protocol. We traced 62 lost grading checks to the submitted decisions.
+
+On the six tasks with grades for both models, Terra averaged 30.34% and Sol averaged 53.11%. Each of these six tasks has equal weight.
+
+| Task | GPT-6.1 Terra | GPT-6.1 Sol |
+| --- | ---: | ---: |
+| Control pulses 01 | 13.43% | 62.21% |
+| Control pulses 02 | 0.00% | Unscored |
+| Control pulses 08 | 13.74% | Unscored |
+| Control pulses 09 | 0.00% | Unscored |
+| Control pulses 14 | 12.87% | Unscored |
+| Control pulses 15 | 0.00% | 75.09% |
+| Readout 03 | 28.52% | 59.14% |
+| Readout 07 | 60.75% | 48.75% |
+| Readout 09 | 71.83% | 59.72% |
+| Readout 13 | 7.50% | 13.75% |
+
 ### Matched low effort
 
 All 20 low-effort grades replayed on those same ten task versions. The comparison keeps the original task weights.
