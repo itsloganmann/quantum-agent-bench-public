@@ -166,6 +166,17 @@ All four extra-high-effort grades and their failed checks replayed on the mixed-
 | Control pulses 03 | 79.95% | 70.00% |
 | Control pulses 06 | 25.38% | 66.89% |
 
+### Matched max effort on both mixed-device tasks
+
+All four max-effort grades and their deductions replayed on the same held-out inputs and grader. Two earlier Astra attempts ran out of time before yielding a grade. The replacement attempts used the same task inputs, model and reasoning setting.
+
+| Task | Astra max | Sol max |
+| --- | ---: | ---: |
+| Control pulses 03 | 84.27% | 72.71% |
+| Control pulses 06 | 66.89% | 77.71% |
+
+Astra exceeded the 80% difficulty target at max effort on Control pulses 03. Each score represents one graded rollout.
+
 ## Try a new set of windows in Harbor
 
 Run these commands from the repository root with uv and Docker available.
