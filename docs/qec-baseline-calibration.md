@@ -77,6 +77,12 @@ Each comparison uses the same 300,000 held-out simulated shots for the submissio
 
 Three original tasks had equal error counts for the nominal correlated decoder and the true-noise correlated reference. These were three intended controls where the frozen task labels the nominal noise model adequate. We independently replayed both decoders and found identical predictions on all 900,000 held-out shots across these controls. Every original task had at least one measured high-effort result with a different error count from the nominal correlated decoder. These counts measure performance relative to each comparison decoder. They leave all frozen grades and pass criteria in place.
 
+### Retrospective comparison with the best available reference
+
+For each task, we took the lowest observed error count among nominal correlated matching, the pairwise-correlation decoder, the stale decoder, and the offline adaptive decoder when available. Within each task, the submissions and reference decoders used the same held-out shots. Across 138 archived high-effort grades, 42 had fewer logical errors, one tied, and 95 had more. At least one submission improved on this comparison on 14 of 15 tasks. These values describe the frozen samples and select the comparison retrospectively.
+
+On four of the ten tasks with an adaptive decoder, its error count fell within ten of true-regime correlated matching on the same 300,000 shots per task. The true-regime decoder has privileged information and represents one reference method. The observed count differences can guide fresh qualification of a revised task.
+
 ## Reduced-observation QEC calibration v1
 
 The agent receives detector counts and correlations from 768 fit shots and 768 separate validation shots in each of three windows. Each output describes the noise and can make at most two decoder adjustments. The pooled comparison decoder uses the same visible shots and the same two-adjustment limit. The scoring also checks against the installed decoder and a fit-plus-validation comparator. On this case, the fit-plus-validation comparator retained the installed settings.

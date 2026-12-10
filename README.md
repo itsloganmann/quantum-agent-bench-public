@@ -38,6 +38,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [GPT-6.1 ultra on earlier tasks](docs/codex-51-task-high-effort.md#gpt-61-terra-and-sol-at-ultra-effort-on-ten-earlier-tasks) · 16 verified grades from 20 attempts. On the six tasks with grades for both models, Terra averaged 30.34% and Sol averaged 53.11%.
 - [GPT-6.1 extra-high on earlier tasks](docs/codex-51-task-high-effort.md#gpt-61-terra-and-sol-at-extra-high-effort-on-ten-earlier-tasks) · 17 verified grades from 20 attempts. On the seven tasks with grades for both models, Terra averaged 35.59% and Sol averaged 54.96%.
 - [GPT-6.1 max on earlier tasks](docs/codex-51-task-high-effort.md#gpt-61-terra-and-sol-at-max-effort-on-ten-earlier-tasks) · 15 verified grades from 20 attempts. On the 6 tasks with grades for both models, Terra averaged 54.59% and Sol averaged 50.41%.
+- [GPT-6.1 Sol on earlier control-pulse tasks](docs/codex-51-task-high-effort.md#gpt-61-sol-recovery-on-earlier-control-pulse-tasks) · Five verified grades from seven separate recovery attempts.
 - [51-task Codex scorecard](docs/codex-51-task-high-effort.md) · 408 reviewed rollouts across eight models at high reasoning effort. The scorecard shows 403 grades and five unscored attempts.
 
 ## Tasks

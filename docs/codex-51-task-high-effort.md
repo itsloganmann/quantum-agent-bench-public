@@ -111,6 +111,20 @@ On the 6 tasks with grades for both models, Terra averaged 54.59% and Sol averag
 | Readout 09 | 79.54% | 47.06% |
 | Readout 13 | Unscored | Unscored |
 
+### GPT-6.1 Sol recovery on earlier control-pulse tasks
+
+Seven previously unscored settings were run again on the same inputs and rubric in a separate execution using Codex CLI 0.175.0. All three extra-high attempts and two of four ultra attempts produced verified grades. Two ultra attempts remain unscored because they emitted tool events. The replay linked 10 grading deductions to final submissions. The original attempts and their execution records remain in their respective tables.
+
+| Task | Effort | Recovery score |
+| --- | --- | ---: |
+| Control pulses 02 | Extra-high | 26.42% |
+| Control pulses 14 | Extra-high | 64.18% |
+| Control pulses 15 | Extra-high | 40.00% |
+| Control pulses 02 | Ultra | Unscored |
+| Control pulses 08 | Ultra | 45.40% |
+| Control pulses 09 | Ultra | Unscored |
+| Control pulses 14 | Ultra | 83.57% |
+
 ### Matched low effort
 
 All 20 low-effort grades replayed on those same ten task versions. The comparison keeps the original task weights.
