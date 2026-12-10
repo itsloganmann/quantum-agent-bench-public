@@ -37,6 +37,10 @@ GPT-6.1 Terra and GPT-6.1 Sol each completed the same five showcase tasks at med
 
 All ten extra-high showcase grades matched the medium- and high-effort scores in the table on the same held-out cases. The two models also scored 65.75% balanced accuracy on the [archived Garnet measurements](../../../../docs/garnet-replay.md#eight-models-on-the-original-acquisition). All 12 grades independently replayed. Each model made one submission per task. The Garnet scores use the original calibration and grading acquisitions.
 
+## GPT-6.1 Terra and Sol at ultra effort
+
+All 12 ultra-effort grades independently replayed on the same five showcase tasks and original archived Garnet readout. Both models matched their medium, high and extra-high results on every task. Each model made one submission per task.
+
 ## Matched low effort
 
 All ten low-effort showcase grades replayed on the same held-out inputs and graders. Both models matched their medium- and high-effort scores on all five tasks. On the separate original Garnet acquisition, both models again scored 65.75%.
