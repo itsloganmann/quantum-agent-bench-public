@@ -36,6 +36,30 @@ Both nominal ties came from stationary controls. Each reproduced all 300,000 nom
 
 A diagnostic replay found that three submitted decoders fell back to nominal matching when their native implementations were unavailable in the scoring sandbox. The revised task prompt explicitly says that the grader cannot compile or launch external programs. On one separate matched moving-fault case with that prompt, Astra made **1,673** logical errors and Sol made **1,462** on the same 300,000 simulated shots. The nominal correlated decoder made 2,724 and the offline adaptive comparator made 2,092. These are two runtime-revision results on one case. The frozen study and its scores retain their original versions.
 
+## Archived medium-effort QEC task scores
+
+We reconciled 30 archived settings across 15 error-correction tasks at medium effort. The 29 verified grades include 27 on the original prompts and two on the accepted restricted-runtime prompt for task 08. The archived timeout remains unscored here. The separately documented offline recovery had incomplete source-file provenance.
+
+The score is the share of frozen nominal matching errors avoided on 300,000 held-out simulated shots, floored at zero. The comparisons against correlated and adaptive decoders above use their own baselines. On the 14 tasks with grades for both models, GPT-6.2 Astra averaged 50.94% and Sol averaged 53.87%.
+
+| Task | Prompt version | GPT-6.2 Astra | GPT-6.2 Sol |
+| --- | --- | ---: | ---: |
+| Error correction 01 | Original | 25.40% | Unscored |
+| Error correction 02 | Original | 73.26% | 76.74% |
+| Error correction 03 | Original | 68.64% | 85.21% |
+| Error correction 04 | Original | 28.91% | 28.91% |
+| Error correction 05 | Original | 54.69% | 54.69% |
+| Error correction 06 | Original | 46.63% | 46.72% |
+| Error correction 07 | Original | 54.57% | 46.69% |
+| Error correction 08 | Restricted runtime | 53.41% | 59.29% |
+| Error correction 09 | Original | 34.28% | 40.07% |
+| Error correction 10 | Original | 47.50% | 57.93% |
+| Error correction 11 | Original | 58.12% | 58.12% |
+| Error correction 12 | Original | 43.48% | 63.90% |
+| Error correction 13 | Original | 25.51% | 25.41% |
+| Error correction 14 | Original | 64.20% | 64.32% |
+| Error correction 15 | Original | 59.97% | 46.19% |
+
 ## Archived high-effort executable decoder audit
 
 We matched the original execution archive to the frozen test and reference files. The primary archive covers 15 original tasks and ten high-effort models. It has 138 numeric decoder grades from 150 planned settings. Six settings remain pending in that archive and six recorded scorer errors. The earlier suite summary also includes separate runs outside this primary archive.
@@ -51,7 +75,7 @@ All six pending entries in the original archive belong to the decoder task that 
 
 Each comparison uses the same 300,000 held-out simulated shots for the submission and its reference. The adaptive comparator is available for a subset of the original tasks. The rates and shot counts reproduce the integer error counts. A tie records equal totals. Prediction-by-prediction agreement requires a separate check, as in the medium-effort controls above.
 
-Three original tasks had equal error counts for the nominal correlated decoder and the true-noise correlated reference. Every original task had at least one measured high-effort result with a different error count from the nominal correlated decoder. These counts measure performance relative to each comparison decoder. They leave all frozen grades and pass criteria in place.
+Three original tasks had equal error counts for the nominal correlated decoder and the true-noise correlated reference. These were three intended controls where the frozen task labels the nominal noise model adequate. We independently replayed both decoders and found identical predictions on all 900,000 held-out shots across these controls. Every original task had at least one measured high-effort result with a different error count from the nominal correlated decoder. These counts measure performance relative to each comparison decoder. They leave all frozen grades and pass criteria in place.
 
 ## Reduced-observation QEC calibration v1
 
@@ -65,8 +89,14 @@ The table reports two independent grading draws of 4.8 million simulated shots p
 | --- | ---: | ---: | --- |
 | GPT-6.2 Astra | 47.72% | 3,394 / 3,309 | Missed on both draws |
 | GPT-6.2 Sol | 47.79% | 878 / 872 | Missed on both draws |
+| GPT-6.1 Terra | 45.41% | 1,980 / 1,776 | Missed on both draws |
+| GPT-6.1 Sol | 48.02% | 878 / 872 | Missed on both draws |
+| GPT-6 Astra | 47.86% | 878 / 872 | Missed on both draws |
+| GPT-6 Sol | 47.86% | 1,305 / 1,167 | Missed on both draws |
+| GPT-6 Luna | 22.54% | -4,525 / -4,735 | Missed on both draws |
+| GPT-5.6 Luna | 77.14% | 3,835 / 3,622 | Passed on both draws |
 | Fitted reference policy | — | 4,411 / 4,182 | Passed on both draws |
 
-Both model submissions passed the repair checks against the installed decoder. They missed the confidence-adjusted relative-gain requirement against the pooled decoder. Their grades include diagnosis credit and zero repair credit. We independently replayed both grades and linked eight deductions to the submitted decisions.
+GPT-6.2 Astra and Sol both passed the repair checks against the installed decoder. They missed the confidence-adjusted relative-gain requirement against the pooled decoder. GPT-5.6 Luna earned 47.32 of 50 repair points and cleared all comparison gates on both draws. We independently replayed all eight grades and linked 37 deductions to the submitted decisions. The full panel uses the same inputs, task and rubric.
 
 This is a one-case simulation calibration of the reduced-observation version. It is separate from the original 15-task study and the 51-task leaderboard.
