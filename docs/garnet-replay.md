@@ -22,4 +22,6 @@ At low reasoning effort, both models again scored **65.75%**. Both submissions r
 
 Both models also scored **65.75%** at extra-high, max and ultra effort on the original acquisition. All six of these submitted answers replayed against the same archived measurements.
 
+GPT-6.1 Terra and GPT-6.1 Sol each scored **65.75%** at medium effort. These two new submissions used the original calibration and grading acquisitions. Both grades replayed without acquiring additional hardware shots.
+
 Created using IQM Resonance. [Existing hardware task and grader](../integrations/harbor/hardware_readout/)

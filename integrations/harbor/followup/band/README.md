@@ -31,6 +31,8 @@ The grades distinguish one migration result in this cohort. The best available c
 
 GPT-6.2 Astra and GPT-6.2 Sol each completed the same five showcase tasks at medium effort on the ChatGPT subscription. Each medium-effort result exactly matched its high-effort score in the table above. The ten new grades replayed with the same held-out inputs and graders. Both models also scored 65.75% at medium and high effort on the [original Garnet acquisition](../../../../docs/garnet-replay.md#eight-models-on-the-original-acquisition).
 
+GPT-6.1 Terra and GPT-6.1 Sol each completed the same five showcase tasks at medium effort. All ten grades replayed and exactly matched the high-effort scores in the table. Both models also scored 65.75% on the original Garnet measurements using the same prompt and grader. Each setting uses one rollout per model and task.
+
 ## Matched low effort
 
 All ten low-effort showcase grades replayed on the same held-out inputs and graders. Both models matched their medium- and high-effort scores on all five tasks. On the separate original Garnet acquisition, both models again scored 65.75%.
