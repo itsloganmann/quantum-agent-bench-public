@@ -252,7 +252,7 @@ In a matched control, removing only Sol's optional native backend increased erro
 
 ## Extra-high effort on original error correction 14
 
-Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **64.20%** and GPT-6.2 Sol scored **70.66%**. Twenty-five of the 30 scheduled settings have public grades.
+Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **64.20%** and GPT-6.2 Sol scored **70.66%**. This release brought public coverage to 25 of the 30 scheduled settings.
 
 | Decoder | Logical errors | Frozen score |
 | --- | ---: | ---: |
@@ -266,6 +266,21 @@ Both submissions independently replayed on the same original 300,000 simulated g
 The frozen score measures errors prevented relative to ordinary nominal matching. Sol made 48 fewer errors than adaptive correlated matching and passed all five frozen checks. Astra made seven more errors than adaptive correlated matching. It reached the tool-call limit while checking its decoder, with the required report unwritten. Its report, diagnosis, adequacy, and both repair checks failed.
 
 In a same-shot control, removing only Sol's final belief correction for ambiguous matching decisions raised its error count from 250 to 290. The full correction fixed 72 errors and introduced 32, a reduction of 40. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Extra-high effort on original error correction 15
+
+Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **59.71%** and GPT-6.2 Sol scored **45.54%**. Twenty-seven of the 30 scheduled settings have public grades.
+
+| Decoder | Logical errors | Frozen score |
+| --- | ---: | ---: |
+| Ordinary nominal matching | 762 | |
+| Nominal correlated matching | 401 | |
+| Adaptive correlated matching | 309 | |
+| Correlated matching given the true regime | 306 | |
+| GPT-6.2 Astra | 307 | 59.71% |
+| GPT-6.2 Sol | 415 | 45.54% |
+
+The frozen score measures errors prevented relative to ordinary nominal matching. Astra passed all five frozen checks and made two fewer errors than adaptive correlated matching on this sample. Sol passed its report, diagnosis and adequacy checks and missed both repair checks. Its submitted decoder chose the most likely noise state per shot and used correlated matching for that state. The two-error difference for Astra is a near tie on the frozen sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Reduced-observation QEC calibration v1
 
