@@ -24,4 +24,6 @@ Both models also scored **65.75%** at extra-high, max and ultra effort on the or
 
 GPT-6.1 Terra and GPT-6.1 Sol each scored **65.75%** at medium effort. These two new submissions used the original calibration and grading acquisitions. Both grades replayed without acquiring additional hardware shots.
 
+At extra-high effort, GPT-6.1 Terra and GPT-6.1 Sol each again scored **65.75%** balanced accuracy. Both new submissions independently replayed on the same original acquisitions. The fresh acquisition comparison above still uses the two previously archived rules.
+
 Created using IQM Resonance. [Existing hardware task and grader](../integrations/harbor/hardware_readout/)
