@@ -177,6 +177,17 @@ All four max-effort grades and their deductions replayed on the same held-out in
 
 Astra exceeded the 80% difficulty target at max effort on Control pulses 03. Each score represents one graded rollout.
 
+### Matched ultra effort on both mixed-device tasks
+
+All four grades and eight linked failed checks replayed on the same two-device v3 inputs and pinned grader. Each score represents one rollout per model and task at ultra effort.
+
+| Task | Astra ultra | Sol ultra |
+| --- | ---: | ---: |
+| Control pulses 03 | 84.34% | 84.29% |
+| Control pulses 06 | 75.32% | 70.23% |
+
+Both models exceeded the below-80% difficulty target on Control pulses 03. The two tasks now have results at all six reasoning settings for both models.
+
 ## Try a new set of windows in Harbor
 
 Run these commands from the repository root with uv and Docker available.
