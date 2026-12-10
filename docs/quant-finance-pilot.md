@@ -47,6 +47,33 @@ require showing a lower end-to-end resource cost at matched accuracy against a s
 classical method, including state preparation. Direct summation gives the exact answer
 on these small grids.
 
+## Physical IQM Garnet run
+
+On December 9, 2026, IQM Garnet executed four circuits on two additional synthetic
+option cases, with 1,024 terminal payoff shots per circuit. These cases are
+separate from the eight simulator grading cases. We ran the saved GPT-6.2 Astra
+implementation and the attributed Qiskit Finance 0.4.1 implementation. We compared
+each hardware estimate with the exact classical finite-grid price.
+
+| Synthetic case | Exact grid price | Circuit | Hardware price | 95% shot interval | Absolute price error | Native CZ gates |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Short-volatility shift | $1.06 | GPT-6.2 Astra | $2.29 | $1.98 to $2.64 | $1.23 | 7 |
+| Short-volatility shift | $1.06 | Qiskit Finance | $1.61 | $0.52 to $2.75 | $0.55 | 64 |
+| Long-dividend shift | $8.75 | GPT-6.2 Astra | $18.24 | $16.02 to $20.68 | $9.48 | 7 |
+| Long-dividend shift | $8.75 | Qiskit Finance | $31.14 | $23.67 to $38.74 | $22.38 | 64 |
+
+Qiskit Finance was closer on the first case, and Astra was closer on the second.
+The native circuits used different physical readout qubits and depths. The Wilson
+intervals assume independent terminal shots and describe sampling uncertainty
+conditional on each circuit and device. They exclude device bias, drift and
+finite-grid approximation error. These two cases establish execution on hardware
+and illustrate price error. Evidence for quantum advantage would require a larger
+comparison with matched accuracy and end-to-end resource accounting. The run
+used one included IQM Starter credit.
+
+Results created using IQM Resonance. [IQM Resonance terms](https://resonance.iqm.tech/terms-of-use)
+· [Synthetic inputs and runner](../integrations/harbor/followup/quant_finance_v0/#physical-execution)
+
 ## Relevant research
 
 - Stamatopoulos et al. established quantum payoff encoding for option pricing and tested
