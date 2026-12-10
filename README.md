@@ -44,7 +44,8 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 
 - [Original error correction at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-three-original-stationary-controls) · six independently replayed grades from the first three stationary controls. GPT-6.2 Sol made 9 and 24 fewer errors than the pairwise-correlation comparator on tasks 02 and 03 on the same held-out shots.
 - [Original error correction 04 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-04) · Astra and Sol scored 28.91% and 33.37%, with paired controls tracing the gains to the fitted readout correction.
-- [Original error correction 05 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-05) · Astra and Sol scored 54.71% and 54.69%. Ten of 30 scheduled original executable settings have replayed grades.
+- [Original error correction 05 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-05) · Astra and Sol scored 54.71% and 54.69%.
+- [Original error correction 06 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-06) · Astra and Sol scored 46.66% and 50.34%. Twelve of 30 scheduled original executable settings have replayed grades.
 - [Fresh simulation check on original error correction 07 and 09](docs/qec-baseline-calibration.md#fresh-simulation-check-on-original-tasks-07-and-09) · Two archived agent decoders beat adaptive matching in both fresh draws per task. These replays preserve the original leaderboard grades.
 
 ## Tasks

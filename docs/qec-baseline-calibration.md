@@ -145,6 +145,18 @@ The original scores use the 4,266 nominal matching errors as their denominator. 
 
 Both native-disabled controls reproduced the corresponding submitted predictions bit for bit. Restoring nominal noise inside each fallback gave 3,780 errors on both. The fitted local update corrected 2,469 predictions for each model and introduced 621 errors for Astra and 622 for Sol. This isolates net improvements of 1,848 and 1,847 errors on the same shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Extra-high effort on original error correction 06
+
+Both submissions passed all five frozen grading checks and independently replayed on the same 300,000 simulated shots. The original executable panel has 12 verified grades across 30 scheduled settings.
+
+| Nominal matching errors | Nominal correlated errors | Offline adaptive errors | True-regime correlated errors | Astra errors | Astra score | Sol errors | Sol score |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 3,129 | 2,345 | 1,717 | 1,669 | 1,669 | 46.66% | 1,554 | 50.34% |
+
+The frozen scores use the 3,129 nominal matching errors as their denominator. Astra and Sol reduced errors by 676 and 791 against nominal correlated matching. Their comparison with true-regime correlated matching describes this frozen sample.
+
+For each submission, forcing the fallback instead of the optional native implementation reproduced every prediction. Removing the effect of neighboring shots while retaining the per-shot detector evidence and fitted noise models increased Astra’s errors from 1,669 to 1,746 and Sol’s from 1,554 to 1,639. Temporal context fixed 140 predictions and introduced 63 errors for Astra, and fixed 133 and introduced 48 for Sol. The resulting net gains were 77 and 85 errors. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Reduced-observation QEC calibration v1
 
 The agent receives detector counts and correlations from 768 fit shots and 768 separate validation shots in each of three windows. Each output describes the noise and can make at most two decoder adjustments. The pooled comparison decoder uses the same visible shots and the same two-adjustment limit. The scoring also checks against the installed decoder and a fit-plus-validation comparator. On this case, the fit-plus-validation comparator retained the installed settings.
