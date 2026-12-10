@@ -47,6 +47,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Original error correction 05 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-05) · Astra and Sol scored 54.71% and 54.69%.
 - [Original error correction 06 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-06) · Astra and Sol scored 46.66% and 50.34%.
 - [Original error correction 07 and 09 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-07-and-09) · Sol scored 46.22% on task 07. Astra and Sol scored 38.06% and 44.10% on task 09.
+- [Error correction 08 at extra-high effort, restricted runtime](docs/qec-baseline-calibration.md#extra-high-effort-on-the-restricted-runtime-version-of-error-correction-08) · GPT-6.2 Astra scored 65.14% and GPT-6.2 Sol scored 52.27%. Both passed all five frozen checks. The completed panel has 29 verified grades and one unscored attempt across 30 scheduled settings.
 - [Original error correction 10 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-10) · Astra scored 47.69% and Sol 18.17%.
 - [Original error correction 11 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-11) · Astra scored 58.12% and Sol 41.66%.
 - [Original error correction 12 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-12) · Astra scored 64.31% and Sol 77.45%.

@@ -127,7 +127,7 @@ A prediction replay confirmed bit-for-bit agreement with nominal correlated matc
 
 ## Extra-high effort on original error correction 04
 
-Both extra-high submissions passed the frozen report and execution checks and replayed exactly on the same 300,000 held-out simulated shots. This brings the original executable panel to eight replayed grades of 30 scheduled settings.
+Both extra-high submissions passed the frozen report and execution checks and replayed exactly on the same 300,000 held-out simulated shots. The Task 04 release brought the panel to eight replayed grades across 30 scheduled settings.
 
 | Nominal matching errors | Nominal correlated errors | Astra errors | Astra score | Sol errors | Sol score |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -148,7 +148,7 @@ The fitted readout update therefore saved a net 1,074 errors for Astra and 965 f
 
 ## Extra-high effort on original error correction 05
 
-Both original submissions independently replayed and passed every frozen binary check on the same 300,000 simulated shots. This brings the original executable panel to ten verified grades of 30 scheduled settings.
+Both original submissions independently replayed and passed every frozen binary check on the same 300,000 simulated shots. The Task 05 release brought the panel to ten verified grades across 30 scheduled settings.
 
 | Nominal matching errors | Nominal correlated errors | True-regime correlated errors | Astra errors | Astra score | Sol errors | Sol score |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -160,7 +160,7 @@ Both native-disabled controls reproduced the corresponding submitted predictions
 
 ## Extra-high effort on original error correction 06
 
-Both submissions passed all five frozen grading checks and independently replayed on the same 300,000 simulated shots. The original executable panel has 12 verified grades across 30 scheduled settings.
+Both submissions passed all five frozen grading checks and independently replayed on the same 300,000 simulated shots. The Task 06 release brought the panel to 12 verified grades across 30 scheduled settings.
 
 | Nominal matching errors | Nominal correlated errors | Offline adaptive errors | True-regime correlated errors | Astra errors | Astra score | Sol errors | Sol score |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -172,7 +172,7 @@ For each submission, forcing the fallback instead of the optional native impleme
 
 ## Extra-high effort on original error correction 07 and 09
 
-Three submissions independently replayed and passed all five frozen checks. Each task uses its original 300,000 simulated grading shots. On task 07, the Astra attempt was interrupted before scoring. Fifteen of the 30 scheduled settings have public grades in this panel.
+Three submissions independently replayed and passed all five frozen checks. Each task uses its original 300,000 simulated grading shots. On task 07, the Astra attempt was interrupted before scoring. Fifteen of the 30 scheduled settings had public grades at the Task 07 and 09 release.
 
 | Task | Model | Logical errors | Nominal matching | Nominal correlated | Adaptive correlated | Frozen score |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -184,9 +184,24 @@ The frozen score is the fraction of the ordinary nominal matching errors avoided
 
 Removing context from neighboring shots while holding the fitted state models and the matching policy fixed increased Sol's task 07 errors from 8,705 to 9,901 and Astra's task 09 errors from 3,552 to 3,696. Context fixed 2,695 predictions and introduced 1,499 errors for Sol, and fixed 810 and introduced 666 for Astra. For Sol on task 09, the corresponding control moved in the other direction. Per-shot inference made 3,196 errors and the submitted temporal policy made 3,206. Context fixed 568 predictions and introduced 578 errors. The temporal policy therefore added ten errors on these shots. Disabling the optional compiled search changed zero predictions. These paired controls use the original shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Extra-high effort on the restricted runtime version of error correction 08
+
+GPT-6.2 Astra and GPT-6.2 Sol independently replayed on the accepted restricted-runtime prompt and the same 300,000 frozen simulated shots. Both passed the report, diagnosis, adequacy, absolute repair, and relative repair checks. The completed 30-setting panel has 29 verified grades across 14 original tasks and this versioned task. One earlier attempt remains unscored. The score reports the percentage of ordinary nominal matching's logical errors prevented on those shots.
+
+| Submission or comparator | Composite score | Logical errors |
+| --- | ---: | ---: |
+| GPT-6.2 Astra, extra-high | 65.14% | 1,252 |
+| GPT-6.2 Sol, extra-high | 52.27% | 1,714 |
+| Ordinary nominal matching | | 3,591 |
+| Nominal correlated matching | | 2,724 |
+| Adaptive correlated matching | | 2,092 |
+| Matching given the true simulated noise regime | | 1,799 |
+
+Astra assigned noise states from the ordered measurements and used correlated matching with an additional likelihood calculation for ambiguous shots. In a paired replay, removing only the likelihood refinement increased errors to 1,804. The refinement corrected 829 predictions and introduced 277 new errors, for a net reduction of 552. Sol's submitted decoder used a separate state inference and logical matching pipeline. The reference given the true noise regime is a comparison for that specific decoder family. These are matched-sample simulator measurements. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on original error correction 10
 
-Both decoders were independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra made 1,425 logical errors and scored **47.69%**. GPT-6.2 Sol made 2,229 errors and scored **18.17%**. Seventeen of the 30 scheduled settings now have public grades in this panel.
+Both decoders were independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra made 1,425 logical errors and scored **47.69%**. GPT-6.2 Sol made 2,229 errors and scored **18.17%**. Seventeen of the 30 scheduled settings had public grades at the Task 10 release.
 
 | Decoder | Logical errors | Frozen score |
 | --- | ---: | ---: |
@@ -203,7 +218,7 @@ To isolate the effect of shot order, we ran controls with the same frozen inputs
 
 ## Extra-high effort on original error correction 11
 
-Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **58.12%** with 369 logical errors. GPT-6.2 Sol scored **41.66%** with 514. Nineteen of the 30 scheduled settings now have public grades in this panel.
+Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **58.12%** with 369 logical errors. GPT-6.2 Sol scored **41.66%** with 514. Nineteen of the 30 scheduled settings had public grades at the Task 11 release.
 
 | Decoder | Logical errors | Frozen score |
 | --- | ---: | ---: |
@@ -269,7 +284,7 @@ In a same-shot control, removing only Sol's final belief correction for ambiguou
 
 ## Extra-high effort on original error correction 15
 
-Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **59.71%** and GPT-6.2 Sol scored **45.54%**. Twenty-seven of the 30 scheduled settings have public grades.
+Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **59.71%** and GPT-6.2 Sol scored **45.54%**. Twenty-seven of the 30 scheduled settings had public grades at the Task 15 release.
 
 | Decoder | Logical errors | Frozen score |
 | --- | ---: | ---: |
