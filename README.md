@@ -46,7 +46,8 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Original error correction 04 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-04) · Astra and Sol scored 28.91% and 33.37%, with paired controls tracing the gains to the fitted readout correction.
 - [Original error correction 05 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-05) · Astra and Sol scored 54.71% and 54.69%.
 - [Original error correction 06 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-06) · Astra and Sol scored 46.66% and 50.34%.
-- [Original error correction 07 and 09 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-07-and-09) · Sol scored 46.22% on task 07. Astra and Sol scored 38.06% and 44.10% on task 09. Fifteen of 30 scheduled settings have public grades.
+- [Original error correction 07 and 09 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-07-and-09) · Sol scored 46.22% on task 07. Astra and Sol scored 38.06% and 44.10% on task 09.
+- [Original error correction 10 at extra-high effort](docs/qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-10) · Astra scored 47.69% and Sol 18.17%. Seventeen of 30 scheduled settings have public grades.
 - [Fresh simulation check on original error correction 07 and 09](docs/qec-baseline-calibration.md#fresh-simulation-check-on-original-tasks-07-and-09) · Two archived agent decoders beat adaptive matching in both fresh draws per task. These replays preserve the original leaderboard grades.
 
 ## Tasks

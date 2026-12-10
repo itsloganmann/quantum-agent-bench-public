@@ -171,6 +171,23 @@ The frozen score is the fraction of the ordinary nominal matching errors avoided
 
 Removing context from neighboring shots while holding the fitted state models and the matching policy fixed increased Sol's task 07 errors from 8,705 to 9,901 and Astra's task 09 errors from 3,552 to 3,696. Context fixed 2,695 predictions and introduced 1,499 errors for Sol, and fixed 810 and introduced 666 for Astra. For Sol on task 09, the corresponding control moved in the other direction. Per-shot inference made 3,196 errors and the submitted temporal policy made 3,206. Context fixed 568 predictions and introduced 578 errors. The temporal policy therefore added ten errors on these shots. Disabling the optional compiled search changed zero predictions. These paired controls use the original shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Extra-high effort on original error correction 10
+
+Both decoders were independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra made 1,425 logical errors and scored **47.69%**. GPT-6.2 Sol made 2,229 errors and scored **18.17%**. Seventeen of the 30 scheduled settings now have public grades in this panel.
+
+| Decoder | Logical errors | Frozen score |
+| --- | ---: | ---: |
+| Ordinary nominal matching | 2,724 | |
+| Nominal correlated matching | 2,217 | |
+| Adaptive correlated matching | 1,474 | |
+| Correlated matching given the true regime | 1,423 | |
+| GPT-6.2 Astra | 1,425 | 47.69% |
+| GPT-6.2 Sol | 2,229 | 18.17% |
+
+The frozen score divides errors prevented by the ordinary nominal matching error count. Astra passed the five original checks and made 49 fewer errors than the adaptive comparator. Sol correctly diagnosed moving noise and delivered a valid report. It prevented 495 errors against ordinary nominal matching, made 12 more than nominal correlated matching, and missed both the absolute and relative repair checks.
+
+To isolate the effect of shot order, we ran controls with the same frozen inputs and matching models. For Astra, removing neighboring context only from the final state decision increased errors from 1,425 to 2,066. The original first-pass fit and stationary prior were retained. For Sol, disabling the optional native refinement preserved the graded count of 2,229. Replacing its ordered state assignment with the highest-scoring state from each shot independently increased errors to 2,662. The corresponding gains were 641 and 433 errors. The controls isolate the specified decisions within each submission. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Reduced-observation QEC calibration v1
 
 The agent receives detector counts and correlations from 768 fit shots and 768 separate validation shots in each of three windows. Each output describes the noise and can make at most two decoder adjustments. The pooled comparison decoder uses the same visible shots and the same two-adjustment limit. The scoring also checks against the installed decoder and a fit-plus-validation comparator. On this case, the fit-plus-validation comparator retained the installed settings.
