@@ -157,6 +157,20 @@ The frozen scores use the 3,129 nominal matching errors as their denominator. As
 
 For each submission, forcing the fallback instead of the optional native implementation reproduced every prediction. Removing the effect of neighboring shots while retaining the per-shot detector evidence and fitted noise models increased Astra’s errors from 1,669 to 1,746 and Sol’s from 1,554 to 1,639. Temporal context fixed 140 predictions and introduced 63 errors for Astra, and fixed 133 and introduced 48 for Sol. The resulting net gains were 77 and 85 errors. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Extra-high effort on original error correction 07 and 09
+
+Three submissions independently replayed and passed all five frozen checks. Each task uses its original 300,000 simulated grading shots. On task 07, the Astra attempt was interrupted before scoring. Fifteen of the 30 scheduled settings have public grades in this panel.
+
+| Task | Model | Logical errors | Nominal matching | Nominal correlated | Adaptive correlated | Frozen score |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 07 | GPT-6.2 Sol | 8,705 | 16,187 | 15,950 | 9,394 | 46.22% |
+| 09 | GPT-6.2 Astra | 3,552 | 5,735 | 4,610 | 3,394 | 38.06% |
+| 09 | GPT-6.2 Sol | 3,206 | 5,735 | 4,610 | 3,394 | 44.10% |
+
+The frozen score is the fraction of the ordinary nominal matching errors avoided. Sol beat the adaptive reference by 689 errors on task 07 and 188 on task 09. Astra beat nominal matching on task 09 and made 158 more errors than the adaptive reference. The binary checks report separate criteria from these comparator counts.
+
+Removing context from neighboring shots while holding the fitted state models and the matching policy fixed increased Sol's task 07 errors from 8,705 to 9,901 and Astra's task 09 errors from 3,552 to 3,696. Context fixed 2,695 predictions and introduced 1,499 errors for Sol, and fixed 810 and introduced 666 for Astra. For Sol on task 09, the corresponding control moved in the other direction. Per-shot inference made 3,196 errors and the submitted temporal policy made 3,206. Context fixed 568 predictions and introduced 578 errors. The temporal policy therefore added ten errors on these shots. Disabling the optional compiled search changed zero predictions. These paired controls use the original shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Reduced-observation QEC calibration v1
 
 The agent receives detector counts and correlations from 768 fit shots and 768 separate validation shots in each of three windows. Each output describes the noise and can make at most two decoder adjustments. The pooled comparison decoder uses the same visible shots and the same two-adjustment limit. The scoring also checks against the installed decoder and a fit-plus-validation comparator. On this case, the fit-plus-validation comparator retained the installed settings.
