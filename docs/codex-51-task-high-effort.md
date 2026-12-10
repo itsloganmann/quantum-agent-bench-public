@@ -85,3 +85,23 @@ All 20 extra-high grades replayed from the same ten earlier versions, prompts an
 Astra scored 98.62% on Control pulses 02 at extra-high effort. At low and medium effort it earned zero on the same inputs and rubric. The extra-high reply earned full diagnosis credit and nearly all the available pulse repair credit. These are single rollouts for each model and setting.
 
 Review traced 58 rubric checks that lost credit back to their terminal replies. 58 had a specific final response field.
+
+### Matched max effort
+
+All 20 max-effort grades replayed on the same ten earlier versions, prompts and graders. Fourteen initial attempts timed out and have no grade. Their matched replacements completed on the same settings and provide the scores shown here.
+
+| Task | Astra max | Sol max |
+| --- | ---: | ---: |
+| Control pulses 01 | 67.94% | 62.26% |
+| Control pulses 02 | 97.90% | 0.00% |
+| Control pulses 08 | 58.27% | 45.46% |
+| Control pulses 09 | 58.67% | 73.32% |
+| Control pulses 14 | 67.75% | 64.18% |
+| Control pulses 15 | 81.60% | 44.13% |
+| Readout 03 | 68.61% | 80.24% |
+| Readout 07 | 47.25% | 53.00% |
+| Readout 09 | 80.09% | 72.94% |
+| Readout 13 | 18.80% | 29.17% |
+| Mean | 64.69% | 52.47% |
+
+Astra earned 97.90% on Control pulses 02. Sol earned zero on the same task because its submitted diagnosis and pulse earned zero credit. Review tied all 56 checks that lost credit to fields in the final replies. These are single-rollout scores per model, task and effort.
