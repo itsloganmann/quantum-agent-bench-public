@@ -41,6 +41,10 @@ All ten extra-high showcase grades matched the medium- and high-effort scores in
 
 All 12 ultra-effort grades independently replayed on the same five showcase tasks and original archived Garnet readout. Both models matched their medium, high and extra-high results on every task. Each model made one submission per task.
 
+## GPT-6.1 Terra and Sol at max effort
+
+All ten max-effort showcase grades independently replayed and matched the table above on the same five task versions, held-out cases, and graders. Both models scored 66.81%, 65.99%, 66.84%, 66.69%, and 66.58%, in table order. Each model made one submission per task. All 192 checks that lost credit were linked to the final submitted decisions. Both max-effort attempts on the [archived Garnet measurements](../../../../docs/garnet-replay.md#eight-models-on-the-original-acquisition) were unscored.
+
 ## Matched low effort
 
 All ten low-effort showcase grades replayed on the same held-out inputs and graders. Both models matched their medium- and high-effort scores on all five tasks. On the separate original Garnet acquisition, both models again scored 65.75%.

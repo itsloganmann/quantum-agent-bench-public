@@ -28,4 +28,6 @@ At extra-high effort, GPT-6.1 Terra and GPT-6.1 Sol each again scored **65.75%**
 
 At ultra effort, both models also scored **65.75%** balanced accuracy. The two new submissions independently replayed against the same original archived measurements.
 
+For GPT-6.1 Terra and GPT-6.1 Sol at max effort, both attempts on the original acquisition recorded tool calls outside the fixed-response protocol. Both are unscored. No additional hardware shots were taken.
+
 Created using IQM Resonance. [Existing hardware task and grader](../integrations/harbor/hardware_readout/)
