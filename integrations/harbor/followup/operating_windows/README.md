@@ -82,6 +82,17 @@ All 36 new grades replayed on the same 18 operating-window cases and graders use
 | `gpt-6.1-terra` | 69.22% | 74.87% | 72.67% | 72.65% |
 | `gpt-6.1-sol` | 69.24% | 74.95% | 72.73% | 72.77% |
 
+### GPT-6.1 Terra and Sol at low effort
+
+All 36 low-effort grades replayed on the same 18 operating-window v2 tasks and pinned grader. Each model ran seven control-pulse and eleven readout tasks. The overall means weight each task equally.
+
+| Model ID | Low control pulses | Low readout | Low overall | Matched medium overall | Matched high overall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `gpt-6.1-terra` | 68.97% | 74.85% | 72.56% | 72.67% | 72.65% |
+| `gpt-6.1-sol` | 69.30% | 74.87% | 72.71% | 72.73% | 72.77% |
+
+The low-effort means were within 0.11 percentage points of both matched settings for each model. This comparison covers these 18 simulated tasks and one rollout per model, task and effort.
+
 ## Separate mixed-device pulse comparison
 
 The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
@@ -101,6 +112,15 @@ All four low-effort grades replayed on the same two-device inputs and grader as 
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Control pulses 03 | 50.00% | 87.57% | 70.00% | 74.90% | 76.54% | 76.51% |
 | Control pulses 06 | 18.33% | 66.54% | 64.40% | 66.54% | 15.57% | 70.00% |
+
+### Matched extra-high effort on both mixed-device tasks
+
+All four extra-high-effort grades and their failed checks replayed on the mixed-device v3 inputs and grader. Each score represents one rollout. The grades are separate from the 18-task operating-window comparison.
+
+| Task | Astra extra-high | Sol extra-high |
+| --- | ---: | ---: |
+| Control pulses 03 | 79.95% | 70.00% |
+| Control pulses 06 | 25.38% | 66.89% |
 
 ## Try a new set of windows in Harbor
 
