@@ -437,6 +437,12 @@ GPT-6.2 Sol scored **45.67%** with **414 logical errors** on 300,000 frozen simu
 
 Disabling optional native likelihood refinement preserved all predictions. On the same grading shots, routing every shot through the decoder's quiet-state matcher gave 401 errors. The submitted ordered-state rule corrected 17 predictions and introduced 30 errors relative to that control. [Decision and check attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Astra at Max effort on original error correction 15
+
+GPT-6.2 Astra scored **46.06%** with **411 logical errors** on the same 300,000 frozen simulated shots. Astra and Sol both passed the report, diagnosis, and adequacy checks and missed both repair checks. Astra made 351 fewer errors than ordinary nominal matching, ten more than nominal correlated matching, and 102 more than adaptive correlated matching.
+
+The two submitted decoders disagreed on 13 shots. Astra alone was correct on eight and Sol alone on five. Turning off Astra's optional likelihood refinement preserved every frozen prediction. [Decision and check attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Sol at Max effort on original error correction 14
 
 GPT-6.2 Sol scored **64.55%** with **302 logical errors** on 300,000 frozen simulated shots. It passed all five checks. It made 550 fewer errors than ordinary nominal matching, 156 fewer than nominal correlated matching, and four more than adaptive correlated matching. The 302 errors match the reference decoder given the true simulated regime. The Max panel has 24 verified grades across 30 scheduled settings at this release.
