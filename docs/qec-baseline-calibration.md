@@ -228,6 +228,18 @@ The frozen scores use the 3,129 nominal matching errors as their denominator. As
 
 For each submission, forcing the fallback instead of the optional native implementation reproduced every prediction. Removing the effect of neighboring shots while retaining the per-shot detector evidence and fitted noise models increased Astra’s errors from 1,669 to 1,746 and Sol’s from 1,554 to 1,639. Temporal context fixed 140 predictions and introduced 63 errors for Astra, and fixed 133 and introduced 48 for Sol. The resulting net gains were 77 and 85 errors. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Max effort on original error correction 07
+
+GPT-6.2 Sol scored **45.74%** and passed all five frozen checks. It made 8,783 logical errors on the original 300,000 simulated grading shots. Ordinary nominal matching made 16,187 errors, nominal correlated matching made 15,950, and the offline adaptive comparator made 9,394. Sol prevented 611 net errors against adaptive matching. The benchmark score uses ordinary nominal matching as its denominator.
+
+The capture reached its tool limit after saving the decoder and report. The exact files replayed independently. The submitted decoder used preceding and following shots to estimate the noise state, then combined matching predictions from plausible states. Removing neighboring-shot context while retaining the fitted circuits, local evidence and stationary prior raised the error count to 10,051. The submitted context rule corrected 3,071 predictions and introduced 1,803 errors, for 1,268 net errors prevented. Restricting the decoder to the most probable state while keeping context yielded 8,784 errors, a one-error difference on this sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Max effort on original error correction 09
+
+GPT-6.2 Astra scored **41.01%** from the retained decoder. It made 3,383 logical errors on the original 300,000 simulated grading shots. Ordinary nominal matching made 5,735 errors, nominal correlated matching made 4,610, and the offline adaptive comparator made 3,394. Astra prevented 11 net errors against adaptive matching on this sample. The benchmark score uses ordinary nominal matching as its denominator.
+
+The capture reached the tool limit after refining and testing the decoder, with the required report still unwritten. All five frozen checks failed. Disabling the optional native path reproduced every scored prediction. Inside that fallback, removing neighboring-shot context while retaining the fitted circuits and stationary prior increased errors to 3,621. Context corrected 660 predictions and introduced 422 errors, for 238 net errors prevented. The Max-effort panel has 14 verified numeric grades across 30 scheduled settings. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on original error correction 07 and 09
 
 Three submissions independently replayed and passed all five frozen checks. Each task uses its original 300,000 simulated grading shots. On task 07, the Astra attempt was interrupted before scoring. Fifteen of the 30 scheduled settings had public grades at the Task 07 and 09 release.
