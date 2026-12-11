@@ -130,6 +130,19 @@ GPT-6.2 Astra and Sol each scored **25.40%** on the original stationary control 
 
 Both models judged the installed noise model adequate. Astra used nominal correlated matching with an optional native refinement. Sol used a likelihood decoder with nominal correlated matching as the fallback. Disabling each submission's optional component preserved all 300,000 predictions in its paired replay. These comparisons describe the original stationary control on its frozen simulator sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Fresh stationary replay on original error correction 01
+
+We selected the archived High-effort GPT-6.1 Sol and GPT-6 Astra submissions because both had previously beaten fitted pairwise-correlation matching. We recovered the recorded Tesseract decoder version and reproduced the original error counts of 574 and 570 against 734 for the fitted reference on 300,000 shots. The saved code and comparator fit were fixed before either fresh draw. [Tesseract decoder version](https://pypi.org/project/tesseract-decoder/0.1.1.dev20261117025421/)
+
+Each of the two new draws used 150,000 shots from the original stationary simulator configuration. Within a draw, both submitted decoders and the fitted reference saw the same shots and were scored against the same logical outcomes.
+
+| Draw | Fitted pairwise errors | GPT-6.1 Sol errors | GPT-6 Astra errors | Net errors prevented by Sol | Net errors prevented by Astra | Sol–Astra prediction disagreements |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 364 | 279 | 278 | 85 | 86 | 13 |
+| 2 | 364 | 259 | 255 | 105 | 109 | 8 |
+
+The two saved policies improved logical decoding on both samples with the nominal noise model adequate. Both used the same decoder library. The comparison measures the saved policies as a whole on one simulator configuration. The benchmark grades refer to the original shots.
+
 ## Max effort on original error correction 02
 
 GPT-6.2 Astra scored **77.91%** on the original stationary control at max reasoning effort and passed all five frozen checks. Its decoder made 38 logical errors on the frozen 300,000 simulated shots. Ordinary nominal matching made 172 errors, nominal correlated matching made 64, and the pairwise-correlation reference made 63 on the same shots.
