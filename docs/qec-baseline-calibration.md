@@ -371,3 +371,14 @@ Seven of eight extra-high attempts returned a scorable submission on the same in
 | GPT-5.6 Luna | Unscored | — | — |
 
 Astra earned all 50 repair points and exceeded the target of a score below 80%. This supplementary result measures difficulty on one synthetic case.
+
+### Max effort on the reduced-observation case
+
+Two of eight Max-effort attempts returned a scorable submission on the same case and rubric. Each grade independently replayed on the same two held-out simulated draws as the high and extra-high cohorts. Four attempts timed out without a verified terminal answer. Two attempts used tools outside the task contract and were excluded from grading.
+
+| Model | Composite score | Net logical errors prevented vs. pooled decoder, draw 1 / draw 2 | Repair gate |
+| --- | ---: | ---: | --- |
+| GPT-6 Luna | 92.00% | 3,835 / 3,622 | Passed on both draws |
+| GPT-6 Sol | 47.86% | 1,317 / 1,201 | Missed on both draws |
+
+GPT-6 Luna submitted the same deployment policy as GPT-5.6 Luna did at high effort and earned the same 47.32 of 50 repair points. Its strength estimates raised the diagnosis score from 29.83 to 44.68 of 50 points. The 92.00% composite exceeds the target of a score below 80% on this supplementary calibration. GPT-6 Sol reduced logical errors on both draws and earned zero repair points because both comparisons missed the confidence-adjusted relative margin. These are results on one supplementary synthetic case, separate from the benchmark scorecard.
