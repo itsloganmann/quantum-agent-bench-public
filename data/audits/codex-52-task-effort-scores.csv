@@ -1298,7 +1298,7 @@ Error correction 14,original three-environment evaluation,,error-correction,gpt-
 Error correction 14,original three-environment evaluation,,error-correction,gpt-6.2-sol,high,verified,0.6431924882629109
 Error correction 14,original three-environment evaluation,,error-correction,gpt-6.2-sol,xhigh,verified,0.7065727699530516
 Error correction 14,original three-environment evaluation,,error-correction,gpt-6.2-sol,max,verified,0.6455399061032865
-Error correction 14,original three-environment evaluation,,error-correction,gpt-6.2-sol,ultra,no_grade,
+Error correction 14,original three-environment evaluation,,error-correction,gpt-6.2-sol,ultra,verified,0.7488262910798122
 Error correction 14,original three-environment evaluation,,error-correction,gpt-6.1-terra,low,no_grade,
 Error correction 14,original three-environment evaluation,,error-correction,gpt-6.1-terra,medium,no_grade,
 Error correction 14,original three-environment evaluation,,error-correction,gpt-6.1-terra,high,verified,0.6373239436619718
