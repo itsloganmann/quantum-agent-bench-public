@@ -123,6 +123,12 @@ GPT-6.2 Astra scored **77.91%** on the original stationary control at max reason
 
 Astra reported the nominal noise model adequate and used nominal correlated matching as its first prediction. It screened for ambiguous shots and refined them with logical likelihood estimates. In a paired control preserving the screening and initial matching steps, disabling only the refinement raised the error count from 38 to 64. The refinement corrected 33 predictions and introduced seven errors, for 26 net errors prevented on the frozen sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+GPT-6.2 Sol's saved decoder and report also replayed at **77.91%**, with 38 logical errors and all five checks passed. The model capture ended before its normal completion event. The frozen grader and independent replay both scored the saved files. Sol used an ensemble to select ambiguous cases, then used matching and likelihood scores to override selected predictions from its main decoder. A paired replay removed only the final overrides and raised the error count to 51. The overrides corrected 19 predictions and introduced six errors, for 13 net errors prevented on the original shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Max effort on original error correction 03
+
+GPT-6.2 Astra scored **68.64%** and passed all five frozen checks on the original stationary control. It made 53 logical errors on 300,000 held-out simulated shots. Ordinary nominal matching made 169 errors and the pairwise-correlation reference made 52. The submitted decoder screened for ambiguity and refined selected cases with likelihood estimates. Its exact replay agreed with nominal correlated matching on all 300,000 predictions. The score reflects the 116 logical errors avoided relative to ordinary nominal matching. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on three original stationary controls
 
 GPT-6.2 Astra and Sol each ran the first three original executable error-correction tasks at extra-high reasoning effort. These six results are interim coverage of the 30-setting panel. All six final submissions replayed on the frozen grader and passed all recorded report and execution checks. Each task used 300,000 held-out simulated shots shared by the submissions and reference decoders.
