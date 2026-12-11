@@ -358,6 +358,21 @@ We selected the two saved Max-effort decoders and the archived adaptive comparat
 
 For both decoders and both draws, forcing the matching fallback preserved every prediction. Removing neighboring-shot context held each decoder’s fitted circuits, per-shot evidence and stationary prior fixed. The positive paired counts describe the same drifting simulator configuration. The fresh comparisons do not change the frozen leaderboard scores.
 
+### Earlier-shot context on task 06
+
+We replayed the same Task 06 samples with a forward-only version of each Max-effort matching fallback. For each shot it could use that shot and earlier shots in acquisition order. The other version could also use later shots. We held the fitted circuits, per-shot evidence, transitions and starting priors fixed. For each decoder and sample, running only the first 16,384 shots reproduced the first 16,384 predictions of the full forward-only run.
+
+| Simulated sample | Decoder | Adaptive errors | No context | Current and earlier shots | Full sequence | Corrections / new errors from adding later shots |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Original, 300,000 shots | GPT-6.2 Astra | 1,717 | 1,730 | 1,669 | 1,669 | 4 / 4 |
+| Original, 300,000 shots | GPT-6.2 Sol | 1,717 | 1,740 | 1,612 | 1,612 | 7 / 7 |
+| Replay draw 1, 120,000 shots | GPT-6.2 Astra | 641 | 646 | 625 | 625 | 1 / 1 |
+| Replay draw 1, 120,000 shots | GPT-6.2 Sol | 641 | 667 | 606 | 606 | 3 / 3 |
+| Replay draw 2, 120,000 shots | GPT-6.2 Astra | 711 | 708 | 682 | 680 | 4 / 2 |
+| Replay draw 2, 120,000 shots | GPT-6.2 Sol | 711 | 732 | 681 | 679 | 6 / 4 |
+
+The forward-only versions beat the archived adaptive comparator on all three samples. Later shots changed individual predictions and prevented zero net errors on the original sample and first replay, and two per decoder on the second replay. This is an offline batch comparison on the same simulated shots. It measures the effect of limiting the information available for each prediction. Deployment latency and physical performance remain unmeasured.
+
 ## Max effort on original error correction 07
 
 GPT-6.2 Sol scored **45.74%** and passed all five frozen checks. It made 8,783 logical errors on the original 300,000 simulated grading shots. Ordinary nominal matching made 16,187 errors, nominal correlated matching made 15,950, and the offline adaptive comparator made 9,394. Sol prevented 611 net errors against adaptive matching. The benchmark score uses ordinary nominal matching as its denominator.
