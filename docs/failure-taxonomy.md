@@ -42,6 +42,8 @@ The [public report](failure-analysis/index.html) shows the scoring and review la
 
 ## Supplementary executable decoder audit
 
+On original task 09 at Low effort, Astra and Sol used ordered detector evidence for the moving-state diagnosis and retained state-specific correlated matching followed by optional parity reranking. The final reports passed presence, diagnosis and adequacy. The selected decoders recovered less than 50% of the drift loss and missed both frozen repair checks. The matching-only controls reproduced every submitted prediction for both models. [Grade and controlled replay](qec-baseline-calibration.md#low-effort-on-original-error-correction-09)
+
 On original task 07 at Low effort, Sol followed its moving-patch diagnosis with state-specific decoding. The final decoder used a sequence estimate of the patch and chose a fitted matcher or a logical-sector cost comparison. All five grading checks passed. The 8,482 remaining errors versus 16,187 for ordinary nominal matching explain the 47.60% grade. [Grade and controlled replay](qec-baseline-calibration.md#sol-at-low-effort-on-original-error-correction-07)
 
 At Low effort on original task 07, Astra diagnosed a moving noise patch and implemented a decoder that combines predictions across possible patch states. The terminal decoder uses detector activity and shot order to estimate those states. Its fitted prediction models were included in the isolated replay. All five checks passed. The 7,341 residual logical errors against 16,187 for ordinary nominal matching explain the 54.65% grade. [Grade and archived baselines](qec-baseline-calibration.md#astra-at-low-effort-on-original-error-correction-07)
