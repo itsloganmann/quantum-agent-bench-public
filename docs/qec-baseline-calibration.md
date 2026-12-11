@@ -172,6 +172,12 @@ Astra reported the nominal noise model adequate and used nominal correlated matc
 
 GPT-6.2 Sol's saved decoder and report also replayed at **77.91%**, with 38 logical errors and all five checks passed. The model capture ended before its normal completion event. The frozen grader and independent replay both scored the saved files. Sol used an ensemble to select ambiguous cases, then used matching and likelihood scores to override selected predictions from its main decoder. A paired replay removed only the final overrides and raised the error count to 51. The overrides corrected 19 predictions and introduced six errors, for 13 net errors prevented on the original shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Ultra effort on original error correction 02
+
+On the original stationary simulator task, GPT-6.2 Astra scored **62.79%** with 64 errors and GPT-6.2 Sol scored **65.12%** with 60 errors. Both passed all five frozen checks on the same 300,000 simulated shots. Ordinary nominal matching made 172 errors, nominal correlated matching made 64, and fitted pairwise-correlation matching made 63. Sol made three fewer errors and Astra made one more than the fitted comparator.
+
+Astra submitted correlated matching with an optional native trellis refinement. Removing only the refinement left every prediction identical. An eight-shot probe that required the optional backend instead of falling back raised a permission error under the original scorer. Sol used parity-constrained matching to identify ambiguous shots and reconsidered their outcomes. The score uses improvement over ordinary nominal matching. The fitted-comparator difference measures a separate, same-shot comparison.
+
 ## Fresh stationary replay on original error correction 02
 
 We held the two saved Max-effort decoders fixed and verified all three comparison error counts on the original sample. The pairwise-correlation comparator kept its fit from the original deployment observations. We then generated two independent 150,000-shot samples under the same stationary simulator configuration. Each decoder ran on the same shots within each sample.

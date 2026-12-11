@@ -740,13 +740,13 @@ Error correction 02,original three-environment evaluation,,error-correction,gpt-
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.627906976744186
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,xhigh,verified,0.627906976744186
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,max,verified,0.7790697674418605
-Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,ultra,no_grade,
+Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,ultra,verified,0.627906976744186
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-sol,low,no_grade,
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-sol,medium,verified,0.7674418604651163
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-sol,high,verified,0.7034883720930233
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-sol,xhigh,verified,0.686046511627907
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-sol,max,verified,0.7790697674418605
-Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-sol,ultra,no_grade,
+Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-sol,ultra,verified,0.6511627906976745
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.1-terra,low,no_grade,
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.1-terra,medium,no_grade,
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.1-terra,high,verified,0.627906976744186
