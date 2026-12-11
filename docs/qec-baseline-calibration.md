@@ -195,9 +195,15 @@ Both native-disabled controls reproduced the corresponding submitted predictions
 
 ## Max effort on original error correction 05
 
-GPT-6.2 Astra scored **54.69%** and passed all five frozen checks. It made 1,933 logical errors on the original 300,000 simulated grading shots. Ordinary nominal matching made 4,266 errors, and nominal correlated matching made 3,780. The benchmark score uses ordinary nominal matching as its denominator.
+GPT-6.2 Astra and Sol each scored **54.69%** and passed all five frozen checks. Each made 1,933 logical errors on the same 300,000 original simulated grading shots. Ordinary nominal matching made 4,266 errors, and nominal correlated matching made 3,780. The benchmark score uses ordinary nominal matching as its denominator.
 
-Disabling the optional native search reproduced all submitted predictions. Inside that same fallback, restoring the nominal circuit while retaining the hot-region detection increased errors from 1,933 to 3,780. The fitted local update corrected 2,469 predictions and introduced 622 errors, for 1,847 net errors prevented on the frozen sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+For each submission, disabling the optional native search reproduced every scored prediction. In each fallback, restoring the nominal circuit while retaining local noise detection increased errors from 1,933 to 3,780. The fitted update corrected 2,469 predictions and introduced 622 errors per decoder, for 1,847 net errors prevented apiece on the frozen sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Max effort on original error correction 06
+
+GPT-6.2 Astra scored **46.66%** and passed all five frozen checks. It made 1,669 logical errors on 300,000 original simulated grading shots. Ordinary nominal matching made 3,129 errors, nominal correlated matching made 2,345, and the offline adaptive comparator made 1,717. The benchmark score uses ordinary nominal matching as its denominator.
+
+Disabling the optional native path reproduced every scored prediction. Within that fallback, replacing the temporal smoothing with independent evidence from each shot increased the error count to 1,730. This control kept the fitted circuits, per-shot evidence and the stationary prior implied by the same transition rates. Using neighboring shots corrected 114 predictions and introduced 53 errors, for 61 net errors prevented. The Max-effort panel had 11 verified grades across 30 scheduled settings at this update. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Extra-high effort on original error correction 06
 
