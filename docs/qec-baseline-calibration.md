@@ -138,7 +138,7 @@ Against pairwise-correlation matching, Astra prevented 12 and 10 net errors, and
 
 ## Max effort on original error correction 03
 
-GPT-6.2 Astra scored **68.64%** and passed all five frozen checks on the original stationary control. It made 53 logical errors on 300,000 held-out simulated shots. Ordinary nominal matching made 169 errors and the pairwise-correlation reference made 52. The submitted decoder screened for ambiguity and refined selected cases with likelihood estimates. Its exact replay agreed with nominal correlated matching on all 300,000 predictions. The score reflects the 116 logical errors avoided relative to ordinary nominal matching. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+GPT-6.2 Astra and Sol each scored **68.64%** and passed all five frozen checks on the original stationary control. Each made 53 logical errors on 300,000 held-out simulated shots. Ordinary nominal matching made 169 errors and the pairwise-correlation reference made 52. Both submitted decoders screened for ambiguity and refined selected cases with likelihood estimates. Separate paired replays verified that both final decoders agreed with nominal correlated matching on all 300,000 predictions. Each score reflects the 116 logical errors avoided relative to ordinary nominal matching. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Extra-high effort on three original stationary controls
 
