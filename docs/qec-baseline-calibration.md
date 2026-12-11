@@ -175,6 +175,12 @@ Both submissions reported the global readout-noise change and passed every recor
 
 The fitted readout update therefore saved a net 1,074 errors for Astra and 965 for Sol within their respective fallback implementations. Sol’s nominal fallback also made 326 fewer errors than the standard nominal correlated decoder on this sample. The controls measure the submitted implementations on one fixed set of simulated shots. [Failure taxonomy and attribution scope](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Max effort on original error correction 04
+
+GPT-6.2 Astra and Sol each scored **28.91%** and passed all five checks. Each made 3,462 logical errors on the same 300,000 original held-out simulated shots. Ordinary nominal matching made 4,870 errors, and nominal correlated matching made 4,536. The score uses ordinary nominal matching as its denominator.
+
+For each decoder, disabling its optional native path reproduced all 300,000 predictions. Restoring the nominal readout-noise rate inside that fallback increased the error count from 3,462 to 4,536. The fitted rate corrected 1,682 predictions and introduced 608 errors, for 1,074 net errors prevented per decoder. This isolates the effect of the fitted noise-rate update in the two submitted fallbacks on the original simulated sample.
+
 ## Extra-high effort on original error correction 05
 
 Both original submissions independently replayed and passed every frozen binary check on the same 300,000 simulated shots. The Task 05 release brought the panel to ten verified grades across 30 scheduled settings.
