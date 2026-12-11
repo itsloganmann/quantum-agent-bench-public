@@ -147,6 +147,10 @@ GPT-6.2 Astra and Sol each scored **25.40%** on the original stationary control 
 
 Both models judged the installed noise model adequate. Astra used nominal correlated matching with an optional native refinement. Sol used a likelihood decoder with nominal correlated matching as the fallback. Disabling each submission's optional component preserved all 300,000 predictions in its paired replay. These comparisons describe the original stationary control on its frozen simulator sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Ultra effort on original error correction 01
+
+GPT-6.2 Astra and GPT-6.2 Sol each scored **25.40%** at Ultra effort on the original stationary simulator task. Both passed all five frozen checks and made identical predictions on the same 300,000 simulated shots, with **749 logical errors each**. Ordinary nominal matching made 1,004 errors, nominal correlated matching made 749, and fitted pairwise-correlation matching made 734. Each submission prevented 255 net errors against ordinary nominal matching and made 15 more errors than the strongest archived comparator.
+
 ## Fresh stationary replay on original error correction 01
 
 We selected the archived High-effort GPT-6.1 Sol and GPT-6 Astra submissions because both had previously beaten fitted pairwise-correlation matching. We recovered the recorded Tesseract decoder version and reproduced the original error counts of 574 and 570 against 734 for the fitted reference on 300,000 shots. The saved code and comparator fit were fixed before either fresh draw. [Tesseract decoder version](https://pypi.org/project/tesseract-decoder/0.1.1.dev20261117025421/)
