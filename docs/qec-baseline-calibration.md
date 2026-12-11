@@ -307,6 +307,12 @@ GPT-6.2 Sol scored **51.85%** and passed all five frozen checks on 300,000 simul
 
 The submitted decoder inferred fault states from ordered shots, started with correlated matching for each state, and revised predictions using a separate path-likelihood calculation. Skipping only the likelihood overrides while keeping state inference and matching produced 2,364 errors on those same shots. The submitted rule corrected 934 predictions and introduced 299 errors relative to that control, preventing 635 net errors. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Astra at Max effort on the restricted runtime version of error correction 08
+
+GPT-6.2 Astra scored **65.30%** and passed all five frozen checks, with **1,246 logical errors** on the same 300,000 simulated shots. It made 2,345 fewer errors than ordinary nominal matching and 588 fewer than windowed correlated matching, the strongest archived non-oracle comparator. Sol scored 51.85% with 1,729 errors and also passed all five checks. The Max panel now has 29 verified grades and one unscored attempt across its 30 settings.
+
+Astra's archived grade and its independent grader replay agreed. A separate prediction comparison stopped when Astra's repeat error count differed, so paired prediction disagreements remain unverified. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on the restricted runtime version of error correction 08
 
 GPT-6.2 Astra and GPT-6.2 Sol independently replayed on the accepted restricted-runtime prompt and the same 300,000 frozen simulated shots. Both passed the report, diagnosis, adequacy, absolute repair, and relative repair checks. The completed 30-setting panel has 29 verified grades across 14 original tasks and this versioned task. One earlier attempt remains unscored. The score reports the percentage of ordinary nominal matching's logical errors prevented on those shots.
