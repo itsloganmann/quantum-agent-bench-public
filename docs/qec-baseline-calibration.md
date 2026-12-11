@@ -87,16 +87,16 @@ In the completed prediction replay of these ten comparisons, true-regime matchin
 
 ### Matched baseline audit across reasoning efforts
 
-We applied the same comparison to the archived Extra-high and the verified Max grades through both Task 12 results on the original task versions. Each task uses 300,000 frozen simulated grading shots. Attempts without a numeric grade are outside these counts.
+We applied the same comparison to the archived Extra-high and the verified Max grades through Sol's Task 13 result on the original task versions. Each task uses 300,000 frozen simulated grading shots. Attempts without a numeric grade are outside these counts.
 
 | Reasoning effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
 | High | 138 | 42 | 1 | 95 |
 | Extra-high | 27 | 17 | 0 | 10 |
-| Max | 21 | 11 | 0 | 10 |
-| Total | 186 | 70 | 1 | 115 |
+| Max | 22 | 11 | 0 | 11 |
+| Total | 187 | 70 | 1 | 116 |
 
-Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 21 verified Max grades cover eleven tasks, with a win on seven. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
+Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 22 verified Max grades cover twelve tasks, with a win on seven. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
 
 ### Fresh simulation check on original tasks 07 and 09
 
@@ -371,6 +371,12 @@ The submitted decoder selected a noise regime using neighboring observations bef
 GPT-6.2 Sol scored **45.80%** with **536 logical errors** on the same 300,000 frozen simulator shots. It made 453 fewer errors than ordinary nominal matching, 24 fewer than nominal correlated matching, and 175 more than adaptive correlated matching. Its report, diagnosis, and adequacy checks passed. It recovered 11.59% of the drift loss against the stale reference and missed both repair checks. The Max panel has 21 verified grades across 30 scheduled settings at this release.
 
 Sol retained a decoder that inferred moving noise regimes from ordered syndromes, applied a correlated matcher for the selected regime, and tried optional posterior refinement on ambiguous shots. Disabling the native posterior kernel preserved every prediction. In a paired replay, Sol alone was correct on two of the three shots where the Max submissions disagreed. Astra alone was correct on the third. These counts describe the same simulated grading sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Sol at Max effort on original error correction 13
+
+GPT-6.2 Sol scored **26.52%** with **1,449 logical errors** on 300,000 frozen simulated shots. It made 523 fewer errors than ordinary nominal matching, 53 fewer than nominal correlated matching, and 136 more than adaptive correlated matching. The report, diagnosis, and adequacy checks passed. The decoder recovered 15.27% of the drift loss against the stale reference and missed both repair checks. The Max panel has 22 verified grades across 30 scheduled settings at this release.
+
+Sol retained order-aware inference over possible fault locations and combined predictions from several candidate regimes. Removing residual syndrome reweighting preserved every prediction. Replacing the per-regime native search with correlated matching also preserved every prediction in a separate control. [Decision and check attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Extra-high effort on original error correction 13
 
