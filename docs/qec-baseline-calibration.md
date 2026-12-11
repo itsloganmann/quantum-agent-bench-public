@@ -36,6 +36,10 @@ Both nominal ties came from stationary controls. Each reproduced all 300,000 nom
 
 A diagnostic replay found that three submitted decoders fell back to nominal matching when their native implementations were unavailable in the scoring sandbox. The revised task prompt explicitly says that the grader cannot compile or launch external programs. On one separate matched moving-fault case with that prompt, Astra made **1,673** logical errors and Sol made **1,462** on the same 300,000 simulated shots. The nominal correlated decoder made 2,724 and the offline adaptive comparator made 2,092. These are two runtime-revision results on one case. The frozen study and its scores retain their original versions.
 
+## Simulator data provenance
+
+The frozen original and restricted-runtime QEC prompts describe a hardware experiment. The calibration, deployment, and grading records used in these evaluations came from a simulator. Model replies that call the validation shots hardware use the prompt's scenario terminology. The separate [Garnet replay](garnet-replay.md) documents measurements from a physical device.
+
 ## Archived medium-effort QEC task scores
 
 We reconciled 30 archived settings across 15 error-correction tasks at medium effort. The 29 verified grades include 27 on the original prompts and two on the accepted restricted-runtime prompt for task 08. The archived timeout remains unscored here. The separately documented offline recovery had incomplete source-file provenance.
@@ -255,7 +259,7 @@ Astra diagnosed the nominal model as adequate and submitted correlated matching 
 
 ## Astra at Low effort on original error correction 03
 
-GPT-6.2 Astra scored **68.64%** and passed all five checks on the 300,000 original simulated grading shots. It judged the nominal calibration adequate. Its final message cited two errors on a separate 20,000-shot validation sample. The model described those validation shots as hardware. Both samples came from the simulator.
+GPT-6.2 Astra scored **68.64%** and passed all five checks on the 300,000 original simulated grading shots. It judged the nominal calibration adequate. Its final message cited two errors on a separate 20,000-shot simulator validation sample, using the prompt's hardware terminology.
 
 The submitted decoder gated its likelihood search on a native refiner. The grading sandbox observed the refiner unavailable, so the decoder returned nominal correlated matching. Every prediction matched that reference, including its 53 logical errors. Against fitted pairwise matching it corrected six predictions and introduced seven, giving one more error than the fitted reference's 52. The frozen score uses the 116 fewer errors relative to 169 for ordinary nominal matching. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
@@ -509,7 +513,7 @@ A controlled clock probe used the first 16,384 ordered simulated shots from the 
 
 GPT-6.2 Astra scored **65.14%** and passed the report, diagnosis, adequacy, absolute repair and relative repair checks in the frozen grade and its independent replay. The submitted decoder made **1,252 logical errors** on 300,000 simulated shots. Ordinary nominal matching made 3,591 errors, nominal correlated matching made 2,724, and adaptive correlated matching made 2,092. Windowed correlated matching made 1,834 errors. The windowed method had the simulator’s candidate noise circuits and inferred the active regime from ordered detector measurements. A separate reference used the true regime label of each shot.
 
-The agent chose the faster of two refinements after they produced the same error count in its own simulator test. It retained state-specific correlated matching and refined uncertain predictions subject to an elapsed-time cutoff. Its final response described the separate 20,000-shot validation sample as hardware. The benchmark’s validation and grading shots came from the simulator. Two additional isolated replays using the ordinary system clock each made 1,252 errors and returned identical ordered predictions to each other. The original run recorded the error count. The decoder’s elapsed-time cutoff still limits claims about reproducibility under different runtime conditions. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
+The agent chose the faster of two refinements after they produced the same error count in its own simulator test. It retained state-specific correlated matching and refined uncertain predictions subject to an elapsed-time cutoff. Its final response used the prompt's hardware terminology for the separate 20,000-shot simulator validation sample. Two additional isolated replays using the ordinary system clock each made 1,252 errors and returned identical ordered predictions to each other. The original run recorded the error count. The decoder’s elapsed-time cutoff still limits claims about reproducibility under different runtime conditions. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Sol at Ultra effort on the restricted runtime version of error correction 08
 
@@ -701,7 +705,7 @@ In a matched control, removing only Sol's optional native backend increased erro
 
 GPT-6.2 Astra scored **45.80%** with 413 logical errors on 300,000 frozen simulated shots. Ordinary nominal matching made 762 errors, nominal correlated matching made 401 and adaptive correlated matching made 309. Report presence, diagnosis and adequacy passed. Ordinary gap closure was 76.54%. Drift-gap recovery was −12.63%, below the 50% absolute repair requirement. That failed check also blocked relative repair.
 
-Astra inferred a distribution over moving gate faults from the shot sequence, combined state-specific matching predictions and allowed optional beam refinement. Its final reply cited 13 errors on a separate 20,000-shot validation sample and mislabeled those shots as hardware. The validation and grading shots were simulated. Keeping the optional beam path left every prediction unchanged compared with the same decoder with that path removed. Within the matching-only fallback, ordered inference prevented 24 net errors compared with independent shot evidence under the same initial prior. Routing to inferred states introduced 12 net errors compared with forcing the nominal state. [Decision and check attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+Astra inferred a distribution over moving gate faults from the shot sequence, combined state-specific matching predictions and allowed optional beam refinement. Its final reply cited 13 errors on a separate 20,000-shot simulator validation sample using the prompt's hardware terminology. Keeping the optional beam path left every prediction unchanged compared with the same decoder with that path removed. Within the matching-only fallback, ordered inference prevented 24 net errors compared with independent shot evidence under the same initial prior. Routing to inferred states introduced 12 net errors compared with forcing the nominal state. [Decision and check attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Sol at Ultra effort on original error correction 15
 
