@@ -98,6 +98,23 @@ We applied the same comparison to the archived Extra-high and the verified Max g
 
 Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 25 verified Max grades cover thirteen tasks, with a win on seven. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
 
+### Baseline comparison on the current QEC versions
+
+We matched all 198 numeric QEC grades in the [December 11 score matrix snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/2a80eebfc726531f2ad06b7c6da19afb8bc02786/data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
+
+| Prompt version and effort | Grades | Fewer logical errors | Same count | More logical errors |
+| --- | ---: | ---: | ---: | ---: |
+| Original, Medium | 27 | 15 | 0 | 12 |
+| Original, High | 107 | 35 | 1 | 71 |
+| Original, Extra-high | 27 | 17 | 0 | 10 |
+| Original, Max | 25 | 11 | 0 | 14 |
+| Task 08 restricted runtime, Medium | 2 | 2 | 0 | 0 |
+| Task 08 restricted runtime, High | 8 | 4 | 0 | 4 |
+| Task 08 restricted runtime, Extra-high | 2 | 2 | 0 | 0 |
+| Total | 198 | 86 | 1 | 111 |
+
+All 14 current original-prompt tasks had at least one such improvement, as did Task 08 on the accepted restricted-runtime prompt. Of 690 model–effort settings on those versions, 484 lacked a grade and eight had an unscored attempt. Coverage differs across efforts. The table describes the observed outcomes within each frozen task version.
+
 ### Fresh simulation check on original tasks 07 and 09
 
 We selected two unchanged decoders from the archived high-effort runs and first reproduced their frozen grades. We then evaluated them on two fresh 60,000-shot simulated draws per task using the original circuit conditions. Every comparison within a draw uses the same detector samples and logical outcomes. The known-model window receives the true circuit models and infers the state from the detector sequence. The labeled-state reference additionally receives the true noise state of every shot.
