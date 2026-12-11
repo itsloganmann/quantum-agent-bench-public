@@ -400,6 +400,16 @@ The frozen score measures errors prevented relative to ordinary nominal matching
 
 Astra and adaptive matching disagreed on 54 of the 300,000 logical predictions. Astra corrected 28 errors made by adaptive matching and introduced 26. Astra made fewer errors in three of six consecutive 50,000-shot blocks and more in the other three. Sol and adaptive matching disagreed on 202 predictions, with 48 corrected and 154 introduced. These differences describe the exact simulator sample used for the archived grades. The ordered blocks show variation within that sample.
 
+### Fresh simulation replay on original error correction 15
+
+Before sampling, we fixed the saved GPT-6.2 Astra Extra-high decoder, the adaptive correlated matching comparator, and two fresh simulator seeds for the original task. The saved decoder and comparator reproduced the frozen result of 307 versus 309 errors. Each development draw gave both decoders the same 120,000 shots and used the same logical outcomes to score them.
+
+| Development draw | Adaptive errors | Astra errors | Errors Astra fixed | Errors Astra introduced | Net errors prevented |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 129 | 126 | 15 | 12 | 3 |
+| 2 | 115 | 109 | 15 | 9 | 6 |
+
+Both draws favored the saved decoder by small margins. The comparison describes the same simulated noise process on new samples. The published benchmark grade refers to the original 300,000 shots.
 
 ## Reduced-observation QEC calibration v1
 
