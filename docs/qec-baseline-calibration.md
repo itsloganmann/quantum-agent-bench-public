@@ -87,16 +87,16 @@ In the completed prediction replay of these ten comparisons, true-regime matchin
 
 ### Matched baseline audit across reasoning efforts
 
-We applied the same comparison to the archived Extra-high and the verified Max grades through Sol's Task 14 result on the original task versions. Each task uses 300,000 frozen simulated grading shots. Attempts without a numeric grade are outside these counts.
+We applied the same comparison to the archived Extra-high and the verified Max grades through both Task 14 results on the original task versions. Each task uses 300,000 frozen simulated grading shots. Attempts without a numeric grade are outside these counts.
 
 | Reasoning effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
 | High | 138 | 42 | 1 | 95 |
 | Extra-high | 27 | 17 | 0 | 10 |
-| Max | 24 | 11 | 0 | 13 |
-| Total | 189 | 70 | 1 | 118 |
+| Max | 25 | 11 | 0 | 14 |
+| Total | 190 | 70 | 1 | 119 |
 
-Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 24 verified Max grades cover thirteen tasks, with a win on seven. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
+Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 25 verified Max grades cover thirteen tasks, with a win on seven. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
 
 ### Fresh simulation check on original tasks 07 and 09
 
@@ -419,6 +419,12 @@ In a matched control, removing only Sol's optional native backend increased erro
 GPT-6.2 Sol scored **64.55%** with **302 logical errors** on 300,000 frozen simulated shots. It passed all five checks. It made 550 fewer errors than ordinary nominal matching, 156 fewer than nominal correlated matching, and four more than adaptive correlated matching. The 302 errors match the reference decoder given the true simulated regime. The Max panel has 24 verified grades across 30 scheduled settings at this release.
 
 Disabling optional native refinement preserved every prediction. With the same block observations and entry penalty, assigning each block independently produced 436 errors. Tracking states across blocks corrected 193 predictions and introduced 59 errors relative to that control, a net reduction of 134. [Decision and check attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Astra at Max effort on original error correction 14
+
+GPT-6.2 Astra scored **63.85%** with **308 logical errors** on the same 300,000 frozen simulated shots. It passed all five checks. It made 544 fewer errors than ordinary nominal matching, 150 fewer than nominal correlated matching, and ten more than adaptive correlated matching. The Max panel has 25 verified grades across 30 scheduled settings at this release.
+
+Disabling Astra's native refinement preserved every prediction. Astra and Sol disagreed on eight shots. Astra alone was correct on one, and Sol alone was correct on seven. [Decision and check attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Extra-high effort on original error correction 14
 
