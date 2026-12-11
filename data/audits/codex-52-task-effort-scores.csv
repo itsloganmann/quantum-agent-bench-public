@@ -1206,7 +1206,7 @@ Error correction 12,original three-environment evaluation,,error-correction,gpt-
 Error correction 12,original three-environment evaluation,,error-correction,gpt-6.2-sol,high,verified,0.43579373104145597
 Error correction 12,original three-environment evaluation,,error-correction,gpt-6.2-sol,xhigh,verified,0.7745197168857432
 Error correction 12,original three-environment evaluation,,error-correction,gpt-6.2-sol,max,verified,0.4580384226491405
-Error correction 12,original three-environment evaluation,,error-correction,gpt-6.2-sol,ultra,no_grade,
+Error correction 12,original three-environment evaluation,,error-correction,gpt-6.2-sol,ultra,verified,0.5884732052578362
 Error correction 12,original three-environment evaluation,,error-correction,gpt-6.1-terra,low,no_grade,
 Error correction 12,original three-environment evaluation,,error-correction,gpt-6.1-terra,medium,no_grade,
 Error correction 12,original three-environment evaluation,,error-correction,gpt-6.1-terra,high,verified,0.6430738119312437
@@ -1246,7 +1246,7 @@ Error correction 13,original three-environment evaluation,,error-correction,gpt-
 Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.23681541582150098
 Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-astra,xhigh,verified,0.404158215010142
 Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-astra,max,verified,0.24543610547667338
-Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-astra,ultra,no_grade,
+Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-astra,ultra,verified,0.24847870182555779
 Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-sol,low,no_grade,
 Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-sol,medium,verified,0.2540567951318458
 Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-sol,high,verified,0.23833671399594308
