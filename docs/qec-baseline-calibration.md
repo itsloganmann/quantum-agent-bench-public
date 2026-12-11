@@ -100,11 +100,11 @@ Across the three efforts, all 15 original tasks had at least one submitted decod
 
 ### Baseline comparison on the current QEC versions
 
-We matched all 235 numeric QEC grades in the [December 11 score matrix](../data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
+We matched all 236 numeric QEC grades in the [December 11 score matrix](../data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
 
 | Prompt version and effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
-| Original, Low | 3 | 0 | 0 | 3 |
+| Original, Low | 4 | 1 | 0 | 3 |
 | Original, Medium | 27 | 15 | 0 | 12 |
 | Original, High | 107 | 35 | 1 | 71 |
 | Original, Extra-high | 27 | 17 | 0 | 10 |
@@ -115,11 +115,11 @@ We matched all 235 numeric QEC grades in the [December 11 score matrix](../data/
 | Task 08 restricted runtime, Extra-high | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, Max | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, Ultra | 2 | 1 | 0 | 1 |
-| Total | 235 | 101 | 1 | 133 |
+| Total | 236 | 102 | 1 | 133 |
 
-All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 101 observed wins, 92 prevented at least ten net errors. Astra and Sol accounted for 76 wins across their 150 verified grades. Other models showed improvement on task 01, where the two preselected frontier models made more errors than the comparison decoder in all eleven of their verified settings.
+All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 102 observed wins, 93 prevented at least ten net errors. Astra and Sol accounted for 77 wins across their 151 verified grades. Other models showed improvement on task 01, where the two preselected frontier models made more errors than the comparison decoder in all eleven of their verified settings.
 
-Of 690 model and effort settings, 447 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
+Of 690 model and effort settings, 446 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
 
 The sole equal-count comparison was GPT-6 Astra at High effort on original task 03. Both the submitted decoder and the fitted pairwise-correlated reference made **52 logical errors on the same 300,000 simulated shots**. The archived submission's weighted matching ensemble changed 18 predictions, fixing nine errors and introducing nine. It made 117 fewer errors than ordinary nominal matching and one fewer than nominal correlated matching. The paired replay uses the original grade and adds the count of differing predictions.
 
@@ -130,7 +130,7 @@ Each row uses a consistent reference across the task's model settings. The refer
 | Task | Graded | Fewer errors | Same count | More errors | Largest reduction | Astra High | Sol High |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 01 | 17 | 2 | 0 | 15 | 164 | -15 | -15 |
-| 02 | 17 | 7 | 0 | 10 | 25 | -1 | +12 |
+| 02 | 18 | 8 | 0 | 10 | 25 | -1 | +12 |
 | 03 | 16 | 4 | 1 | 11 | 27 | -1 | -1 |
 | 04 | 16 | 14 | 0 | 2 | 705 | +169 | +169 |
 | 05 | 16 | 13 | 0 | 3 | 453 | +210 | +210 |
@@ -225,6 +225,12 @@ Astra submitted correlated matching with an optional native trellis refinement. 
 GPT-6.2 Astra scored **62.79%** and passed all five frozen checks on the 300,000 simulated grading shots. It judged the nominal calibration adequate. Its separate validation reported four errors in 20,000 shots. The submitted decoder gated its likelihood refinement on a native classifier. The grading sandbox observed that classifier unavailable in all 37 batches, and its fallback matched every nominal correlated prediction.
 
 Both produced 64 logical errors. Compared with ordinary nominal matching, the fallback corrected 133 predictions and introduced 25, preventing 108 net errors out of the baseline's 172. Compared with fitted pairwise matching, it corrected seven and introduced eight, leaving one more error than that 63-error reference. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Sol at Low effort on original error correction 02
+
+GPT-6.2 Sol scored **75.58%** and passed all five checks on the same 300,000 frozen simulated shots. Its separate validation reported three errors in 20,000 shots. The decoder began with nominal correlated matching on all shots. For ambiguous cases, it compared the likelihood of candidate fault explanations in the two logical parity classes and chose the higher-scoring class.
+
+We reproduced the submitted initial matcher and confirmed that it matched every prediction from nominal correlated matching. Sol's final submission made **42 logical errors**, correcting 31 of the initial matcher's errors and introducing nine, for a net reduction of 22. It corrected 30 and introduced nine against fitted pairwise matching, preventing 21 net errors relative to that 63-error reference. The frozen grade uses the 130 errors prevented relative to 172 ordinary nominal errors. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Fresh stationary replay on original error correction 02
 
