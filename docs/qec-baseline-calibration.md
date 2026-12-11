@@ -100,20 +100,22 @@ Across the three efforts, all 15 original tasks had at least one submitted decod
 
 ### Baseline comparison on the current QEC versions
 
-We matched all 198 numeric QEC grades in the [December 11 score matrix snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/2a80eebfc726531f2ad06b7c6da19afb8bc02786/data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
+We matched all 206 numeric QEC grades in the [December 11 score matrix snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/465786550d544209857b5b5ad6339a1be2fd4fc0/data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
 
 | Prompt version and effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
 | Original, Medium | 27 | 15 | 0 | 12 |
 | Original, High | 107 | 35 | 1 | 71 |
 | Original, Extra-high | 27 | 17 | 0 | 10 |
-| Original, Max | 25 | 11 | 0 | 14 |
+| Original, Max | 27 | 11 | 0 | 16 |
+| Original, Ultra | 4 | 1 | 0 | 3 |
 | Task 08 restricted runtime, Medium | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, High | 8 | 4 | 0 | 4 |
 | Task 08 restricted runtime, Extra-high | 2 | 2 | 0 | 0 |
-| Total | 198 | 86 | 1 | 111 |
+| Task 08 restricted runtime, Max | 2 | 2 | 0 | 0 |
+| Total | 206 | 89 | 1 | 116 |
 
-All 14 current original-prompt tasks had at least one such improvement, as did Task 08 on the accepted restricted-runtime prompt. Of 690 model–effort settings on those versions, 484 lacked a grade and eight had an unscored attempt. Coverage differs across efforts. The table describes the observed outcomes within each frozen task version.
+All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of 690 model and effort settings, 476 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
 
 ### Fresh simulation check on original tasks 07 and 09
 
