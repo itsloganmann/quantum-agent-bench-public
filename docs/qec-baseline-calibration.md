@@ -431,6 +431,12 @@ The frozen score measures errors prevented relative to ordinary nominal matching
 
 In a matched control, removing only Sol's optional native backend increased errors from 1,108 to 1,512. The original executable with that dependency reproduced the archived grade. This control measures the effect of the optional backend on the same simulated sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Sol at Max effort on original error correction 15
+
+GPT-6.2 Sol scored **45.67%** with **414 logical errors** on 300,000 frozen simulated shots. It passed the report, diagnosis, and adequacy checks. It made 348 fewer errors than ordinary nominal matching, 13 more than nominal correlated matching, and 105 more than adaptive correlated matching. Recovering half the drift loss required at most 353 errors. The submitted decoder missed the absolute repair check and therefore the relative repair check.
+
+Disabling optional native likelihood refinement preserved all predictions. On the same grading shots, routing every shot through the decoder's quiet-state matcher gave 401 errors. The submitted ordered-state rule corrected 17 predictions and introduced 30 errors relative to that control. [Decision and check attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Sol at Max effort on original error correction 14
 
 GPT-6.2 Sol scored **64.55%** with **302 logical errors** on 300,000 frozen simulated shots. It passed all five checks. It made 550 fewer errors than ordinary nominal matching, 156 fewer than nominal correlated matching, and four more than adaptive correlated matching. The 302 errors match the reference decoder given the true simulated regime. The Max panel has 24 verified grades across 30 scheduled settings at this release.
