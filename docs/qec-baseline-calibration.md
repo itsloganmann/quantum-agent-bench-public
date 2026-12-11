@@ -100,7 +100,7 @@ Across the three efforts, all 15 original tasks had at least one submitted decod
 
 ### Baseline comparison on the current QEC versions
 
-We matched all 212 numeric QEC grades in the [December 11 score matrix](../data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
+We matched all 213 numeric QEC grades in the [December 11 score matrix](../data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
 
 | Prompt version and effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
@@ -108,16 +108,16 @@ We matched all 212 numeric QEC grades in the [December 11 score matrix](../data/
 | Original, High | 107 | 35 | 1 | 71 |
 | Original, Extra-high | 27 | 17 | 0 | 10 |
 | Original, Max | 27 | 11 | 0 | 16 |
-| Original, Ultra | 10 | 6 | 0 | 4 |
+| Original, Ultra | 11 | 7 | 0 | 4 |
 | Task 08 restricted runtime, Medium | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, High | 8 | 4 | 0 | 4 |
 | Task 08 restricted runtime, Extra-high | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, Max | 2 | 2 | 0 | 0 |
-| Total | 212 | 94 | 1 | 117 |
+| Total | 213 | 95 | 1 | 117 |
 
-All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 94 observed wins, 85 prevented at least ten net errors. Astra and Sol accounted for 69 wins across their 127 verified grades. Other models showed improvement on task 01, where the two preselected frontier models made more errors than the comparison decoder in all nine of their verified settings.
+All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 95 observed wins, 86 prevented at least ten net errors. Astra and Sol accounted for 70 wins across their 128 verified grades. Other models showed improvement on task 01, where the two preselected frontier models made more errors than the comparison decoder in all nine of their verified settings.
 
-Of 690 model and effort settings, 470 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
+Of 690 model and effort settings, 469 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
 
 ### Fresh simulation check on original tasks 07 and 09
 
@@ -340,6 +340,23 @@ Both submissions passed all five frozen grading checks and independently replaye
 The frozen scores use the 3,129 nominal matching errors as their denominator. Astra and Sol reduced errors by 676 and 791 against nominal correlated matching. Their comparison with true-regime correlated matching describes this frozen sample.
 
 For each submission, forcing the fallback instead of the optional native implementation reproduced every prediction. Removing the effect of neighboring shots while retaining the per-shot detector evidence and fitted noise models increased Astra’s errors from 1,669 to 1,746 and Sol’s from 1,554 to 1,639. Temporal context fixed 140 predictions and introduced 63 errors for Astra, and fixed 133 and introduced 48 for Sol. The resulting net gains were 77 and 85 errors. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Astra at Ultra effort on original error correction 06
+
+GPT-6.2 Astra scored **46.63%** and passed all five frozen checks. The submitted decoder made 1,670 logical errors on 300,000 original simulated shots. Ordinary nominal matching made 3,129 errors, nominal correlated matching made 2,345, and the strongest archived non-oracle adaptive comparator made 1,717. Astra made 47 fewer errors than adaptive matching. The rubric score uses ordinary nominal matching as its denominator.
+
+Astra used preceding and following shots to estimate the noise state, then routed each shot to its matching model in the fallback. Forcing that fallback preserved every prediction. Replacing temporal smoothing with independent evidence under the same stationary prior raised errors to 1,753. The change corrected 145 predictions and introduced 62 errors when temporal context was restored, for a net reduction of 83. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+### Fresh simulator draws for task 06 at Max effort
+
+We selected the two saved Max-effort decoders and the archived adaptive comparator before opening the fresh draws. Each first reproduced its frozen error count. The adaptive comparator uses the pre-drift circuit and the same ordered detector batch as the candidate decoders. It receives no logical outcomes or regime labels. Each fresh draw contains 120,000 simulated shots.
+
+| Draw | Adaptive errors | Astra Max errors | Sol Max errors | Astra gain over adaptive | Sol gain over adaptive | Astra gain from temporal context | Sol gain from temporal context |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 641 | 625 | 606 | 16 | 35 | 21 | 61 |
+| 2 | 711 | 680 | 679 | 31 | 32 | 28 | 53 |
+
+For both decoders and both draws, forcing the matching fallback preserved every prediction. Removing neighboring-shot context held each decoder’s fitted circuits, per-shot evidence and stationary prior fixed. The positive paired counts describe the same drifting simulator configuration. The fresh comparisons do not change the frozen leaderboard scores.
 
 ## Max effort on original error correction 07
 
