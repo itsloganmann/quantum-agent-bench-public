@@ -85,6 +85,19 @@ On four of the ten tasks with an adaptive decoder, its error count fell within t
 
 In the completed prediction replay of these ten comparisons, true-regime matching made fewer errors on eight tasks and more on two. The largest observed gaps were 2,636 fewer errors on task 07 and 855 fewer on task 09. Both are retrospective observations on one frozen sample per task and motivated the fresh comparison below.
 
+### Matched baseline audit across reasoning efforts
+
+We applied the same comparison to the archived Extra-high and the first verified Max grades on the original task versions. Each task uses 300,000 frozen simulated grading shots. Attempts without a numeric grade are outside these counts.
+
+| Reasoning effort | Grades | Fewer logical errors | Same count | More logical errors |
+| --- | ---: | ---: | ---: | ---: |
+| High | 138 | 42 | 1 | 95 |
+| Extra-high | 27 | 17 | 0 | 10 |
+| Max | 14 | 10 | 0 | 4 |
+| Total | 179 | 69 | 1 | 109 |
+
+Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 14 verified Max grades cover eight tasks, with a win on six. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
+
 ### Fresh simulation check on original tasks 07 and 09
 
 We selected two unchanged decoders from the archived high-effort runs and first reproduced their frozen grades. We then evaluated them on two fresh 60,000-shot simulated draws per task using the original circuit conditions. Every comparison within a draw uses the same detector samples and logical outcomes. The known-model window receives the true circuit models and infers the state from the detector sequence. The labeled-state reference additionally receives the true noise state of every shot.

@@ -43,6 +43,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [GPT-6.1 Sol on earlier control-pulse tasks](docs/codex-51-task-high-effort.md#gpt-61-sol-recovery-on-earlier-control-pulse-tasks) · Five verified grades from seven separate recovery attempts.
 - [51-task Codex scorecard](docs/codex-51-task-high-effort.md) · 408 reviewed rollouts across eight models at high reasoning effort. The scorecard shows 403 grades and five unscored attempts.
 
+- [Matched QEC baseline audit](docs/qec-baseline-calibration.md#matched-baseline-audit-across-reasoning-efforts) · Across 179 verified grades on frozen simulated shots, 69 submitted decoders had fewer logical errors than the strongest available archived non-oracle reference. All 15 original tasks had at least one such result.
 - [Original error correction 01 at max effort](docs/qec-baseline-calibration.md#max-effort-on-original-error-correction-01) · GPT-6.2 Astra and Sol each scored 25.40%, passed all five frozen checks, and matched nominal correlated matching's logical error count.
 - [Original error correction 02 at max effort](docs/qec-baseline-calibration.md#max-effort-on-original-error-correction-02) · GPT-6.2 Astra and Sol each scored 77.91% and made 25 fewer logical errors than pairwise-correlation matching.
 - [Fresh stationary replay on original error correction 02](docs/qec-baseline-calibration.md#fresh-stationary-replay-on-original-error-correction-02) · Both saved Max-effort decoders beat all three comparison decoders on both independent simulated samples.
