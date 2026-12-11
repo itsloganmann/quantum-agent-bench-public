@@ -201,6 +201,12 @@ GPT-6.2 Astra scored **68.64%** and passed all five frozen checks. Its decoder m
 
 Astra diagnosed the nominal model as adequate and submitted correlated matching with an optional native likelihood refinement. Forcing the matching-only path preserved every prediction. A separate eight-shot probe required the optional backend and exposed a permission error under the original scorer. The frozen grade reflects 116 logical errors prevented relative to ordinary nominal matching.
 
+## Sol at Ultra effort on original error correction 03
+
+GPT-6.2 Sol scored **82.25%** with **30 logical errors** and passed all five checks on the same 300,000 original stationary simulator shots. The archived Astra Ultra decoder made 53 errors, fitted pairwise-correlation matching made 52, and ordinary nominal matching made 169.
+
+Sol flagged ambiguous shots using disagreements among matching variants or a small cost gap between the two parity hypotheses. Its submitted decoder reconsidered those shots using likelihood estimates. Removing only the rescore loop reproduced every Astra Ultra prediction. The rescore corrected 33 predictions and introduced 10 errors, preventing 23 net errors relative to that matching fallback. The frozen grade uses the ordinary nominal baseline and the 139 errors prevented against it.
+
 ## Fresh simulation replay on original error correction 03
 
 We applied three saved GPT-6.2 Sol decoders to two fresh simulated draws from the same stationary configuration. Each draw used 150,000 shots shared by all six decoders. The fitted pairwise comparator used the original calibration observations. All submitted and reference decoders reproduced their frozen error totals before the fresh replay.
