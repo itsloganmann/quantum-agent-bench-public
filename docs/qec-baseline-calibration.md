@@ -111,6 +111,12 @@ We fixed two archived high-effort submissions before drawing any new samples. Th
 
 Both selected submissions made fewer logical errors than adaptive matching on both preselected draws. These paired counts describe transfer to fresh samples from the original simulator processes, with 480,000 shots across the four comparisons. The frozen leaderboard grades retain their original samples and denominators.
 
+## Max effort on original error correction 01
+
+GPT-6.2 Astra scored **25.40%** on the original stationary control at max reasoning effort. The submission passed all five frozen checks and replayed with 749 logical errors on 300,000 simulated shots. Ordinary nominal matching made 1,004 errors, nominal correlated matching made 749, and the pairwise-correlation reference made 734 on the same shots.
+
+Astra judged the installed noise model adequate and used nominal correlated matching with an optional native refinement. Disabling only that refinement preserved all 300,000 predictions. This comparison measures the original stationary control on its frozen simulator sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on three original stationary controls
 
 GPT-6.2 Astra and Sol each ran the first three original executable error-correction tasks at extra-high reasoning effort. These six results are interim coverage of the 30-setting panel. All six final submissions replayed on the frozen grader and passed all recorded report and execution checks. Each task used 300,000 held-out simulated shots shared by the submissions and reference decoders.
