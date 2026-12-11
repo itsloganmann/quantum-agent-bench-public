@@ -77,7 +77,9 @@ All six pending entries in the original archive belong to the decoder task that 
 | Pairwise-correlation decoder | 138 | 60 | 2 | 76 |
 | Offline adaptive correlated decoder | 88 | 23 | 0 | 65 |
 
-Each comparison uses the same 300,000 held-out simulated shots for the submission and its reference. The adaptive comparator is available for a subset of the original tasks. The rates and shot counts reproduce the integer error counts. A tie records equal totals. Prediction-by-prediction agreement requires a separate check, as in the medium-effort controls above.
+Each comparison uses the same 300,000 held-out simulated shots for the submission and its reference. The adaptive comparator is available for a subset of the original tasks.
+
+All 20 High-effort submissions with the same error count as nominal correlated matching reproduced its prediction on every one of their 300,000 grading shots. Sixteen submissions were on three stationary controls. The four others were on four simulated drift tasks. The scoring shots are shared by submissions within a task. The benchmark grade still uses ordinary nominal matching.
 
 Three original tasks had equal error counts for the nominal correlated decoder and the true-noise correlated reference. These were three intended controls where the frozen task labels the nominal noise model adequate. We independently replayed both decoders and found identical predictions on all 900,000 held-out shots across these controls. Every original task had at least one measured high-effort result with a different error count from the nominal correlated decoder. These counts measure performance relative to each comparison decoder. They leave all frozen grades and pass criteria in place.
 
