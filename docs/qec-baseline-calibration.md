@@ -87,16 +87,16 @@ In the completed prediction replay of these ten comparisons, true-regime matchin
 
 ### Matched baseline audit across reasoning efforts
 
-We applied the same comparison to the archived Extra-high and the verified Max grades through Astra's Task 11 result on the original task versions. Each task uses 300,000 frozen simulated grading shots. Attempts without a numeric grade are outside these counts.
+We applied the same comparison to the archived Extra-high and the verified Max grades through Task 11 on the original task versions. Each task uses 300,000 frozen simulated grading shots. Attempts without a numeric grade are outside these counts.
 
 | Reasoning effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
 | High | 138 | 42 | 1 | 95 |
 | Extra-high | 27 | 17 | 0 | 10 |
-| Max | 18 | 11 | 0 | 7 |
-| Total | 183 | 70 | 1 | 112 |
+| Max | 19 | 11 | 0 | 8 |
+| Total | 184 | 70 | 1 | 113 |
 
-Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 18 verified Max grades cover ten tasks, with a win on seven. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
+Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 19 verified Max grades cover ten tasks, with a win on seven. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
 
 ### Fresh simulation check on original tasks 07 and 09
 
@@ -294,9 +294,9 @@ Disabling the optional compiled paths reproduced every submitted prediction for 
 
 ## Max effort on original error correction 11
 
-GPT-6.2 Astra scored **58.12%** and passed all five frozen checks. On 300,000 original simulated grading shots it made **369 logical errors**, compared with 881 for ordinary nominal matching, 509 for nominal correlated matching, and 366 for adaptive correlated matching. The score is the fraction of ordinary nominal errors prevented, 512 of 881. Astra prevented 140 errors relative to nominal correlated matching and made three more than the adaptive comparator.
+GPT-6.2 Astra and GPT-6.2 Sol each scored **58.12%** and passed all five frozen checks. On 300,000 original simulated grading shots each made **369 logical errors**, compared with 881 for ordinary nominal matching, 509 for nominal correlated matching, and 366 for adaptive correlated matching. The score is the fraction of ordinary nominal errors prevented, 512 of 881. Both prevented 140 errors relative to nominal correlated matching and made three more than the adaptive comparator.
 
-The final decoder used the ordered detector stream to infer moving fault locations, then applied correlated matching within each inferred state. Its optional native refinement considered ambiguous predictions. Disabling that refinement changed zero predictions on the same 300,000 shots. The retained state estimation and matching together reproduced the full grade. The Max panel has 18 verified grades across 30 scheduled settings.
+Both decoders used the ordered detector stream to infer moving fault locations, then applied correlated matching within each inferred state. Their submitted programs differ, and the same-shot check found identical predictions. Disabling each decoder's optional native pass reproduced all 300,000 original predictions. The Max panel has 19 verified grades across 30 scheduled settings.
 
 ## Extra-high effort on original error correction 10
 
