@@ -193,6 +193,12 @@ The original scores use the 4,266 nominal matching errors as their denominator. 
 
 Both native-disabled controls reproduced the corresponding submitted predictions bit for bit. Restoring nominal noise inside each fallback gave 3,780 errors on both. The fitted local update corrected 2,469 predictions for each model and introduced 621 errors for Astra and 622 for Sol. This isolates net improvements of 1,848 and 1,847 errors on the same shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Max effort on original error correction 05
+
+GPT-6.2 Astra scored **54.69%** and passed all five frozen checks. It made 1,933 logical errors on the original 300,000 simulated grading shots. Ordinary nominal matching made 4,266 errors, and nominal correlated matching made 3,780. The benchmark score uses ordinary nominal matching as its denominator.
+
+Disabling the optional native search reproduced all submitted predictions. Inside that same fallback, restoring the nominal circuit while retaining the hot-region detection increased errors from 1,933 to 3,780. The fitted local update corrected 2,469 predictions and introduced 622 errors, for 1,847 net errors prevented on the frozen sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on original error correction 06
 
 Both submissions passed all five frozen grading checks and independently replayed on the same 300,000 simulated shots. The Task 06 release brought the panel to 12 verified grades across 30 scheduled settings.
