@@ -259,6 +259,12 @@ GPT-6.2 Astra and Sol each scored **28.91%** and passed all five checks. Each ma
 
 For each decoder, disabling its optional native path reproduced all 300,000 predictions. Restoring the nominal readout-noise rate inside that fallback increased the error count from 3,462 to 4,536. The fitted rate corrected 1,682 predictions and introduced 608 errors, for 1,074 net errors prevented per decoder. This isolates the effect of the fitted noise-rate update in the two submitted fallbacks on the original simulated sample.
 
+## Astra at Ultra effort on original error correction 04
+
+GPT-6.2 Astra scored **28.91%**, passed all five frozen checks and made **3,462 logical errors** on the original 300,000 held-out simulated shots. Ordinary nominal matching made 4,870 errors, nominal correlated matching made 4,536, and the strongest archived non-oracle comparator made 3,631. The submitted decoder made 169 fewer errors than that stronger comparator. The rubric score uses ordinary nominal matching as its denominator.
+
+The submitted decoder fitted reset and pre-measurement flip rates jointly. Forcing its correlated-matching fallback reproduced all 300,000 predictions. On the same shots, keeping both rates nominal produced 4,536 errors, fitting only the reset rate produced 3,721, fitting only the measurement rate produced 3,715, and fitting both produced 3,462. Against its nominal fallback, the joint update corrected 1,682 decisions and introduced 608 errors, preventing 1,074 net errors. These are controls on one submitted decoder and its frozen simulated sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on original error correction 05
 
 Both original submissions independently replayed and passed every frozen binary check on the same 300,000 simulated shots. The Task 05 release brought the panel to ten verified grades across 30 scheduled settings.
@@ -336,6 +342,8 @@ The submitted decoder inferred fault states from ordered shots, started with cor
 GPT-6.2 Astra scored **65.30%** and passed all five frozen checks, with **1,246 logical errors** on the same 300,000 simulated shots. It made 2,345 fewer errors than ordinary nominal matching and 588 fewer than windowed correlated matching, the strongest archived non-oracle comparator. Sol scored 51.85% with 1,729 errors and also passed all five checks. The Max panel now has 29 verified grades and one unscored attempt across its 30 settings.
 
 Astra's archived grade and its independent grader replay agreed. A separate prediction comparison stopped when Astra's repeat error count differed, so paired prediction disagreements remain unverified. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+A controlled clock probe used the first 16,384 ordered simulated shots from the same task. Only the decoder's clock input changed. One arm expired immediately after the deadline was set. The other allowed 64 clock reads before expiry. The two arms made 102 and 67 logical errors and differed on 57 predictions. The later cutoff corrected 46 predictions and introduced 11 errors relative to the early cutoff. A second isolated replay reproduced these tallies. This establishes timing sensitivity on the diagnostic prefix. The frozen full-sample grade and the unresolved historical prediction-pair count retain their original scope.
 
 ## Extra-high effort on the restricted runtime version of error correction 08
 
