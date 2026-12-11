@@ -79,6 +79,8 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 
 The [task coverage map](https://quantum-agent-bench.pages.dev/#task-coverage) shows **52 tasks**. The matched 51-task scorecard includes 45 core simulation tasks, four calibration and decoder probes, one post-quantum migration task, and one physical readout task. The additional European call pricing task has its own simulation scores.
 
+The [current Codex score matrix](data/audits/codex-52-task-effort-scores.csv) covers 52 task versions, eight models, and 46 model and reasoning-effort combinations. It contains 1,473 verified grades, 902 settings without a grade, and 17 unscored attempts. Scores are fractions from 0 to 1 under each task's rubric. The CSV leaves the score blank for both coverage states. European call pricing grades use simulation, and qubit preparation inference grades use archived physical readout.
+
 | Main environment | Tasks | What the agent does |
 | --- | ---: | --- |
 | Control pulses | 15 | Uses calibration measurements to choose how to adjust the signals that control qubits. |
