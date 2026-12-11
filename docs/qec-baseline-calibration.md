@@ -100,7 +100,7 @@ Across the three efforts, all 15 original tasks had at least one submitted decod
 
 ### Baseline comparison on the current QEC versions
 
-We matched all 215 numeric QEC grades in the [December 11 score matrix](../data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
+We matched all 216 numeric QEC grades in the [December 11 score matrix](../data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
 
 | Prompt version and effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
@@ -108,16 +108,16 @@ We matched all 215 numeric QEC grades in the [December 11 score matrix](../data/
 | Original, High | 107 | 35 | 1 | 71 |
 | Original, Extra-high | 27 | 17 | 0 | 10 |
 | Original, Max | 27 | 11 | 0 | 16 |
-| Original, Ultra | 13 | 9 | 0 | 4 |
+| Original, Ultra | 14 | 10 | 0 | 4 |
 | Task 08 restricted runtime, Medium | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, High | 8 | 4 | 0 | 4 |
 | Task 08 restricted runtime, Extra-high | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, Max | 2 | 2 | 0 | 0 |
-| Total | 215 | 97 | 1 | 117 |
+| Total | 216 | 98 | 1 | 117 |
 
-All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 97 observed wins, 88 prevented at least ten net errors. Astra and Sol accounted for 72 wins across their 130 verified grades. Other models showed improvement on task 01, where the two preselected frontier models made more errors than the comparison decoder in all nine of their verified settings.
+All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 98 observed wins, 89 prevented at least ten net errors. Astra and Sol accounted for 73 wins across their 131 verified grades. Other models showed improvement on task 01, where the two preselected frontier models made more errors than the comparison decoder in all nine of their verified settings.
 
-Of 690 model and effort settings, 467 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
+Of 690 model and effort settings, 466 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
 
 ### Fresh simulation check on original tasks 07 and 09
 
@@ -390,6 +390,12 @@ The capture reached its tool limit after saving the decoder and report. The exac
 GPT-6.2 Sol scored **46.77%** and passed all five frozen grading checks. Its decoder made 8,617 logical errors on the original 300,000 simulated shots. Ordinary nominal matching made 16,187 errors, nominal correlated matching made 15,950, and the archived adaptive comparator made 9,394. Sol made 777 fewer errors than adaptive matching. The grade uses ordinary nominal matching as its denominator.
 
 Sol estimated the location of the moving fault from the ordered detector shots and weighted the corresponding matching predictions. On the same sample, the variant using independent per-shot evidence made 9,426 errors. The variant using the current and earlier shots made 8,659. Adding later shots corrected 375 predictions and introduced 333 logical errors, for a net reduction of 42. The variants kept the fitted circuits, detector likelihoods, transition rates and weighted matching rule. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Astra at Ultra effort on original error correction 07
+
+GPT-6.2 Astra scored **60.81%** and passed all five frozen checks. Its decoder made 6,343 logical errors on the same original 300,000 simulated shots. Ordinary nominal matching made 16,187 errors, nominal correlated matching made 15,950, and the archived adaptive comparator made 9,394. Astra prevented 3,051 net logical errors relative to adaptive matching. The grade uses ordinary nominal matching as its denominator.
+
+Astra combined location-specific predictions using an estimated noise state. It used a separate matching rule for persistent regions assigned to a location outside that model's fitted state list. Disabling the optional native search preserved every prediction. In that fallback, removing the separate rule raised errors to 7,408. The separate rule corrected 2,620 predictions and introduced 1,555 errors, for 1,065 net errors prevented. Replacing smoothing within the fitted states with independent per-shot evidence raised errors to 6,528. The smoothing prevented 185 net errors in that comparison. Each control changed one component while keeping the other enabled. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Max effort on original error correction 09
 
