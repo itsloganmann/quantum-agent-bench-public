@@ -125,6 +125,17 @@ Astra reported the nominal noise model adequate and used nominal correlated matc
 
 GPT-6.2 Sol's saved decoder and report also replayed at **77.91%**, with 38 logical errors and all five checks passed. The model capture ended before its normal completion event. The frozen grader and independent replay both scored the saved files. Sol used an ensemble to select ambiguous cases, then used matching and likelihood scores to override selected predictions from its main decoder. A paired replay removed only the final overrides and raised the error count to 51. The overrides corrected 19 predictions and introduced six errors, for 13 net errors prevented on the original shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Fresh stationary replay on original error correction 02
+
+We held the two saved Max-effort decoders fixed and verified all three comparison error counts on the original sample. The pairwise-correlation comparator kept its fit from the original deployment observations. We then generated two independent 150,000-shot samples under the same stationary simulator configuration. Each decoder ran on the same shots within each sample.
+
+| Draw | Simulated shots | Ordinary nominal errors | Nominal correlated errors | Pairwise-correlation errors | Astra errors | Sol errors | Astra–Sol prediction disagreements |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 150,000 | 80 | 22 | 23 | 11 | 11 | 2 |
+| 2 | 150,000 | 77 | 28 | 25 | 15 | 16 | 5 |
+
+Against pairwise-correlation matching, Astra prevented 12 and 10 net errors, and Sol prevented 12 and 9. The equal error counts on the first draw still included two prediction disagreements. These are paired results on one stationary simulator configuration, with small logical-error counts. Both frozen Task 02 grades remain 77.91%.
+
 ## Max effort on original error correction 03
 
 GPT-6.2 Astra scored **68.64%** and passed all five frozen checks on the original stationary control. It made 53 logical errors on 300,000 held-out simulated shots. Ordinary nominal matching made 169 errors and the pairwise-correlation reference made 52. The submitted decoder screened for ambiguity and refined selected cases with likelihood estimates. Its exact replay agreed with nominal correlated matching on all 300,000 predictions. The score reflects the 116 logical errors avoided relative to ordinary nominal matching. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
