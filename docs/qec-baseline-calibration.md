@@ -87,16 +87,16 @@ In the completed prediction replay of these ten comparisons, true-regime matchin
 
 ### Matched baseline audit across reasoning efforts
 
-We applied the same comparison to the archived Extra-high and the first verified Max grades on the original task versions. Each task uses 300,000 frozen simulated grading shots. Attempts without a numeric grade are outside these counts.
+We applied the same comparison to the archived Extra-high and the verified Max grades through Task 09 on the original task versions. Each task uses 300,000 frozen simulated grading shots. Attempts without a numeric grade are outside these counts.
 
 | Reasoning effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
 | High | 138 | 42 | 1 | 95 |
 | Extra-high | 27 | 17 | 0 | 10 |
-| Max | 14 | 10 | 0 | 4 |
-| Total | 179 | 69 | 1 | 109 |
+| Max | 15 | 10 | 0 | 5 |
+| Total | 180 | 69 | 1 | 110 |
 
-Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 14 verified Max grades cover eight tasks, with a win on six. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
+Across the three efforts, all 15 original tasks had at least one submitted decoder that beat the strongest available archived non-oracle reference. The 15 verified Max grades cover eight tasks, with a win on six. These are descriptive comparisons on the original shots. The benchmark grade and its required checks are scored separately, and the fresh-draw results below have their own denominators.
 
 ### Fresh simulation check on original tasks 07 and 09
 
@@ -251,7 +251,11 @@ The capture reached its tool limit after saving the decoder and report. The exac
 
 GPT-6.2 Astra scored **41.01%** from the retained decoder. It made 3,383 logical errors on the original 300,000 simulated grading shots. Ordinary nominal matching made 5,735 errors, nominal correlated matching made 4,610, and the offline adaptive comparator made 3,394. Astra prevented 11 net errors against adaptive matching on this sample. The benchmark score uses ordinary nominal matching as its denominator.
 
-The capture reached the tool limit after refining and testing the decoder, with the required report still unwritten. All five frozen checks failed. Disabling the optional native path reproduced every scored prediction. Inside that fallback, removing neighboring-shot context while retaining the fitted circuits and stationary prior increased errors to 3,621. Context corrected 660 predictions and introduced 422 errors, for 238 net errors prevented. The Max-effort panel has 14 verified numeric grades across 30 scheduled settings. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+The capture reached the tool limit after refining and testing the decoder, with the required report still unwritten. All five frozen checks failed. Disabling the optional native path reproduced every scored prediction. Inside that fallback, removing neighboring-shot context while retaining the fitted circuits and stationary prior increased errors to 3,621. Context corrected 660 predictions and introduced 422 errors, for 238 net errors prevented. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+GPT-6.2 Sol scored **34.49%**, with 3,757 logical errors on the same 300,000 simulated grading shots. It made 1,978 fewer errors than ordinary nominal matching and 363 more than adaptive matching. It saved both required files, identified the moving noise correctly and passed three of five frozen checks. It closed 41.19% of the drift gap, below the 50% absolute repair threshold and the 44.04% comparator threshold in the relative check.
+
+Sol verified the submitted rule on 300,000 shots that it generated from its simulation, where it recorded 2,148 errors. The frozen grader measured the score above on separate held-out shots. In a matched control, disabling the optional compiled path preserved every prediction. Within that fallback, removing neighboring-shot context reduced the error count to 3,670. The original context fixed 823 predictions and introduced 910 errors, for 87 net additional errors. The Max panel now has 15 verified grades across 30 scheduled settings. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Extra-high effort on original error correction 07 and 09
 
