@@ -488,6 +488,21 @@ The frozen score measures errors prevented relative to ordinary nominal matching
 
 In a same-shot control, removing only Sol's final belief correction for ambiguous matching decisions raised its error count from 250 to 290. The full correction fixed 72 errors and introduced 32, a reduction of 40. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Fresh simulation check on original error correction 14
+
+We selected three saved submissions based on their outcomes on the original Task 14 sample. The frozen 300,000-shot replays produced 250 errors for Sol Extra-high, 302 for Sol Max, and 308 for Astra Max, versus 298 for adaptive matching. Each saved decoder and adaptive matching then saw the same two fresh 120,000-shot draws from the original moving-fault simulator configuration.
+
+| Draw | Archived submission | Adaptive errors | Agent errors | Errors corrected | Errors introduced | Net errors prevented |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | GPT-6.2 Sol, Extra-high | 128 | 101 | 49 | 22 | 27 |
+| 1 | GPT-6.2 Sol, Max | 128 | 127 | 4 | 3 | 1 |
+| 1 | GPT-6.2 Astra, Max | 128 | 126 | 5 | 3 | 2 |
+| 2 | GPT-6.2 Sol, Extra-high | 126 | 111 | 41 | 26 | 15 |
+| 2 | GPT-6.2 Sol, Max | 126 | 124 | 6 | 4 | 2 |
+| 2 | GPT-6.2 Astra, Max | 126 | 126 | 7 | 7 | 0 |
+
+Sol Extra-high prevented 27 and 15 net logical errors on the two draws. Sol Max prevented one and two. Astra Max prevented two on the first draw and tied the adaptive total on the second, with seven corrections and seven new errors. This within-configuration replay covers two draws and three preselected decoders. The published grades use the original sample.
+
 ## Extra-high effort on original error correction 15
 
 Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **59.71%** and GPT-6.2 Sol scored **45.54%**. Twenty-seven of the 30 scheduled settings had public grades at the Task 15 release.
