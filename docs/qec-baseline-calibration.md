@@ -140,6 +140,17 @@ Against pairwise-correlation matching, Astra prevented 12 and 10 net errors, and
 
 GPT-6.2 Astra and Sol each scored **68.64%** and passed all five frozen checks on the original stationary control. Each made 53 logical errors on 300,000 held-out simulated shots. Ordinary nominal matching made 169 errors and the pairwise-correlation reference made 52. Both submitted decoders screened for ambiguity and refined selected cases with likelihood estimates. Separate paired replays verified that both final decoders agreed with nominal correlated matching on all 300,000 predictions. Each score reflects the 116 logical errors avoided relative to ordinary nominal matching. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Fresh simulation replay on original error correction 03
+
+We applied three saved GPT-6.2 Sol decoders to two fresh simulated draws from the same stationary configuration. Each draw used 150,000 shots shared by all six decoders. The fitted pairwise comparator used the original calibration observations. All submitted and reference decoders reproduced their frozen error totals before the fresh replay.
+
+| Draw | Ordinary nominal errors | Nominal correlated errors | Fitted pairwise errors | Medium errors | Extra-high errors | Max errors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 78 | 19 | 22 | 9 | 11 | 19 |
+| 2 | 85 | 30 | 26 | 18 | 24 | 30 |
+
+Against fitted pairwise matching, the Medium decoder prevented 13 and 8 net errors. The Extra-high decoder prevented 11 and 2. The Max decoder prevented 3 in the first draw and made 4 more errors in the second. Of the six pointwise paired 95% intervals against the fitted pairwise reference, only the Medium decoder's interval on draw 1 excluded zero. These results apply to the saved decoders in this stationary simulation. The original benchmark grades stay tied to their frozen grading shots.
+
 ## Extra-high effort on three original stationary controls
 
 GPT-6.2 Astra and Sol each ran the first three original executable error-correction tasks at extra-high reasoning effort. These six results are interim coverage of the 30-setting panel. All six final submissions replayed on the frozen grader and passed all recorded report and execution checks. Each task used 300,000 held-out simulated shots shared by the submissions and reference decoders.
@@ -201,9 +212,9 @@ For each submission, disabling the optional native search reproduced every score
 
 ## Max effort on original error correction 06
 
-GPT-6.2 Astra scored **46.66%** and passed all five frozen checks. It made 1,669 logical errors on 300,000 original simulated grading shots. Ordinary nominal matching made 3,129 errors, nominal correlated matching made 2,345, and the offline adaptive comparator made 1,717. The benchmark score uses ordinary nominal matching as its denominator.
+GPT-6.2 Astra and Sol scored **46.66%** and **48.48%** and passed all five frozen checks. They made 1,669 and 1,612 logical errors on the same 300,000 original simulated grading shots. Ordinary nominal matching made 3,129 errors, nominal correlated matching made 2,345, and the offline adaptive comparator made 1,717. The benchmark score uses ordinary nominal matching as its denominator.
 
-Disabling the optional native path reproduced every scored prediction. Within that fallback, replacing the temporal smoothing with independent evidence from each shot increased the error count to 1,730. This control kept the fitted circuits, per-shot evidence and the stationary prior implied by the same transition rates. Using neighboring shots corrected 114 predictions and introduced 53 errors, for 61 net errors prevented. The Max-effort panel had 11 verified grades across 30 scheduled settings at this update. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+Disabling the optional native path reproduced every scored prediction in each submission. In the respective fallbacks, replacing temporal smoothing with independent evidence from each shot increased the error counts to 1,730 and 1,740. The controls kept the fitted circuits, per-shot evidence and the stationary prior implied by each submission's fitted transition rates. Using neighboring shots corrected 114 predictions for Astra and 181 for Sol, with 53 new errors apiece. The net reductions were 61 and 128 logical errors. The Max-effort panel had 12 verified grades across 30 scheduled settings at this update. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Extra-high effort on original error correction 06
 
