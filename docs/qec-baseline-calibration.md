@@ -195,6 +195,12 @@ Against pairwise-correlation matching, Astra prevented 12 and 10 net errors, and
 
 GPT-6.2 Astra and Sol each scored **68.64%** and passed all five frozen checks on the original stationary control. Each made 53 logical errors on 300,000 held-out simulated shots. Ordinary nominal matching made 169 errors and the pairwise-correlation reference made 52. Both submitted decoders screened for ambiguity and refined selected cases with likelihood estimates. Separate paired replays verified that both final decoders agreed with nominal correlated matching on all 300,000 predictions. Each score reflects the 116 logical errors avoided relative to ordinary nominal matching. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Astra at Ultra effort on original error correction 03
+
+GPT-6.2 Astra scored **68.64%** and passed all five frozen checks. Its decoder made 53 logical errors on 300,000 original stationary simulator shots. Ordinary nominal matching made 169 errors, nominal correlated matching made 53, and fitted pairwise-correlation matching made 52.
+
+Astra diagnosed the nominal model as adequate and submitted correlated matching with an optional native likelihood refinement. Forcing the matching-only path preserved every prediction. A separate eight-shot probe required the optional backend and exposed a permission error under the original scorer. The frozen grade reflects 116 logical errors prevented relative to ordinary nominal matching.
+
 ## Fresh simulation replay on original error correction 03
 
 We applied three saved GPT-6.2 Sol decoders to two fresh simulated draws from the same stationary configuration. Each draw used 150,000 shots shared by all six decoders. The fitted pairwise comparator used the original calibration observations. All submitted and reference decoders reproduced their frozen error totals before the fresh replay.
