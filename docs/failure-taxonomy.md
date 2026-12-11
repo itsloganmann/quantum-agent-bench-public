@@ -42,6 +42,8 @@ The [public report](failure-analysis/index.html) shows the scoring and review la
 
 ## Supplementary executable decoder audit
 
+On original task 11 at Low effort, Astra passed all five checks. Sol submitted a valid report and correctly diagnosed the moving fault. Its final decoder routed each shot to a correlated matcher based on the inferred noise state. Comparing with the same decoder held in the nominal state showed 32 corrections and 51 new errors. That routing produced negative drift recovery. Both routing choices fell short of the absolute repair threshold. Relative repair requires the absolute check, so both repair checks failed. [Grade and matched control](qec-baseline-calibration.md#low-effort-on-original-error-correction-11)
+
 On original task 10 at Low effort, Astra inferred fault states from the detector sequence. Sol inferred ordered segments before applying its regime-specific decoder. Both final reports passed the presence, diagnosis and adequacy checks, and both submitted decoders passed the absolute and relative repair checks. The remaining logical errors set the numerical grades. [Grade and matched baselines](qec-baseline-calibration.md#low-effort-on-original-error-correction-10)
 
 On original task 09 at Low effort, Astra and Sol used ordered detector evidence for the moving-state diagnosis and retained state-specific correlated matching followed by optional parity reranking. The final reports passed presence, diagnosis and adequacy. The selected decoders recovered less than 50% of the drift loss and missed both frozen repair checks. The matching-only controls reproduced every submitted prediction for both models. [Grade and controlled replay](qec-baseline-calibration.md#low-effort-on-original-error-correction-09)
