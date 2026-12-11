@@ -100,7 +100,7 @@ Across the three efforts, all 15 original tasks had at least one submitted decod
 
 ### Baseline comparison on the current QEC versions
 
-We matched all 231 numeric QEC grades in the [December 11 score matrix](../data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
+We matched all 232 numeric QEC grades in the [December 11 score matrix](../data/audits/codex-52-task-effort-scores.csv) to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
 
 | Prompt version and effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
@@ -113,12 +113,12 @@ We matched all 231 numeric QEC grades in the [December 11 score matrix](../data/
 | Task 08 restricted runtime, High | 8 | 4 | 0 | 4 |
 | Task 08 restricted runtime, Extra-high | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, Max | 2 | 2 | 0 | 0 |
-| Task 08 restricted runtime, Ultra | 1 | 1 | 0 | 0 |
-| Total | 231 | 101 | 1 | 129 |
+| Task 08 restricted runtime, Ultra | 2 | 1 | 0 | 1 |
+| Total | 232 | 101 | 1 | 130 |
 
-All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 101 observed wins, 92 prevented at least ten net errors. Astra and Sol accounted for 76 wins across their 146 verified grades. Other models showed improvement on task 01, where the two preselected frontier models made more errors than the comparison decoder in all nine of their verified settings.
+All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 101 observed wins, 92 prevented at least ten net errors. Astra and Sol accounted for 76 wins across their 147 verified grades. Other models showed improvement on task 01, where the two preselected frontier models made more errors than the comparison decoder in all nine of their verified settings.
 
-Of 690 model and effort settings, 451 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
+Of 690 model and effort settings, 450 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
 
 ### Fresh simulation check on original tasks 07 and 09
 
@@ -455,6 +455,12 @@ A controlled clock probe used the first 16,384 ordered simulated shots from the 
 GPT-6.2 Astra scored **65.14%** and passed the report, diagnosis, adequacy, absolute repair and relative repair checks in the frozen grade and its independent replay. The submitted decoder made **1,252 logical errors** on 300,000 simulated shots. Ordinary nominal matching made 3,591 errors, nominal correlated matching made 2,724, and adaptive correlated matching made 2,092. Windowed correlated matching made 1,834 errors. The windowed method had the simulator’s candidate noise circuits and inferred the active regime from ordered detector measurements. A separate reference used the true regime label of each shot.
 
 The agent chose the faster of two refinements after they produced the same error count in its own simulator test. It retained state-specific correlated matching and refined uncertain predictions subject to an elapsed-time cutoff. Its final response described the separate 20,000-shot validation sample as hardware. The benchmark’s validation and grading shots came from the simulator. Two additional isolated replays using the ordinary system clock each made 1,252 errors and returned identical ordered predictions to each other. The original run recorded the error count. The decoder’s elapsed-time cutoff still limits claims about reproducibility under different runtime conditions. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
+## Sol at Ultra effort on the restricted runtime version of error correction 08
+
+GPT-6.2 Sol scored **36.45%** with **2,282 logical errors** on the same 300,000 frozen simulated shots. Ordinary nominal matching made 3,591 errors, nominal correlated matching made 2,724, adaptive correlated matching made 2,092, and windowed correlated matching made 1,834. Sol passed the report, diagnosis, and adequacy checks. It recovered 47.78% of the drift gap. The 50% absolute repair condition required at most 2,261 errors, and missing it also blocked relative repair. Two isolated repeats reproduced the error count and returned identical ordered predictions to each other.
+
+Sol used the ordered detector sequence to infer a noise regime for each block, then decoded under that regime’s correlated matching graph. It held a fitted persistent gate fault in the circuit model. In a paired control, selecting a regime from each block’s evidence alone made 2,343 errors. Ordered inference corrected 263 predictions and introduced 202 errors relative to that control, preventing 61 net errors. Using the fitted persistent gate fault alone made 2,486 errors. The full decoder corrected 711 predictions and introduced 507 errors relative to that control, preventing 204 net errors. The final response cited a separate successful self-test under the agent’s fitted simulation. Both the benchmark deployment stream and the grading shots were simulated. [Decision and grading checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
 ## Extra-high effort on the restricted runtime version of error correction 08
 
