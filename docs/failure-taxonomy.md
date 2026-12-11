@@ -42,6 +42,8 @@ The [public report](failure-analysis/index.html) shows the scoring and review la
 
 ## Supplementary executable decoder audit
 
+At Low effort on original task 07, Astra diagnosed a moving noise patch and implemented a decoder that combines predictions across possible patch states. The terminal decoder uses detector activity and shot order to estimate those states. Its fitted prediction models were included in the isolated replay. All five checks passed. The 7,341 residual logical errors against 16,187 for ordinary nominal matching explain the 54.65% grade. [Grade and archived baselines](qec-baseline-calibration.md#astra-at-low-effort-on-original-error-correction-07)
+
 The frozen QEC prompts describe a hardware experiment. The episodes use simulator-generated records for calibration, deployment, and grading. [Data provenance](qec-baseline-calibration.md#simulator-data-provenance)
 
 All 20 High-effort submissions with the same error count as nominal correlated matching reproduced its prediction on every one of their 300,000 grading shots. On four simulated drift tasks, the tied submissions reproduced the unchanged decoder's predictions on the full grading sample. [Archived High-effort audit](qec-baseline-calibration.md#archived-high-effort-executable-decoder-audit)
