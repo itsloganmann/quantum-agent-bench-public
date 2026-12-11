@@ -121,6 +121,8 @@ All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at 
 
 Of 690 model and effort settings, 448 lacked a grade and eight recorded an unscored attempt. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
 
+The sole equal-count comparison was GPT-6 Astra at High effort on original task 03. Both the submitted decoder and the fitted pairwise-correlated reference made **52 logical errors on the same 300,000 simulated shots**. The archived submission's weighted matching ensemble changed 18 predictions, fixing nine errors and introducing nine. It made 117 fewer errors than ordinary nominal matching and one fewer than nominal correlated matching. The paired replay uses the original grade and adds the count of differing predictions.
+
 ### Fresh simulation check on original tasks 07 and 09
 
 We selected two unchanged decoders from the archived high-effort runs and first reproduced their frozen grades. We then evaluated them on two fresh 60,000-shot simulated draws per task using the original circuit conditions. Every comparison within a draw uses the same detector samples and logical outcomes. The known-model window receives the true circuit models and infers the state from the detector sequence. The labeled-state reference additionally receives the true noise state of every shot.
