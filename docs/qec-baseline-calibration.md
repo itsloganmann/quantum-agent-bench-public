@@ -328,6 +328,19 @@ The frozen score divides errors prevented by the ordinary nominal matching error
 
 To isolate the effect of shot order, we ran controls with the same frozen inputs and matching models. For Astra, removing neighboring context only from the final state decision increased errors from 1,425 to 2,066. The original first-pass fit and stationary prior were retained. For Sol, disabling the optional native refinement preserved the graded count of 2,229. Replacing its ordered state assignment with the highest-scoring state from each shot independently increased errors to 2,662. The corresponding gains were 641 and 433 errors. The controls isolate the specified decisions within each submission. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Fresh simulation check on original error correction 10
+
+The saved GPT-6.2 Astra Extra-high and Max decoders reproduced 1,425 and 1,424 logical errors on the original 300,000 grading shots. The archived adaptive comparator reproduced 1,474 errors. We then tested both submissions and the adaptive comparator on two shared, independently seeded 120,000-shot draws using the original moving-fault simulator configuration.
+
+| Draw | Saved effort | Adaptive errors | Agent errors | Errors corrected | Errors introduced | Net errors prevented |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | Extra-high | 594 | 573 | 67 | 46 | 21 |
+| 1 | Max | 594 | 573 | 67 | 46 | 21 |
+| 2 | Extra-high | 527 | 515 | 52 | 40 | 12 |
+| 2 | Max | 527 | 515 | 51 | 39 | 12 |
+
+Both saved decoders beat the adaptive comparator on both draws. On draw 2 they reached the same total through different sets of corrected and introduced errors. The counts measure transfer within this simulated fault configuration.
+
 ## Extra-high effort on original error correction 11
 
 Both submissions independently replayed on the same original 300,000 simulated grading shots. GPT-6.2 Astra scored **58.12%** with 369 logical errors. GPT-6.2 Sol scored **41.66%** with 514. Nineteen of the 30 scheduled settings had public grades at the Task 11 release.

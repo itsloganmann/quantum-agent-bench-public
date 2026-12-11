@@ -75,6 +75,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [Paired logical predictions on original error correction 15](docs/qec-baseline-calibration.md#paired-errors-on-the-frozen-task-15-shots) · Astra and adaptive matching differed on 54 of 300,000 simulated predictions. Astra corrected 28 errors and introduced 26.
 - [Fresh simulation check on original error correction 07 and 09](docs/qec-baseline-calibration.md#fresh-simulation-check-on-original-tasks-07-and-09) · Two archived agent decoders beat adaptive matching in both fresh draws per task. These replays preserve the original leaderboard grades.
 - [Fresh simulation transfer on original error correction 11 and 13](docs/qec-baseline-calibration.md#fresh-simulation-transfer-on-original-tasks-11-and-13) · Selected archived high-effort decoders prevented 32 and 45 net errors on task 11 and 20 and 16 on task 13 against adaptive matching.
+- [Fresh simulation check on original error correction 10](docs/qec-baseline-calibration.md#fresh-simulation-check-on-original-error-correction-10) · Astra's saved Extra-high and Max decoders each prevented 21 and 12 net logical errors against adaptive matching on two shared 120,000-shot draws.
 
 ## Tasks
 
