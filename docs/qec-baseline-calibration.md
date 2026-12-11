@@ -117,6 +117,12 @@ GPT-6.2 Astra and Sol each scored **25.40%** on the original stationary control 
 
 Both models judged the installed noise model adequate. Astra used nominal correlated matching with an optional native refinement. Sol used a likelihood decoder with nominal correlated matching as the fallback. Disabling each submission's optional component preserved all 300,000 predictions in its paired replay. These comparisons describe the original stationary control on its frozen simulator sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Max effort on original error correction 02
+
+GPT-6.2 Astra scored **77.91%** on the original stationary control at max reasoning effort and passed all five frozen checks. Its decoder made 38 logical errors on the frozen 300,000 simulated shots. Ordinary nominal matching made 172 errors, nominal correlated matching made 64, and the pairwise-correlation reference made 63 on the same shots.
+
+Astra reported the nominal noise model adequate and used nominal correlated matching as its first prediction. It screened for ambiguous shots and refined them with logical likelihood estimates. In a paired control preserving the screening and initial matching steps, disabling only the refinement raised the error count from 38 to 64. The refinement corrected 33 predictions and introduced seven errors, for 26 net errors prevented on the frozen sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on three original stationary controls
 
 GPT-6.2 Astra and Sol each ran the first three original executable error-correction tasks at extra-high reasoning effort. These six results are interim coverage of the 30-setting panel. All six final submissions replayed on the frozen grader and passed all recorded report and execution checks. Each task used 300,000 held-out simulated shots shared by the submissions and reference decoders.
