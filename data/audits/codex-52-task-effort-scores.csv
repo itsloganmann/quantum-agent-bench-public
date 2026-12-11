@@ -1021,7 +1021,7 @@ Error correction 08,original three-environment evaluation,accepted restricted ru
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-sol,medium,verified,0.592871066555277
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-sol,high,verified,0.6368699526594263
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-sol,xhigh,verified,0.5226956279587859
-Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-sol,max,no_grade,
+Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-sol,max,verified,0.5185185185185185
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-sol,ultra,no_grade,
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.1-terra,low,no_grade,
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.1-terra,medium,no_grade,

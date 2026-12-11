@@ -301,6 +301,12 @@ The frozen score is the fraction of the ordinary nominal matching errors avoided
 
 Removing context from neighboring shots while holding the fitted state models and the matching policy fixed increased Sol's task 07 errors from 8,705 to 9,901 and Astra's task 09 errors from 3,552 to 3,696. Context fixed 2,695 predictions and introduced 1,499 errors for Sol, and fixed 810 and introduced 666 for Astra. For Sol on task 09, the corresponding control moved in the other direction. Per-shot inference made 3,196 errors and the submitted temporal policy made 3,206. Context fixed 568 predictions and introduced 578 errors. The temporal policy therefore added ten errors on these shots. Disabling the optional compiled search changed zero predictions. These paired controls use the original shots. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## Sol at Max effort on the restricted runtime version of error correction 08
+
+GPT-6.2 Sol scored **51.85%** and passed all five frozen checks on 300,000 simulated shots. Its 1,729 logical errors were 1,862 fewer than ordinary nominal matching and 105 fewer than windowed correlated matching, the strongest archived non-oracle comparator. The run used the same restricted-runtime prompt, held-out shots, and grader as the Medium and Extra-high runs.
+
+The submitted decoder inferred fault states from ordered shots, started with correlated matching for each state, and revised predictions using a separate path-likelihood calculation. Skipping only the likelihood overrides while keeping state inference and matching produced 2,364 errors on those same shots. The submitted rule corrected 934 predictions and introduced 299 errors relative to that control, preventing 635 net errors. [Decision and scoring checks](failure-taxonomy.md#supplementary-executable-decoder-audit)
+
 ## Extra-high effort on the restricted runtime version of error correction 08
 
 GPT-6.2 Astra and GPT-6.2 Sol independently replayed on the accepted restricted-runtime prompt and the same 300,000 frozen simulated shots. Both passed the report, diagnosis, adequacy, absolute repair, and relative repair checks. The completed 30-setting panel has 29 verified grades across 14 original tasks and this versioned task. One earlier attempt remains unscored. The score reports the percentage of ordinary nominal matching's logical errors prevented on those shots.
