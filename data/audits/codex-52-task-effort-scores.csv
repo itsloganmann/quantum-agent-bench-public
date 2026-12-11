@@ -735,7 +735,7 @@ Error correction 01,original three-environment evaluation,,error-correction,gpt-
 Error correction 01,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.0
 Error correction 01,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 01,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
-Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,no_grade,
+Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.627906976744186
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.7325581395348837
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.627906976744186
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,xhigh,verified,0.627906976744186
