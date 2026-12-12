@@ -1,0 +1,16 @@
+task,condition,shots_per_grade,ordinary_errors,correlated_errors,best_archived_non_oracle_errors,verified_grades,beat_none,beat_only_ordinary,beat_ordinary_and_correlated_only,beat_all_three,identical_to_correlated
+Error correction 01,stationary control,300000,1004,749,734,18,2,14,0,2,14
+Error correction 02,stationary control,300000,172,64,63,19,2,9,0,8,8
+Error correction 03,stationary control,300000,169,53,52,19,3,10,1,5,10
+Error correction 04,changed condition,300000,4870,4536,3631,18,0,1,1,16,0
+Error correction 05,changed condition,300000,4266,3780,2143,18,1,0,2,15,0
+Error correction 06,changed condition,300000,3129,2345,1717,18,2,0,1,15,0
+Error correction 07,changed condition,300000,16187,15950,9394,15,1,0,0,14,0
+Error correction 08,changed condition,300000,3591,2724,2092,18,2,0,3,13,0
+Error correction 09,changed condition,300000,5735,4610,3394,17,0,1,12,4,0
+Error correction 10,changed condition,300000,2724,2217,1474,18,2,4,3,9,0
+Error correction 11,changed condition,300000,881,509,366,18,2,7,7,2,0
+Error correction 12,changed condition,300000,989,560,361,17,1,2,8,6,0
+Error correction 13,changed condition,300000,1972,1502,1313,18,1,7,7,3,1
+Error correction 14,changed condition,300000,852,458,298,17,0,5,9,3,1
+Error correction 15,changed condition,300000,762,401,309,18,1,10,3,4,0

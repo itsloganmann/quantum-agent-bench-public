@@ -164,6 +164,20 @@ Each row uses a consistent reference across the task's model settings. The refer
 
 For the restricted-runtime Task 08, adaptive correlated matching made 2,092 errors. Earlier Max and Ultra margin comparisons used the 1,834-error windowed method, which was given the simulator's candidate noise circuits and inferred the active regime. The table uses the adaptive reference for all Task 08 settings. On that reference, Astra Max prevented 846 net errors, Sol Max prevented 363, Astra Ultra prevented 840, and Sol Ultra made 190 more errors. The windowed results remain available as a separate comparison with extra information.
 
+### How often a repair beats stronger baselines
+
+On the 12 tasks with a changed noise model, **197 of 210** graded submissions beat ordinary matching. Of those 197, **160** also beat correlated matching and **104** beat the strongest archived non-oracle reference. Only two reproduced correlated matching shot for shot. The other 32 exact matches came from the three stationary controls, where the installed noise model was already adequate.
+
+| Simulator condition | Graded | Beat none | Beat only ordinary | Beat ordinary and correlated only | Beat all three |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Stationary controls (01–03) | 56 | 7 | 33 | 1 | 15 |
+| Changed conditions (04–15) | 210 | 13 | 37 | 56 | 104 |
+| All tasks | 266 | 20 | 70 | 57 | 119 |
+
+Each submission appears in one category. A win requires strictly fewer logical errors on the same 300,000 simulated shots. A decoder can beat ordinary matching by using correlations alone. These comparisons do not isolate the effect of adapting to a change. The strongest reference was selected retrospectively, and multiple submissions share the same shots.
+
+This snapshot uses the [December 11 matrix at c5b0cf3](https://github.com/itsloganmann/quantum-agent-bench-public/blob/c5b0cf3698ccca606df74ed7547ecfc4fdd19d00/data/audits/codex-52-task-effort-scores.csv) and the [per-task baseline counts](../data/audits/qec-headroom-by-condition-c5b0cf3.csv). To reproduce the win categories, compare each verified score with 1 minus the reference error count divided by the ordinary error count, allowing for nine-decimal rounding. Identical predictions require the separate shot-level check described above. The original grades are unchanged.
+
 ### Fresh simulation check on original tasks 07 and 09
 
 We selected two unchanged decoders from the archived high-effort runs and first reproduced their frozen grades. We then evaluated them on two fresh 60,000-shot simulated draws per task using the original circuit conditions. Every comparison within a draw uses the same detector samples and logical outcomes. The known-model window receives the true circuit models and infers the state from the detector sequence. The labeled-state reference additionally receives the true noise state of every shot.
