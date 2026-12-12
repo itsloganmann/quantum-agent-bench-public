@@ -2497,7 +2497,7 @@ Readout threshold calibration,readout-window-v3,,showcase,gpt-5.6-luna,xhigh,no_
 Readout threshold calibration,readout-window-v3,,showcase,gpt-5.6-luna,max,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,low,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,medium,no_grade,
-Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,high,no_grade,
+Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,high,verified,0.666854858
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,xhigh,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,max,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,ultra,no_grade,
@@ -2549,7 +2549,7 @@ Robust pulse retuning,pulse-retune-v4,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-5.6-luna,max,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,low,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,medium,no_grade,
-Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,high,no_grade,
+Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,high,verified,0.665786743
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,xhigh,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,max,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,ultra,no_grade,
@@ -2653,7 +2653,7 @@ Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-5
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-5.6-luna,max,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.3-astra,low,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.3-astra,medium,no_grade,
-European call pricing,European call pricing v0,,finance,gpt-6.3-astra,high,no_grade,
+European call pricing,European call pricing v0,,finance,gpt-6.3-astra,high,verified,0.848406275
 European call pricing,European call pricing v0,,finance,gpt-6.3-astra,xhigh,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.3-astra,max,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.3-astra,ultra,no_grade,
