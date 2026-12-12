@@ -106,7 +106,15 @@ Across the three efforts, all 15 original tasks had at least one submitted decod
 
 ### Baseline comparison on the current QEC versions
 
-We matched the 263 numeric QEC grades in the [December 11 score snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/047d051601a309137fea29e0a5ab7cfbe8da9b30/data/audits/codex-52-task-effort-scores.csv) and the subsequent GPT-6.3 Astra High grade on Task 01 to their archived logical-error counts. Each comparison uses the same 300,000 frozen simulated shots as that task's strongest available archived non-oracle decoder.
+The [December 11 score matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/1913777afb5e824f946039d3526444aa08764f7f/data/audits/codex-52-task-effort-scores.csv) contains 264 verified QEC grades across 15 task versions. For each grade, we compared the submitted decoder with three references on the same 300,000 frozen simulated shots. Each row below describes the same 264 submissions.
+
+| Comparison decoder | Submission made fewer errors | Same error count | Submission made more errors |
+| --- | ---: | ---: | ---: |
+| Ordinary nominal matching (the grading reference) | 244 | 9 | 11 |
+| Nominal correlated matching | 176 | 32 | 56 |
+| Strongest archived non-oracle reference for the task | 119 | 1 | 144 |
+
+Thirty of the 32 ties with nominal correlated matching came from Tasks 01, 02 and 03 (14, 7 and 9 ties respectively). The tables by effort and task use the strongest archived reference.
 
 | Prompt version and effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
