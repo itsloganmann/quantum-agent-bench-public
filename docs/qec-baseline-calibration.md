@@ -136,7 +136,7 @@ The strongest archived reference had one tie. That submission changed 18 predict
 
 All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 132 observed wins, 119 prevented at least ten net errors. GPT-6.2 Astra and GPT-6.2 Sol accounted for 93 wins across their 177 verified grades. Other models showed improvement on task 01, where those two models made more errors than the comparison decoder in all eleven of their verified settings.
 
-Of 780 model and effort settings, 287 had grades, 484 had no grade and nine recorded an unscored attempt. An earlier 277-grade [joint check of reports, repairs and tool records](qec-tool-budget.md#can-one-submission-both-diagnose-and-improve) found qualifying submissions on all 15 tasks. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
+Of 780 model and effort settings, 287 had grades, 483 had no grade and ten recorded an unscored attempt. An earlier 277-grade [joint check of reports, repairs and tool records](qec-tool-budget.md#can-one-submission-both-diagnose-and-improve) found qualifying submissions on all 15 tasks. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
 
 The sole equal-count comparison was GPT-6 Astra at High effort on original task 03. Both the submitted decoder and the fitted pairwise-correlated reference made **52 logical errors on the same 300,000 simulated shots**. The archived submission's weighted matching ensemble changed 18 predictions, fixing nine errors and introducing nine. It made 117 fewer errors than ordinary nominal matching and one fewer than nominal correlated matching. The paired replay uses the original grade and adds the count of differing predictions.
 
@@ -325,6 +325,20 @@ We fixed two archived high-effort submissions before drawing any new samples. Th
 
 Both selected submissions made fewer logical errors than adaptive matching on both preselected draws. These paired counts describe transfer to fresh samples from the original simulator processes, with 480,000 shots across the four comparisons. The frozen leaderboard grades retain their original samples and denominators.
 
+## Did tied decoders make the same mistakes on Task 10?
+
+We compared all five pairs with equal logical error counts among the 19 graded submissions on the original prompt. Seven submissions contributed to these ties. We checked their binary predictions on the same 300,000 frozen simulated shots.
+
+| Submissions | Errors each | Shots with different predictions per pair | Errors shared per pair |
+|---|---:|---:|---:|
+| GPT-6.2 Astra Low and Max | 1,424 | 2 | 1,423 |
+| GPT-6.2 Astra Extra-high and Ultra, GPT-6.3 Astra High | 1,425 | 0 in all three pairs | 1,425 |
+| GPT-6.2 Astra Medium and GPT-6.2 Sol Low | 1,430 | 40 | 1,410 |
+
+In the last row, each submission was right on 20 of the 40 disagreements. In the middle row, all three fixed the same 141 errors from adaptive correlated matching and introduced the same 92. Matching on this sample does not establish that the implementations are equivalent on new data.
+
+**Separate unscored attempt.** GPT-6.3 Astra Low reported the moving fault correctly. Its decoder tried to launch a C++ compiler during grading. The sandbox denied the request, and the decoder had no fallback. The original instructions omitted this restriction. Replaying the unmodified submission reproduced the failure before any logical predictions were returned. The matrix leaves this score blank and excludes the attempt from the 19 grades. The agent's separate development simulation cannot supply a held-out score.
+
 ## Where did Task 09 lose ground?
 
 GPT-6.3 Astra Low correctly reported the change on the original prompt and missed both repair thresholds. The submitted decoder made **3,769 logical errors** in 300,000 frozen simulated shots. Its 34.28% grade measures the reduction from ordinary matching. A stronger reference changes the comparison.
@@ -490,7 +504,7 @@ The stale fit made 509 errors and the true-model correlated reference made 368. 
 
 ## GPT-6.3 Astra at High effort on original error correction 10
 
-GPT-6.3 Astra correctly identified the moving fault and passed all five checks. It made 1,425 logical errors on 300,000 frozen simulated shots. Its **47.69%** score measures the reduction from ordinary nominal matching. Adaptive correlated matching, the strongest archived non-oracle reference, made 1,474 errors on the same shots. The 49-error difference uses totals only.
+GPT-6.3 Astra correctly identified the moving fault and passed all five checks. It made 1,425 logical errors on 300,000 frozen simulated shots. Its **47.69%** score measures the reduction from ordinary nominal matching. Adaptive correlated matching, the strongest archived non-oracle reference, made 1,474 errors on the same shots. A [paired replay](#did-tied-decoders-make-the-same-mistakes-on-task-10) traced the 49-error difference to 141 errors fixed and 92 introduced.
 
 The frozen grader used the submission's portable matching fallback. An isolated replay that required the native backend to be unavailable succeeded. Forcing the fallback reproduced all 300,000 predictions. The model's separate development simulation used a compiled kernel and different shots.
 
@@ -498,6 +512,7 @@ The frozen grader used the submission's portable matching fallback. An isolated 
 | --- | ---: | ---: | ---: | ---: |
 | Ordinary nominal matching | 2,724 | 1,770 | 471 | 1,299 |
 | Nominal correlated matching | 2,217 | 1,056 | 264 | 792 |
+| Adaptive correlated matching | 1,474 | 141 | 92 | 49 |
 | Select a fault state per shot without neighboring evidence | 2,369 | 1,268 | 324 | 944 |
 | Select a fault state with forward filtering only | 1,431 | 18 | 12 | 6 |
 
