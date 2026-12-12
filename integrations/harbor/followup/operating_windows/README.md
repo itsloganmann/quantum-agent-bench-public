@@ -28,21 +28,42 @@ Five Terra responses and eleven GPT-6.1 Sol responses used commands in the initi
 
 ## GPT-6.3 Astra coverage
 
-GPT-6.3 Astra has High-effort grades on 9 of the 18 simulated operating-window tasks. The fixed verifier reproduced each grade across the same eight windows as the older model panel.
+GPT-6.3 Astra completed all 18 simulated operating-window tasks at High effort. Each grade was replayed against the same frozen eight windows and grader used by the original cohort. Each task contributes equally to the overall mean.
 
-| Task | Score |
+| Model ID | Control pulses | Readout | Overall | Scored tasks |
+| --- | ---: | ---: | ---: | ---: |
+| `gpt-6.3-astra` | 69.24% | 75.00% | 72.76% | 18/18 |
+| `gpt-6.2-astra` | 69.30% | 75.07% | 72.83% | 18/18 |
+| `gpt-6.2-sol` | 69.32% | 75.02% | 72.80% | 18/18 |
+| `gpt-6.1-terra` | 69.22% | 74.83% | 72.65% | 18/18 |
+| `gpt-6.1-sol` | 69.30% | 74.98% | 72.77% | 18/18 |
+| `gpt-6-astra` | 69.24% | 75.00% | 72.76% | 18/18 |
+| `gpt-6-sol` | 69.30% | 74.90% | 72.72% | 18/18 |
+| `gpt-6-luna` | 69.26% | 74.89% | 72.70% | 18/18 |
+| `gpt-5.6-luna` | 58.98% | 74.68% | 68.57% | 18/18 |
+
+| GPT-6.3 Astra task | Score |
 | --- | ---: |
 | Control pulses 04 | 69.42% |
 | Control pulses 05 | 68.40% |
 | Control pulses 07 | 70.21% |
 | Control pulses 10 | 69.31% |
 | Control pulses 11 | 70.35% |
+| Control pulses 12 | 69.65% |
+| Control pulses 13 | 67.36% |
 | Readout 01 | 75.13% |
 | Readout 02 | 74.97% |
 | Readout 04 | 74.73% |
 | Readout 05 | 75.19% |
+| Readout 06 | 74.69% |
+| Readout 08 | 75.09% |
+| Readout 10 | 75.41% |
+| Readout 11 | 75.23% |
+| Readout 12 | 74.82% |
+| Readout 14 | 75.33% |
+| Readout 15 | 74.43% |
 
-For the latest 6 runs, the review linked 48 of 48 point-losing checks to the final policy choices. The scores use simulated evaluation windows.
+For the final nine runs, the review linked 72 of 72 point-losing checks to the final policy choices. There was one rollout per model, task and effort on this fixed simulator cohort.
 
 ## Matched reasoning efforts
 
