@@ -184,7 +184,7 @@ In the 15-task error-correction suite, at least one submission reduced logical e
 | gpt-5.6-luna | 9.9% | 3.1% | 54.2% | 0.0% |
 | gpt-reserve | 7.7% | 2.8% | 49.1% | 0.0% |
 
-Kaggle-hosted control-pulse and readout runs use separate task versions and scores. [Hosted results](docs/kaggle-benchmarks-port.md#additional-hosted-results-december-2026)
+The Kaggle pilots and 16-case hosted runs use separate scoring rubrics from the local study. [Replayed pilot results](docs/kaggle-benchmarks-port.md#additional-public-pilot-results) · [16-case hosted results](docs/kaggle-benchmarks-port.md#additional-hosted-results-december-2026)
 
 ## Earlier showcase task versions
 
