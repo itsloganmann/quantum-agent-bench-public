@@ -2341,7 +2341,7 @@ Readout 15,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.734634399
 Readout 15,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.7442855834960938
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,low,no_grade,
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,medium,no_grade,
-Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,high,no_grade,
+Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,high,verified,0.668060303
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,xhigh,no_grade,
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,max,no_grade,
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,ultra,no_grade,
@@ -2393,7 +2393,7 @@ Budgeted pulse search,pulse-budget-v4,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-5.6-luna,max,no_grade,
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,low,no_grade,
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,medium,no_grade,
-Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,high,no_grade,
+Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,high,verified,0.659883035
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,xhigh,no_grade,
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,max,no_grade,
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,ultra,no_grade,
@@ -2445,7 +2445,7 @@ Missing-detector recovery,detector-transfer-v4,,showcase,gpt-5.6-luna,xhigh,no_g
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-5.6-luna,max,no_grade,
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,low,no_grade,
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,medium,no_grade,
-Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,high,no_grade,
+Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,high,verified,0.668434143
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,xhigh,no_grade,
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,max,no_grade,
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,ultra,no_grade,
