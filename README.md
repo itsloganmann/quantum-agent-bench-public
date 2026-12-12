@@ -3,6 +3,7 @@
 Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated quantum devices and interpret measurements from a physical quantum processor. The grader uses separate measurements to test each submission. Logan Mann and Pranav Reddy built the benchmark at UC Santa Barbara.
 
 - [Interactive benchmark and leaderboard](https://quantum-agent-bench.pages.dev/)
+- [Current preprint (PDF)](paper/2026-12-12-preprint/Quantum_Agent_Bench_Preprint.pdf) · [Zenodo version 2](https://doi.org/10.5281/zenodo.25131643) · [Citation and revision notes](paper/2026-12-12-preprint/)
 - [December 8 manuscript correction and paired pilot results](paper/2026-12-08-correction/) · [Archived November 30 preprint](https://doi.org/10.5281/zenodo.24766459)
 - [Public benchmark task specification](docs/kaggle-benchmarks-port.md) and [readout task sample](envs/readout_drift/TASK.md)
 - [Public software v0.3.0](https://doi.org/10.5281/zenodo.24754604), [readout data](https://doi.org/10.5281/zenodo.24873733), and [instructions for the eight-case replay](docs/readout-release.md)
