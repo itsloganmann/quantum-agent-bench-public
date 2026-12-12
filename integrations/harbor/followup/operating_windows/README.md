@@ -280,7 +280,7 @@ The overall mean gives each task equal weight. Each model completed one rollout 
 
 ## Separate mixed-device pulse comparison
 
-The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. Four new medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
+The two mixed-device v3 control-pulse tasks each ask the agent to diagnose and calibrate two simulated devices. They use a different rubric from the operating-window tasks above. The following matched comparisons use GPT-6.2 Astra and Sol. Four medium-effort grades replayed on the same held-out inputs and scorer as their high-effort counterparts.
 
 | Task | Astra medium | Astra high | Sol medium | Sol high |
 | --- | ---: | ---: | ---: | ---: |
@@ -328,6 +328,17 @@ All four grades and eight linked failed checks replayed on the same two-device v
 | Control pulses 06 | 75.32% | 70.23% |
 
 Both models exceeded the below-80% difficulty target on Control pulses 03. The two tasks now have results at all six reasoning settings for both models.
+
+### GPT-6.3 Astra at High effort on mixed devices
+
+Each row summarizes one rollout on two simulated devices. The grader gives diagnosis 40% of the score and repair 60%, then averages across devices. The totals use unrounded components.
+
+| Task | Diagnosis | Repair | Total |
+| --- | ---: | ---: | ---: |
+| Control pulses 03 | 99.84% | 79.37% | 87.56% |
+| Control pulses 06 | 86.32% | 63.02% | 72.34% |
+
+Repair earned less credit than diagnosis on both tasks. Task 03 still exceeded the 80% difficulty target. Both scores use the frozen mixed-device v3 rubric.
 
 ## Try a new set of windows in Harbor
 
