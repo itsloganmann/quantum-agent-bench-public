@@ -105,15 +105,16 @@ export function methodPage(el) {
 export function citePage(el) {
   el.innerHTML = `<p class="crumb">Cite</p><h1 tabindex="-1">Cite Quantum Agent Bench</h1>
     <div class="copyrow"><pre>@misc{mann2026quantumagentbench,
-  title  = {Quantum Agent Bench: calibration drift
-            tasks for AI agents},
+  title  = {Quantum Agent Bench: Diagnosis and Repair under Simulated Hardware Drift},
   author = {Mann, Logan and Reddy, Pranav},
   year   = {2026},
-  note   = {Preview release},
-  url    = {${REPO}}
+  publisher = {Zenodo},
+  version = {2},
+  doi    = {10.5281/zenodo.25131643},
+  url    = {https://doi.org/10.5281/zenodo.25131643}
 }</pre><button class="act" type="button" data-cp="Copy BibTeX">Copy BibTeX</button></div>
     <dl class="facts"><dt>Licence</dt><dd>Code Apache-2.0, task text CC BY 4.0.</dd><dt>Built by</dt><dd>Logan Mann and Pranav Reddy, UC Santa Barbara.</dd>
-    <dt>Paper</dt><dd><a href="${PAPER}">Workshop preprint (PDF)</a></dd>
+    <dt>Preprint</dt><dd><a href="https://doi.org/10.5281/zenodo.25131643">December 12, 2026 (v2)</a> · <a href="${PAPER}">November 30, 2026 (v1)</a></dd>
     <dt>Software archive</dt><dd><a href="https://doi.org/10.5281/zenodo.24754604">Python package, version 0.3.0, on Zenodo</a>. The benchmark and this site are at ${esc(D.reg.version)}.</dd>
     <dt>Hosted results</dt><dd><a href="${KAGGLE}">Kaggle leaderboard</a>, scored with each task's own rubric.</dd></dl>
     <section id="sec-changelog"><h2>Changelog</h2><ul class="changes">
