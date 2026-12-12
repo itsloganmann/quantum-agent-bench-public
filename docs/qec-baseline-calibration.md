@@ -802,6 +802,19 @@ The frozen score measures errors prevented relative to ordinary nominal matching
 
 In a matched control, removing only Sol's optional native backend increased errors from 1,108 to 1,512. The original executable with that dependency reproduced the archived grade. This control measures the effect of the optional backend on the same simulated sample. [Decision attribution](failure-taxonomy.md#supplementary-executable-decoder-audit)
 
+## GPT-6.3 Astra at High effort on original error correction 15
+
+The submitted decoder independently replayed at **59.58%** with 308 logical errors on the original 300,000 simulated grading shots. It passed all five frozen checks for report presence, diagnosis, adequacy, and absolute and relative repair. The score measures error reduction against ordinary nominal matching.
+
+| Decoder | Logical errors |
+| --- | ---: |
+| Ordinary nominal matching | 762 |
+| Nominal correlated matching | 401 |
+| Adaptive correlated matching | 309 |
+| GPT-6.3 Astra High | 308 |
+
+The submission inferred moving fault states from the ordered offline shot batch, routed shots to correlated matching graphs, and refined uncertain predictions. The one-error margin over adaptive matching is descriptive for this frozen sample. Its practical significance has not been established.
+
 ## Astra at Ultra effort on original error correction 15
 
 GPT-6.2 Astra scored **45.80%** with 413 logical errors on 300,000 frozen simulated shots. Ordinary nominal matching made 762 errors, nominal correlated matching made 401 and adaptive correlated matching made 309. Report presence, diagnosis and adequacy passed. Ordinary gap closure was 76.54%. Drift-gap recovery was −12.63%, below the 50% absolute repair requirement. That failed check also blocked relative repair.
