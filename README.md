@@ -111,9 +111,9 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 
 The [task coverage map](https://quantum-agent-bench.pages.dev/#task-coverage) shows **52 tasks**. The matched 51-task scorecard includes 45 core simulation tasks, four calibration and decoder probes, one post-quantum migration task, and one physical readout task. The additional European call pricing task has its own simulation scores.
 
-The [current Codex score matrix](data/audits/codex-52-task-effort-scores.csv) covers 52 task versions, eight models, and 46 model and reasoning-effort combinations. It contains 1,541 verified grades, 834 settings without a grade, and 17 unscored attempts. Scores are fractions from 0 to 1 under each task's rubric. The CSV leaves the score blank for both coverage states. European call pricing grades use simulation, and qubit preparation inference grades use archived physical readout.
+The [current Codex score matrix](data/audits/codex-52-task-effort-scores.csv) covers 52 task versions, nine models, and 52 model and reasoning-effort combinations. It contains 1,542 verified grades, 1,145 settings without a grade, and 17 unscored attempts. GPT-6.3 Astra has one verified High-effort score, 69.42% on simulated Control pulses 04. Scores are fractions from 0 to 1 under each task's rubric. The CSV leaves the score blank for both coverage states. European call pricing grades use simulation, and qubit preparation inference grades use archived physical readout.
 
-All eight Codex models have a High-effort score on 47 of the 52 current task versions, including the simulated European call pricing task. On those 47 shared tasks, GPT-6.2 Sol had the highest mean rubric score at 62.79%.
+The original eight-model panel shares High-effort scores on 47 of the 52 current task versions, including the simulated European call pricing task. On those 47 shared tasks, GPT-6.2 Sol had the highest mean rubric score at 62.79%.
 
 | Main environment | Tasks | What the agent does |
 | --- | ---: | --- |

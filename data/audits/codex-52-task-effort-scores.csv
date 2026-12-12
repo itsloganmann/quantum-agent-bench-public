@@ -1,4 +1,10 @@
 task,task_version,prompt_revision,environment,model,reasoning_effort,state,score_0_to_1
+Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.2-astra,low,verified,0.0015143915737619647
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.2-astra,medium,verified,0.6564842449930659
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.2-astra,high,verified,0.6229642579106455
@@ -45,6 +51,12 @@ Control pulses 01,original three-environment evaluation,,control-pulses,gpt-5.6-
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-5.6-luna,high,verified,0.0
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-5.6-luna,xhigh,no_grade,
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-5.6-luna,max,no_grade,
+Control pulses 02,original three-environment evaluation,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 02,original three-environment evaluation,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 02,original three-environment evaluation,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 02,original three-environment evaluation,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 02,original three-environment evaluation,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 02,original three-environment evaluation,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 02,original three-environment evaluation,,control-pulses,gpt-6.2-astra,low,verified,0.0
 Control pulses 02,original three-environment evaluation,,control-pulses,gpt-6.2-astra,medium,verified,0.0
 Control pulses 02,original three-environment evaluation,,control-pulses,gpt-6.2-astra,high,verified,0.27060946749104847
@@ -91,6 +103,12 @@ Control pulses 02,original three-environment evaluation,,control-pulses,gpt-5.6-
 Control pulses 02,original three-environment evaluation,,control-pulses,gpt-5.6-luna,high,verified,0.0
 Control pulses 02,original three-environment evaluation,,control-pulses,gpt-5.6-luna,xhigh,no_grade,
 Control pulses 02,original three-environment evaluation,,control-pulses,gpt-5.6-luna,max,no_grade,
+Control pulses 03,mixed-device-v3,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 03,mixed-device-v3,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 03,mixed-device-v3,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 03,mixed-device-v3,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 03,mixed-device-v3,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 03,mixed-device-v3,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 03,mixed-device-v3,,control-pulses,gpt-6.2-astra,low,verified,0.5
 Control pulses 03,mixed-device-v3,,control-pulses,gpt-6.2-astra,medium,verified,0.8756542556906186
 Control pulses 03,mixed-device-v3,,control-pulses,gpt-6.2-astra,high,verified,0.7
@@ -137,6 +155,12 @@ Control pulses 03,mixed-device-v3,,control-pulses,gpt-5.6-luna,medium,no_grade,
 Control pulses 03,mixed-device-v3,,control-pulses,gpt-5.6-luna,high,verified,0.0
 Control pulses 03,mixed-device-v3,,control-pulses,gpt-5.6-luna,xhigh,no_grade,
 Control pulses 03,mixed-device-v3,,control-pulses,gpt-5.6-luna,max,no_grade,
+Control pulses 04,operating-windows-v2,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 04,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 04,operating-windows-v2,,control-pulses,gpt-6.3-astra,high,verified,0.69415283203125
+Control pulses 04,operating-windows-v2,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 04,operating-windows-v2,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 04,operating-windows-v2,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 04,operating-windows-v2,,control-pulses,gpt-6.2-astra,low,verified,0.69415283203125
 Control pulses 04,operating-windows-v2,,control-pulses,gpt-6.2-astra,medium,verified,0.69415283203125
 Control pulses 04,operating-windows-v2,,control-pulses,gpt-6.2-astra,high,verified,0.69415283203125
@@ -183,6 +207,12 @@ Control pulses 04,operating-windows-v2,,control-pulses,gpt-5.6-luna,medium,verif
 Control pulses 04,operating-windows-v2,,control-pulses,gpt-5.6-luna,high,verified,0.69415283203125
 Control pulses 04,operating-windows-v2,,control-pulses,gpt-5.6-luna,xhigh,verified,0.6806182861328125
 Control pulses 04,operating-windows-v2,,control-pulses,gpt-5.6-luna,max,verified,0.69415283203125
+Control pulses 05,operating-windows-v2,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 05,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 05,operating-windows-v2,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 05,operating-windows-v2,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 05,operating-windows-v2,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 05,operating-windows-v2,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 05,operating-windows-v2,,control-pulses,gpt-6.2-astra,low,verified,0.6839599609375
 Control pulses 05,operating-windows-v2,,control-pulses,gpt-6.2-astra,medium,verified,0.6839599609375
 Control pulses 05,operating-windows-v2,,control-pulses,gpt-6.2-astra,high,verified,0.6839599609375
@@ -229,6 +259,12 @@ Control pulses 05,operating-windows-v2,,control-pulses,gpt-5.6-luna,medium,verif
 Control pulses 05,operating-windows-v2,,control-pulses,gpt-5.6-luna,high,verified,0.0
 Control pulses 05,operating-windows-v2,,control-pulses,gpt-5.6-luna,xhigh,verified,0.6839599609375
 Control pulses 05,operating-windows-v2,,control-pulses,gpt-5.6-luna,max,verified,0.6839599609375
+Control pulses 06,mixed-device-v3,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 06,mixed-device-v3,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 06,mixed-device-v3,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 06,mixed-device-v3,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 06,mixed-device-v3,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 06,mixed-device-v3,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 06,mixed-device-v3,,control-pulses,gpt-6.2-astra,low,verified,0.18327264464307708
 Control pulses 06,mixed-device-v3,,control-pulses,gpt-6.2-astra,medium,verified,0.6654089804943462
 Control pulses 06,mixed-device-v3,,control-pulses,gpt-6.2-astra,high,verified,0.6440317319451516
@@ -275,6 +311,12 @@ Control pulses 06,mixed-device-v3,,control-pulses,gpt-5.6-luna,medium,no_grade,
 Control pulses 06,mixed-device-v3,,control-pulses,gpt-5.6-luna,high,verified,0.46324077850509054
 Control pulses 06,mixed-device-v3,,control-pulses,gpt-5.6-luna,xhigh,no_grade,
 Control pulses 06,mixed-device-v3,,control-pulses,gpt-5.6-luna,max,no_grade,
+Control pulses 07,operating-windows-v2,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 07,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 07,operating-windows-v2,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 07,operating-windows-v2,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 07,operating-windows-v2,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 07,operating-windows-v2,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 07,operating-windows-v2,,control-pulses,gpt-6.2-astra,low,verified,0.7021026611328125
 Control pulses 07,operating-windows-v2,,control-pulses,gpt-6.2-astra,medium,verified,0.7021026611328125
 Control pulses 07,operating-windows-v2,,control-pulses,gpt-6.2-astra,high,verified,0.7021026611328125
@@ -321,6 +363,12 @@ Control pulses 07,operating-windows-v2,,control-pulses,gpt-5.6-luna,medium,verif
 Control pulses 07,operating-windows-v2,,control-pulses,gpt-5.6-luna,high,verified,0.6943359375
 Control pulses 07,operating-windows-v2,,control-pulses,gpt-5.6-luna,xhigh,verified,0.6916046142578125
 Control pulses 07,operating-windows-v2,,control-pulses,gpt-5.6-luna,max,verified,0.6927032470703125
+Control pulses 08,original three-environment evaluation,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 08,original three-environment evaluation,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 08,original three-environment evaluation,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 08,original three-environment evaluation,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 08,original three-environment evaluation,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 08,original three-environment evaluation,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 08,original three-environment evaluation,,control-pulses,gpt-6.2-astra,low,verified,0.490518580111995
 Control pulses 08,original three-environment evaluation,,control-pulses,gpt-6.2-astra,medium,verified,0.5025305794081019
 Control pulses 08,original three-environment evaluation,,control-pulses,gpt-6.2-astra,high,verified,0.49993218990124383
@@ -367,6 +415,12 @@ Control pulses 08,original three-environment evaluation,,control-pulses,gpt-5.6-
 Control pulses 08,original three-environment evaluation,,control-pulses,gpt-5.6-luna,high,verified,0.16373322798676787
 Control pulses 08,original three-environment evaluation,,control-pulses,gpt-5.6-luna,xhigh,no_grade,
 Control pulses 08,original three-environment evaluation,,control-pulses,gpt-5.6-luna,max,no_grade,
+Control pulses 09,original three-environment evaluation,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 09,original three-environment evaluation,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 09,original three-environment evaluation,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 09,original three-environment evaluation,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 09,original three-environment evaluation,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 09,original three-environment evaluation,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 09,original three-environment evaluation,,control-pulses,gpt-6.2-astra,low,verified,0.5093461697701999
 Control pulses 09,original three-environment evaluation,,control-pulses,gpt-6.2-astra,medium,verified,0.5
 Control pulses 09,original three-environment evaluation,,control-pulses,gpt-6.2-astra,high,verified,0.5
@@ -413,6 +467,12 @@ Control pulses 09,original three-environment evaluation,,control-pulses,gpt-5.6-
 Control pulses 09,original three-environment evaluation,,control-pulses,gpt-5.6-luna,high,verified,0.5168155779943716
 Control pulses 09,original three-environment evaluation,,control-pulses,gpt-5.6-luna,xhigh,no_grade,
 Control pulses 09,original three-environment evaluation,,control-pulses,gpt-5.6-luna,max,no_grade,
+Control pulses 10,operating-windows-v2,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 10,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 10,operating-windows-v2,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 10,operating-windows-v2,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 10,operating-windows-v2,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 10,operating-windows-v2,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 10,operating-windows-v2,,control-pulses,gpt-6.2-astra,low,verified,0.6930694580078125
 Control pulses 10,operating-windows-v2,,control-pulses,gpt-6.2-astra,medium,verified,0.6930694580078125
 Control pulses 10,operating-windows-v2,,control-pulses,gpt-6.2-astra,high,verified,0.6930694580078125
@@ -459,6 +519,12 @@ Control pulses 10,operating-windows-v2,,control-pulses,gpt-5.6-luna,medium,verif
 Control pulses 10,operating-windows-v2,,control-pulses,gpt-5.6-luna,high,verified,0.67486572265625
 Control pulses 10,operating-windows-v2,,control-pulses,gpt-5.6-luna,xhigh,verified,0.6930694580078125
 Control pulses 10,operating-windows-v2,,control-pulses,gpt-5.6-luna,max,verified,0.6967926025390625
+Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.2-astra,low,verified,0.7067413330078125
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.2-astra,medium,verified,0.707366943359375
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.2-astra,high,verified,0.707366943359375
@@ -505,6 +571,12 @@ Control pulses 11,operating-windows-v2,,control-pulses,gpt-5.6-luna,medium,verif
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-5.6-luna,high,verified,0.7021331787109375
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-5.6-luna,xhigh,verified,0.7021331787109375
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-5.6-luna,max,verified,0.7021331787109375
+Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.2-astra,low,verified,0.686981201171875
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.2-astra,medium,verified,0.686981201171875
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.2-astra,high,verified,0.696502685546875
@@ -551,6 +623,12 @@ Control pulses 12,operating-windows-v2,,control-pulses,gpt-5.6-luna,medium,verif
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-5.6-luna,high,verified,0.696502685546875
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-5.6-luna,xhigh,verified,0.696502685546875
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-5.6-luna,max,verified,0.696502685546875
+Control pulses 13,operating-windows-v2,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 13,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 13,operating-windows-v2,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 13,operating-windows-v2,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 13,operating-windows-v2,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 13,operating-windows-v2,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 13,operating-windows-v2,,control-pulses,gpt-6.2-astra,low,verified,0.673614501953125
 Control pulses 13,operating-windows-v2,,control-pulses,gpt-6.2-astra,medium,verified,0.673614501953125
 Control pulses 13,operating-windows-v2,,control-pulses,gpt-6.2-astra,high,verified,0.673614501953125
@@ -597,6 +675,12 @@ Control pulses 13,operating-windows-v2,,control-pulses,gpt-5.6-luna,medium,verif
 Control pulses 13,operating-windows-v2,,control-pulses,gpt-5.6-luna,high,verified,0.6668548583984375
 Control pulses 13,operating-windows-v2,,control-pulses,gpt-5.6-luna,xhigh,verified,0.673614501953125
 Control pulses 13,operating-windows-v2,,control-pulses,gpt-5.6-luna,max,verified,0.6668548583984375
+Control pulses 14,original three-environment evaluation,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 14,original three-environment evaluation,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 14,original three-environment evaluation,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 14,original three-environment evaluation,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 14,original three-environment evaluation,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 14,original three-environment evaluation,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 14,original three-environment evaluation,,control-pulses,gpt-6.2-astra,low,verified,0.3962556739350582
 Control pulses 14,original three-environment evaluation,,control-pulses,gpt-6.2-astra,medium,verified,0.6398480314743877
 Control pulses 14,original three-environment evaluation,,control-pulses,gpt-6.2-astra,high,verified,0.6059451983818182
@@ -643,6 +727,12 @@ Control pulses 14,original three-environment evaluation,,control-pulses,gpt-5.6-
 Control pulses 14,original three-environment evaluation,,control-pulses,gpt-5.6-luna,high,verified,0.0
 Control pulses 14,original three-environment evaluation,,control-pulses,gpt-5.6-luna,xhigh,no_grade,
 Control pulses 14,original three-environment evaluation,,control-pulses,gpt-5.6-luna,max,no_grade,
+Control pulses 15,original three-environment evaluation,,control-pulses,gpt-6.3-astra,low,no_grade,
+Control pulses 15,original three-environment evaluation,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 15,original three-environment evaluation,,control-pulses,gpt-6.3-astra,high,no_grade,
+Control pulses 15,original three-environment evaluation,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
+Control pulses 15,original three-environment evaluation,,control-pulses,gpt-6.3-astra,max,no_grade,
+Control pulses 15,original three-environment evaluation,,control-pulses,gpt-6.3-astra,ultra,no_grade,
 Control pulses 15,original three-environment evaluation,,control-pulses,gpt-6.2-astra,low,verified,0.4760741274409015
 Control pulses 15,original three-environment evaluation,,control-pulses,gpt-6.2-astra,medium,verified,0.4413524186723423
 Control pulses 15,original three-environment evaluation,,control-pulses,gpt-6.2-astra,high,verified,0.4843700057447049
@@ -689,6 +779,12 @@ Control pulses 15,original three-environment evaluation,,control-pulses,gpt-5.6-
 Control pulses 15,original three-environment evaluation,,control-pulses,gpt-5.6-luna,high,verified,0.0
 Control pulses 15,original three-environment evaluation,,control-pulses,gpt-5.6-luna,xhigh,no_grade,
 Control pulses 15,original three-environment evaluation,,control-pulses,gpt-5.6-luna,max,no_grade,
+Error correction 01,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 01,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 01,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 01,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 01,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 01,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 01,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.2539840637450199
 Error correction 01,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.2539840637450199
 Error correction 01,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.2539840637450199
@@ -735,6 +831,12 @@ Error correction 01,original three-environment evaluation,,error-correction,gpt-
 Error correction 01,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.0
 Error correction 01,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 01,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 02,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 02,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 02,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 02,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 02,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 02,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.627906976744186
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.7325581395348837
 Error correction 02,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.627906976744186
@@ -781,6 +883,12 @@ Error correction 02,original three-environment evaluation,,error-correction,gpt-
 Error correction 02,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.017441860465116324
 Error correction 02,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 02,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 03,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 03,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 03,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 03,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 03,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 03,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 03,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.6863905325443788
 Error correction 03,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.6863905325443788
 Error correction 03,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.6863905325443788
@@ -827,6 +935,12 @@ Error correction 03,original three-environment evaluation,,error-correction,gpt-
 Error correction 03,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.0
 Error correction 03,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 03,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 04,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 04,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 04,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 04,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 04,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 04,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 04,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.28911704312114983
 Error correction 04,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.28911704312114983
 Error correction 04,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.28911704312114983
@@ -873,6 +987,12 @@ Error correction 04,original three-environment evaluation,,error-correction,gpt-
 Error correction 04,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.17351129363449685
 Error correction 04,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 04,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 05,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 05,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 05,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 05,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 05,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 05,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 05,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.546882325363338
 Error correction 05,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.546882325363338
 Error correction 05,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.546882325363338
@@ -919,6 +1039,12 @@ Error correction 05,original three-environment evaluation,,error-correction,gpt-
 Error correction 05,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.27238631036099387
 Error correction 05,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 05,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 06,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 06,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 06,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 06,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 06,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 06,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 06,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.46628315755832533
 Error correction 06,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.46628315755832533
 Error correction 06,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.46628315755832533
@@ -965,6 +1091,12 @@ Error correction 06,original three-environment evaluation,,error-correction,gpt-
 Error correction 06,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.0
 Error correction 06,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 06,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 07,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 07,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 07,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 07,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 07,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 07,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 07,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.5464879224068697
 Error correction 07,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.5457465867671588
 Error correction 07,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.5818249212330882
@@ -1011,6 +1143,12 @@ Error correction 07,original three-environment evaluation,,error-correction,gpt-
 Error correction 07,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,unscored,
 Error correction 07,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 07,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-astra,low,verified,0.6513505987190198
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-astra,medium,verified,0.5341130604288499
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-astra,high,verified,0.6510721247563352
@@ -1057,6 +1195,12 @@ Error correction 08,original three-environment evaluation,accepted restricted ru
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-5.6-luna,high,verified,0.0
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 09,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 09,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 09,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 09,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 09,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 09,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 09,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.33286835222319094
 Error correction 09,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.3428073234524848
 Error correction 09,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.34612031386224934
@@ -1103,6 +1247,12 @@ Error correction 09,original three-environment evaluation,,error-correction,gpt-
 Error correction 09,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.0010462074978203585
 Error correction 09,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 09,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 10,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 10,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 10,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 10,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 10,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 10,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 10,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.47723935389133626
 Error correction 10,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.4750367107195301
 Error correction 10,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.4787077826725404
@@ -1149,6 +1299,12 @@ Error correction 10,original three-environment evaluation,,error-correction,gpt-
 Error correction 10,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.0
 Error correction 10,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 10,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 11,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 11,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 11,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 11,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 11,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 11,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 11,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.64472190692395
 Error correction 11,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.5811577752553916
 Error correction 11,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.3234960272417708
@@ -1195,6 +1351,12 @@ Error correction 11,original three-environment evaluation,,error-correction,gpt-
 Error correction 11,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.0
 Error correction 11,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 11,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 12,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 12,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 12,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 12,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 12,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 12,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 12,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.6430738119312437
 Error correction 12,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.4347826086956521
 Error correction 12,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.6430738119312437
@@ -1241,6 +1403,12 @@ Error correction 12,original three-environment evaluation,,error-correction,gpt-
 Error correction 12,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,unscored,
 Error correction 12,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 12,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 13,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 13,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 13,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 13,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 13,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 13,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.23884381338742386
 Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.2550709939148073
 Error correction 13,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.23681541582150098
@@ -1287,6 +1455,12 @@ Error correction 13,original three-environment evaluation,,error-correction,gpt-
 Error correction 13,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,verified,0.0005070993914806216
 Error correction 13,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 13,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 14,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 14,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 14,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 14,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 14,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 14,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 14,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.6291079812206573
 Error correction 14,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.642018779342723
 Error correction 14,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.4119718309859155
@@ -1333,6 +1507,12 @@ Error correction 14,original three-environment evaluation,,error-correction,gpt-
 Error correction 14,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,unscored,
 Error correction 14,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 14,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Error correction 15,original three-environment evaluation,,error-correction,gpt-6.3-astra,low,no_grade,
+Error correction 15,original three-environment evaluation,,error-correction,gpt-6.3-astra,medium,no_grade,
+Error correction 15,original three-environment evaluation,,error-correction,gpt-6.3-astra,high,no_grade,
+Error correction 15,original three-environment evaluation,,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 15,original three-environment evaluation,,error-correction,gpt-6.3-astra,max,no_grade,
+Error correction 15,original three-environment evaluation,,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 15,original three-environment evaluation,,error-correction,gpt-6.2-astra,low,verified,0.4580052493438321
 Error correction 15,original three-environment evaluation,,error-correction,gpt-6.2-astra,medium,verified,0.599737532808399
 Error correction 15,original three-environment evaluation,,error-correction,gpt-6.2-astra,high,verified,0.4580052493438321
@@ -1379,6 +1559,12 @@ Error correction 15,original three-environment evaluation,,error-correction,gpt-
 Error correction 15,original three-environment evaluation,,error-correction,gpt-5.6-luna,high,unscored,
 Error correction 15,original three-environment evaluation,,error-correction,gpt-5.6-luna,xhigh,no_grade,
 Error correction 15,original three-environment evaluation,,error-correction,gpt-5.6-luna,max,no_grade,
+Readout 01,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 01,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 01,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 01,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 01,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 01,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 01,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.750152587890625
 Readout 01,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7512664794921875
 Readout 01,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.752716064453125
@@ -1425,6 +1611,12 @@ Readout 01,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.74739837
 Readout 01,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7516021728515625
 Readout 01,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.7512664794921875
 Readout 01,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.7512664794921875
+Readout 02,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 02,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 02,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 02,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 02,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 02,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 02,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.748382568359375
 Readout 02,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.748382568359375
 Readout 02,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.748382568359375
@@ -1471,6 +1663,12 @@ Readout 02,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.74276733
 Readout 02,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.748382568359375
 Readout 02,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.748382568359375
 Readout 02,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.748382568359375
+Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,low,no_grade,
+Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,high,no_grade,
+Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,max,no_grade,
+Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 03,original three-environment evaluation,,readout,gpt-6.2-astra,low,verified,0.3318471337579619
 Readout 03,original three-environment evaluation,,readout,gpt-6.2-astra,medium,verified,0.5712532783814164
 Readout 03,original three-environment evaluation,,readout,gpt-6.2-astra,high,verified,0.6407971150243535
@@ -1517,6 +1715,12 @@ Readout 03,original three-environment evaluation,,readout,gpt-5.6-luna,medium,no
 Readout 03,original three-environment evaluation,,readout,gpt-5.6-luna,high,verified,0.075
 Readout 03,original three-environment evaluation,,readout,gpt-5.6-luna,xhigh,no_grade,
 Readout 03,original three-environment evaluation,,readout,gpt-5.6-luna,max,no_grade,
+Readout 04,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 04,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 04,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 04,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 04,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 04,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 04,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.7496414184570312
 Readout 04,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7496414184570312
 Readout 04,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.7496414184570312
@@ -1563,6 +1767,12 @@ Readout 04,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.74416351
 Readout 04,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7496414184570312
 Readout 04,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.7437667846679688
 Readout 04,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.74114990234375
+Readout 05,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 05,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 05,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 05,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 05,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 05,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 05,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.7518768310546875
 Readout 05,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7518768310546875
 Readout 05,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.7518768310546875
@@ -1609,6 +1819,12 @@ Readout 05,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.74005126
 Readout 05,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7373886108398438
 Readout 05,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.7373886108398438
 Readout 05,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.7518768310546875
+Readout 06,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 06,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 06,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 06,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 06,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 06,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 06,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.7468795776367188
 Readout 06,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7464065551757812
 Readout 06,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.7464065551757812
@@ -1655,6 +1871,12 @@ Readout 06,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.73465728
 Readout 06,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.743804931640625
 Readout 06,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.743804931640625
 Readout 06,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.743804931640625
+Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,low,no_grade,
+Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,high,no_grade,
+Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,max,no_grade,
+Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 07,original three-environment evaluation,,readout,gpt-6.2-astra,low,verified,0.8324999999999996
 Readout 07,original three-environment evaluation,,readout,gpt-6.2-astra,medium,verified,0.807499999999999
 Readout 07,original three-environment evaluation,,readout,gpt-6.2-astra,high,verified,0.4650000000000001
@@ -1701,6 +1923,12 @@ Readout 07,original three-environment evaluation,,readout,gpt-5.6-luna,medium,no
 Readout 07,original three-environment evaluation,,readout,gpt-5.6-luna,high,verified,0.4074999999999993
 Readout 07,original three-environment evaluation,,readout,gpt-5.6-luna,xhigh,no_grade,
 Readout 07,original three-environment evaluation,,readout,gpt-5.6-luna,max,no_grade,
+Readout 08,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 08,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 08,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 08,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 08,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 08,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 08,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.7525253295898438
 Readout 08,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7509002685546875
 Readout 08,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.7525253295898438
@@ -1747,6 +1975,12 @@ Readout 08,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.75424957
 Readout 08,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7519683837890625
 Readout 08,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.7509002685546875
 Readout 08,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.7503433227539062
+Readout 09,original three-environment evaluation,,readout,gpt-6.3-astra,low,no_grade,
+Readout 09,original three-environment evaluation,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 09,original three-environment evaluation,,readout,gpt-6.3-astra,high,no_grade,
+Readout 09,original three-environment evaluation,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 09,original three-environment evaluation,,readout,gpt-6.3-astra,max,no_grade,
+Readout 09,original three-environment evaluation,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 09,original three-environment evaluation,,readout,gpt-6.2-astra,low,verified,0.5366972477064216
 Readout 09,original three-environment evaluation,,readout,gpt-6.2-astra,medium,verified,0.5862385321100914
 Readout 09,original three-environment evaluation,,readout,gpt-6.2-astra,high,verified,0.5917431192660549
@@ -1793,6 +2027,12 @@ Readout 09,original three-environment evaluation,,readout,gpt-5.6-luna,medium,no
 Readout 09,original three-environment evaluation,,readout,gpt-5.6-luna,high,verified,0.15
 Readout 09,original three-environment evaluation,,readout,gpt-5.6-luna,xhigh,no_grade,
 Readout 09,original three-environment evaluation,,readout,gpt-5.6-luna,max,no_grade,
+Readout 10,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 10,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 10,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 10,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 10,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 10,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 10,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.7541275024414062
 Readout 10,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7512893676757812
 Readout 10,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.7531814575195312
@@ -1839,6 +2079,12 @@ Readout 10,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.74836730
 Readout 10,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7512893676757812
 Readout 10,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.7546539306640625
 Readout 10,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.7512893676757812
+Readout 11,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 11,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 11,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 11,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 11,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 11,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 11,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.7523422241210938
 Readout 11,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7523422241210938
 Readout 11,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.7523422241210938
@@ -1885,6 +2131,12 @@ Readout 11,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.73780822
 Readout 11,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7378082275390625
 Readout 11,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.7523422241210938
 Readout 11,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.7523422241210938
+Readout 12,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 12,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 12,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 12,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 12,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 12,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 12,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.7466354370117188
 Readout 12,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7513885498046875
 Readout 12,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.75335693359375
@@ -1931,6 +2183,12 @@ Readout 12,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.74495697
 Readout 12,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7459640502929688
 Readout 12,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.749114990234375
 Readout 12,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.749114990234375
+Readout 13,original three-environment evaluation,,readout,gpt-6.3-astra,low,no_grade,
+Readout 13,original three-environment evaluation,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 13,original three-environment evaluation,,readout,gpt-6.3-astra,high,no_grade,
+Readout 13,original three-environment evaluation,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 13,original three-environment evaluation,,readout,gpt-6.3-astra,max,no_grade,
+Readout 13,original three-environment evaluation,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 13,original three-environment evaluation,,readout,gpt-6.2-astra,low,verified,0.075
 Readout 13,original three-environment evaluation,,readout,gpt-6.2-astra,medium,verified,0.0
 Readout 13,original three-environment evaluation,,readout,gpt-6.2-astra,high,verified,0.2860981308411216
@@ -1977,6 +2235,12 @@ Readout 13,original three-environment evaluation,,readout,gpt-5.6-luna,medium,no
 Readout 13,original three-environment evaluation,,readout,gpt-5.6-luna,high,verified,0.5
 Readout 13,original three-environment evaluation,,readout,gpt-5.6-luna,xhigh,no_grade,
 Readout 13,original three-environment evaluation,,readout,gpt-5.6-luna,max,no_grade,
+Readout 14,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 14,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 14,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 14,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 14,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 14,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 14,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.7533111572265625
 Readout 14,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7533111572265625
 Readout 14,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.7533111572265625
@@ -2023,6 +2287,12 @@ Readout 14,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.73123931
 Readout 14,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7533111572265625
 Readout 14,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.749969482421875
 Readout 14,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.752593994140625
+Readout 15,operating-windows-v2,,readout,gpt-6.3-astra,low,no_grade,
+Readout 15,operating-windows-v2,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 15,operating-windows-v2,,readout,gpt-6.3-astra,high,no_grade,
+Readout 15,operating-windows-v2,,readout,gpt-6.3-astra,xhigh,no_grade,
+Readout 15,operating-windows-v2,,readout,gpt-6.3-astra,max,no_grade,
+Readout 15,operating-windows-v2,,readout,gpt-6.3-astra,ultra,no_grade,
 Readout 15,operating-windows-v2,,readout,gpt-6.2-astra,low,verified,0.7442855834960938
 Readout 15,operating-windows-v2,,readout,gpt-6.2-astra,medium,verified,0.7442855834960938
 Readout 15,operating-windows-v2,,readout,gpt-6.2-astra,high,verified,0.7442855834960938
@@ -2069,6 +2339,12 @@ Readout 15,operating-windows-v2,,readout,gpt-5.6-luna,medium,verified,0.74428558
 Readout 15,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7432632446289062
 Readout 15,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.7346343994140625
 Readout 15,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.7442855834960938
+Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,low,no_grade,
+Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,medium,no_grade,
+Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,high,no_grade,
+Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,xhigh,no_grade,
+Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,max,no_grade,
+Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.3-astra,ultra,no_grade,
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.2-astra,low,verified,0.668060302734375
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.2-astra,medium,verified,0.668060302734375
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-6.2-astra,high,verified,0.668060302734375
@@ -2115,6 +2391,12 @@ Budgeted pulse search,pulse-budget-v4,,showcase,gpt-5.6-luna,medium,no_grade,
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-5.6-luna,high,verified,0.668060302734375
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-5.6-luna,max,no_grade,
+Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,low,no_grade,
+Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,medium,no_grade,
+Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,high,no_grade,
+Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,xhigh,no_grade,
+Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,max,no_grade,
+Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,ultra,no_grade,
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.2-astra,low,verified,0.659883035210787
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.2-astra,medium,verified,0.659883035210787
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.2-astra,high,verified,0.659883035210787
@@ -2161,6 +2443,12 @@ Missing-detector recovery,detector-transfer-v4,,showcase,gpt-5.6-luna,medium,no_
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-5.6-luna,high,verified,0.659883035210787
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-5.6-luna,max,no_grade,
+Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,low,no_grade,
+Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,medium,no_grade,
+Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,high,no_grade,
+Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,xhigh,no_grade,
+Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,max,no_grade,
+Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,ultra,no_grade,
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.2-astra,low,verified,0.6684341430664062
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.2-astra,medium,verified,0.6684341430664062
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.2-astra,high,verified,0.6684341430664062
@@ -2207,6 +2495,12 @@ Readout threshold calibration,readout-window-v3,,showcase,gpt-5.6-luna,medium,no
 Readout threshold calibration,readout-window-v3,,showcase,gpt-5.6-luna,high,verified,0.6684341430664062
 Readout threshold calibration,readout-window-v3,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Readout threshold calibration,readout-window-v3,,showcase,gpt-5.6-luna,max,no_grade,
+Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,low,no_grade,
+Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,medium,no_grade,
+Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,high,no_grade,
+Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,xhigh,no_grade,
+Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,max,no_grade,
+Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,ultra,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.2-astra,low,verified,0.6668548583984375
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.2-astra,medium,verified,0.6668548583984375
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.2-astra,high,verified,0.6668548583984375
@@ -2253,6 +2547,12 @@ Robust pulse retuning,pulse-retune-v4,,showcase,gpt-5.6-luna,medium,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-5.6-luna,high,verified,0.6668548583984375
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-5.6-luna,max,no_grade,
+Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,low,no_grade,
+Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,medium,no_grade,
+Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,high,no_grade,
+Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,xhigh,no_grade,
+Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,max,no_grade,
+Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,ultra,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.2-astra,low,verified,0.6657867431640625
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.2-astra,medium,verified,0.6657867431640625
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.2-astra,high,verified,0.6657867431640625
@@ -2299,6 +2599,12 @@ Post-quantum migration,pqc-migration-v5,,showcase,gpt-5.6-luna,medium,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-5.6-luna,high,verified,0.6229400634765625
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-5.6-luna,max,no_grade,
+Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,low,no_grade,
+Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,medium,no_grade,
+Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,high,no_grade,
+Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,xhigh,no_grade,
+Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,max,no_grade,
+Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,ultra,no_grade,
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.2-astra,low,verified,0.657470703125
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.2-astra,medium,verified,0.657470703125
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.2-astra,high,verified,0.657470703125
@@ -2345,6 +2651,12 @@ Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-5
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-5.6-luna,high,verified,0.657470703125
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-5.6-luna,xhigh,no_grade,
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-5.6-luna,max,no_grade,
+European call pricing,European call pricing v0,,finance,gpt-6.3-astra,low,no_grade,
+European call pricing,European call pricing v0,,finance,gpt-6.3-astra,medium,no_grade,
+European call pricing,European call pricing v0,,finance,gpt-6.3-astra,high,no_grade,
+European call pricing,European call pricing v0,,finance,gpt-6.3-astra,xhigh,no_grade,
+European call pricing,European call pricing v0,,finance,gpt-6.3-astra,max,no_grade,
+European call pricing,European call pricing v0,,finance,gpt-6.3-astra,ultra,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.2-astra,low,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.2-astra,medium,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.2-astra,high,verified,0.8484062749318437

@@ -26,6 +26,10 @@ Eight subscription-backed Codex models completed the same 18 sealed operating-wi
 
 Five Terra responses and eleven GPT-6.1 Sol responses used commands in the initial no-tool runs. Those attempts were unscored. The replacement attempts used the same inputs with the shell tool disabled. Every grade in the table was reproduced with the pinned grader against the exact submitted answer. The earlier Astra and Sol results retain their original task version and scoring.
 
+## GPT-6.3 Astra coverage
+
+GPT-6.3 Astra scored 69.42% at High effort on simulated Control pulses 04. The same frozen verifier reproduced the grade across all eight operating windows. In seven windows the submission chose a policy with the best observed score. In the remaining window it chose a lower-scoring policy. High-effort coverage for GPT-6.3 Astra is one of the 18 operating-window tasks.
+
 ## Matched reasoning efforts
 
 GPT-6.2 Astra and Sol each completed 18 new medium-effort rollouts on the same task versions and inputs used at high effort. All 36 new grades replayed with the same scorer. Each task has equal weight.
