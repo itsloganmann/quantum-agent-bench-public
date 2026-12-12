@@ -106,13 +106,13 @@ Across the three efforts, all 15 original tasks had at least one submitted decod
 
 ### Baseline comparison on the current QEC versions
 
-The [December 12 score matrix](../data/audits/codex-52-task-effort-scores.csv) contains 282 verified QEC grades across 15 task versions. For each grade, we compared the submitted decoder with three references on the same 300,000 frozen simulated shots. Each row below describes the same 282 submissions.
+The [December 12 score matrix](../data/audits/codex-52-task-effort-scores.csv) contains 283 verified QEC grades across 15 task versions. For each grade, we compared the submitted decoder with three references on the same 300,000 frozen simulated shots. Each row below describes the same 283 submissions.
 
 | Comparison decoder | Submission made fewer errors | Same error count | Submission made more errors |
 | --- | ---: | ---: | ---: |
-| Ordinary nominal matching (the grading reference) | 262 | 9 | 11 |
-| Nominal correlated matching | 188 | 37 | 57 |
-| Strongest archived non-oracle reference for the task | 128 | 1 | 153 |
+| Ordinary nominal matching (the grading reference) | 263 | 9 | 11 |
+| Nominal correlated matching | 189 | 37 | 57 |
+| Strongest archived non-oracle reference for the task | 129 | 1 | 153 |
 
 We compared the predictions behind every equal error count. The nine submissions tied with ordinary matching and the 37 tied with nominal correlated matching reproduced their respective reference predictions on every shot. Of the 37 correlated ties, 35 came from the three stationary controls (15 on Task 01, nine on Task 02 and eleven on Task 03). These checks use retained submissions. For Task 03 at Medium effort, the archived write history corroborates the retained decoder, but the original source digest is unavailable.
 
@@ -120,7 +120,7 @@ The strongest archived reference had one tie. That submission changed 18 predict
 
 | Prompt version and effort | Grades | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
-| Original, Low | 33 | 17 | 0 | 16 |
+| Original, Low | 34 | 18 | 0 | 16 |
 | Original, Medium | 27 | 15 | 0 | 12 |
 | Original, High | 121 | 42 | 1 | 78 |
 | Original, Extra-high | 27 | 17 | 0 | 10 |
@@ -132,11 +132,11 @@ The strongest archived reference had one tie. That submission changed 18 predict
 | Task 08 restricted runtime, Extra-high | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, Max | 2 | 2 | 0 | 0 |
 | Task 08 restricted runtime, Ultra | 2 | 1 | 0 | 1 |
-| Total | 282 | 128 | 1 | 153 |
+| Total | 283 | 129 | 1 | 153 |
 
-All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 128 observed wins, 115 prevented at least ten net errors. GPT-6.2 Astra and GPT-6.2 Sol accounted for 93 wins across their 177 verified grades. Other models showed improvement on task 01, where those two models made more errors than the comparison decoder in all eleven of their verified settings.
+All 14 original-prompt tasks and the accepted restricted-runtime task 08 had at least one submission with fewer errors than its comparison decoder. Of the 129 observed wins, 116 prevented at least ten net errors. GPT-6.2 Astra and GPT-6.2 Sol accounted for 93 wins across their 177 verified grades. Other models showed improvement on task 01, where those two models made more errors than the comparison decoder in all eleven of their verified settings.
 
-Of 780 model and effort settings, 282 had grades, 489 had no grade and nine recorded an unscored attempt. An earlier 277-grade [joint check of reports, repairs and tool records](qec-tool-budget.md#can-one-submission-both-diagnose-and-improve) found qualifying submissions on all 15 tasks. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
+Of 780 model and effort settings, 283 had grades, 488 had no grade and nine recorded an unscored attempt. An earlier 277-grade [joint check of reports, repairs and tool records](qec-tool-budget.md#can-one-submission-both-diagnose-and-improve) found qualifying submissions on all 15 tasks. The strongest available decoder was selected retrospectively on the same frozen sample, and different model settings on a task share those shots. These comparisons measure observed headroom under the frozen conditions. The benchmark grade uses the task rubric and the ordinary nominal matching baseline.
 
 The sole equal-count comparison was GPT-6 Astra at High effort on original task 03. Both the submitted decoder and the fitted pairwise-correlated reference made **52 logical errors on the same 300,000 simulated shots**. The archived submission's weighted matching ensemble changed 18 predictions, fixing nine errors and introducing nine. It made 117 fewer errors than ordinary nominal matching and one fewer than nominal correlated matching. The paired replay uses the original grade and adds the count of differing predictions.
 
@@ -150,7 +150,7 @@ Each row uses a consistent reference across the task's model settings. The refer
 | 02 | 20 | 8 | 0 | 12 | 25 | -1 | +12 |
 | 03 | 20 | 5 | 1 | 14 | 27 | -1 | -1 |
 | 04 | 20 | 18 | 0 | 2 | 705 | +169 | +169 |
-| 05 | 19 | 16 | 0 | 3 | 453 | +210 | +210 |
+| 05 | 20 | 17 | 0 | 3 | 453 | +210 | +210 |
 | 06 | 19 | 16 | 0 | 3 | 300 | +47 | +46 |
 | 07 | 16 | 15 | 0 | 1 | 3,051 | +2,625 | +1,595 |
 | 08 (restricted runtime) | 19 | 14 | 0 | 5 | 847 | +839 | +788 |
@@ -310,6 +310,12 @@ We fixed two archived high-effort submissions before drawing any new samples. Th
 | Error correction 13, draw 2 | 509 | 493 | 122 | 106 | 16 |
 
 Both selected submissions made fewer logical errors than adaptive matching on both preselected draws. These paired counts describe transfer to fresh samples from the original simulator processes, with 480,000 shots across the four comparisons. The frozen leaderboard grades retain their original samples and denominators.
+
+## Low effort on Task 05
+
+GPT-6.3 Astra correctly located a change in noise on one qubit and passed all five checks. Low and High made identical predictions on 300,000 frozen simulated grading shots. Each made 1,933 logical errors, a **54.69%** reduction against ordinary matching (4,266 errors). Nominal correlated matching made 3,780 errors. Against a decoder fitted to the unlabeled observations (2,143 errors), Low fixed 634 errors and introduced 424. The 210 net errors prevented describe one prediction pattern shared by both effort settings.
+
+The compiled search made 47 errors on 20,000 validation shots during development. The same submission used its correlated matching fallback in the grader and made 64 errors on those validation shots. An isolated diagnostic copy raised a unique error at the fallback, confirming which path ran. Only the unchanged submission received a grade.
 
 ## Low effort on Task 04
 
