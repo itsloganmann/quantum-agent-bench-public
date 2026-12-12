@@ -13,7 +13,7 @@ inputs. A continuous Black–Scholes–Merton evaluation measures grid bias sepa
 
 ## Development simulation
 
-All eight Codex models used the same prompt and high reasoning effort. One code artifact
+The original eight Codex models used the same prompt and High reasoning effort. One code artifact
 per model was tested on eight held-out synthetic development cases. Pricing tests drew
 128 seeded replicates of 1,024 shots per case. The composite rewards semantic correctness,
 finite-shot accuracy and two-qubit cost. A failed circuit earns zero for its case.
@@ -29,9 +29,14 @@ finite-shot accuracy and two-qubit cost. A failed circuit earns zero for its cas
 | GPT-6 Luna | 42.34% | 8/8 | $9.177 |
 | GPT-5.6 Luna | 42.34% | 8/8 | $9.177 |
 
+A later [GPT-6.3 Astra High run](../data/audits/codex-52-task-effort-scores.csv)
+on the same task version scored 84.84% with eight valid circuits out of eight
+and a simulated mean absolute price error of $0.554. This ninth submission
+was evaluated in simulation only.
+
 The project encoding reference scored 84.31% and the incomplete starter scored 45.40%.
 Three outputs used the wrong qubit order for a multiplexed rotation. One called an API
-absent from Qiskit 2.2.3. The two highest-scoring agents implemented the same open
+absent from Qiskit 2.2.3. The top two agents in the original panel implemented the same open
 Gray-code construction and averaged 7.5 transpiled two-qubit gates versus 8.375 for
 the project reference. A seven-case matched simulation excluding the deterministic
 zero-payoff grid gave a $0.357 average error for classical Monte Carlo and a $2.452

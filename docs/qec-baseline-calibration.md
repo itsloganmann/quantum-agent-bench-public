@@ -68,7 +68,7 @@ The score is the share of frozen nominal matching errors avoided on 300,000 held
 
 We matched the original execution archive to the frozen test and reference files. The primary archive covers 15 original tasks and ten high-effort models. It has 138 numeric decoder grades from 150 planned settings. Six settings remain pending in that archive and six recorded scorer errors. The earlier suite summary also includes separate runs outside this primary archive.
 
-All six pending entries in the original archive belong to the decoder task that later adopted an accepted runtime revision. That revision has scores for all eight currently entitled high-effort models. Across the 15 current decoder tasks, 115 of 120 model settings have scores. Four archived submissions lacked the required artifacts and one called an unavailable PyMatching method.
+All six pending entries in the original archive belong to the decoder task that later adopted an accepted runtime revision. All eight models in the original High-effort panel have scores for that revision. Across the 15 task versions, that panel has 115 grades from 120 settings. Four archived submissions lacked the required artifacts and one called an unavailable PyMatching method.
 
 | Frozen comparison decoder | Grades with that comparison | Fewer logical errors | Same count | More logical errors |
 | --- | ---: | ---: | ---: | ---: |
@@ -163,6 +163,29 @@ Each row uses a consistent reference across the task's model settings. The refer
 | 15 | 18 | 4 | 0 | 14 | 46 | -104 | -74 |
 
 For the restricted-runtime Task 08, adaptive correlated matching made 2,092 errors. Earlier Max and Ultra margin comparisons used the 1,834-error windowed method, which was given the simulator's candidate noise circuits and inferred the active regime. The table uses the adaptive reference for all Task 08 settings. On that reference, Astra Max prevented 846 net errors, Sol Max prevented 363, Astra Ultra prevented 840, and Sol Ultra made 190 more errors. The windowed results remain available as a separate comparison with extra information.
+
+### What changes with a stronger baseline?
+
+Six models had High-effort grades on all 15 current QEC tasks in the [matrix at a7abaf6](https://github.com/itsloganmann/quantum-agent-bench-public/blob/a7abaf68d4c5ab200ccd64de38fa2e56b3efdb95/data/audits/codex-52-task-effort-scores.csv). We kept those models fixed to compare the three references. They were GPT-6 Astra, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra and GPT-6.2 Sol. Task 08 uses the restricted-runtime prompt.
+
+| Simulated condition | Submissions | Beat ordinary matching | Beat correlated matching | Beat the strongest archived non-oracle decoder |
+| --- | ---: | ---: | ---: | ---: |
+| Stationary controls (01–03) | 18 | 16 | 5 | 4 |
+| Changed conditions (04–15) | 72 | 72 | 55 | 35 |
+
+A submission can win in several columns. Each win means strictly fewer logical errors on the same 300,000 shots as the reference. On changed conditions, ordinary matching gave every submission a win. The stronger comparison split those 72 submissions into 35 wins and 37 losses. The strongest reference was chosen retrospectively for each task. The six submissions on a task share its simulated shots.
+
+To reproduce the table, filter the linked matrix to the six models at High effort and the error-correction environment. Use the [reference error counts](../data/audits/qec-headroom-by-condition-c5b0cf3.csv) for each task. Count a win if the score exceeds one minus the reference errors divided by ordinary matching errors, allowing half a unit in the ninth decimal place for rounding. A zero score alone cannot distinguish a tie with ordinary matching from a loss.
+
+### When equal scores hide different predictions
+
+In that snapshot, GPT-6.2 Astra and GPT-6.3 Astra had seven shared High-effort QEC grades. They had equal error counts on Tasks 01–06 and different counts on Task 15. We checked the six ties using the archived submissions, identical prompts and inputs within each task, and the frozen grading sandbox.
+
+* On Tasks 01–03, both models reproduced nominal correlated matching on every shot.
+* On Tasks 04 and 05, the two submissions again agreed on every shot. Both beat nominal correlated matching on each task.
+* On Task 06, each submission made 1,670 errors. They agreed on 299,998 of 300,000 shots. Each was right once when the other was wrong. Reversing the order in which we ran the decoders reproduced both prediction sequences. We kept the shots in their original order.
+
+The two models submitted different decoder source files for all six tasks. These comparisons cover the frozen shots only.
 
 ### How often a repair beats stronger baselines
 
