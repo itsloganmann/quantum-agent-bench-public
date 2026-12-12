@@ -1,0 +1,16 @@
+task,grades,within_model_pairs,same_errors_both_pass,same_errors_neither_pass,same_errors_only_one_pass,different_errors_both_pass,different_errors_neither_pass,only_fewer_errors_pass,only_more_errors_pass
+Error correction 01,18,25,25,0,0,0,0,0,0
+Error correction 02,19,30,6,0,0,24,0,0,0
+Error correction 03,19,30,17,0,0,13,0,0,0
+Error correction 04,19,30,25,0,0,5,0,0,0
+Error correction 05,19,30,20,0,0,10,0,0,0
+Error correction 06,19,30,8,0,0,22,0,0,0
+Error correction 07,16,21,0,0,0,18,0,3,0
+Error correction 08,19,30,3,0,0,22,0,5,0
+Error correction 09,18,30,0,0,0,1,16,12,1
+Error correction 10,19,30,2,0,0,14,6,8,0
+Error correction 11,19,30,7,0,0,6,3,14,0
+Error correction 12,17,30,3,0,0,3,6,18,0
+Error correction 13,18,30,0,0,0,0,25,5,0
+Error correction 14,17,30,1,0,1,12,3,11,2
+Error correction 15,18,30,0,3,0,1,13,13,0

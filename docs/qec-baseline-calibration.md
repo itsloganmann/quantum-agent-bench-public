@@ -200,6 +200,25 @@ Tasks 04–05 have a fixed mismatch (38 grades). Tasks 06–15 have time-varying
 
 We rechecked all 270 archived results against the frozen scoring rules using the saved reports and error counts. All 210 retained work folders agreed with the archived report records, including all five missing reports. For the other 60, we used the archived report objects. The score CSV alone cannot reconstruct report decisions. Settings on a task share the same 300,000 simulated shots. These are descriptive counts, with no new model runs or grade changes.
 
+### Same decoder predictions, different report checks
+
+On simulated Task 14, GPT-6.2 Astra at Medium and Extra-high effort submitted different decoder programs. Both made exactly the same 300,000 binary predictions, including the same 305 errors. Both earned **64.20%**, the reduction from 852 errors with ordinary matching. Adaptive correlated matching made 298 errors.
+
+Only the Medium run submitted the required diagnosis report. The Extra-high run reached the tool-call limit without one. We tested the effect of the report by running each frozen decoder again in isolation, this time removing the Medium report from one workspace and adding a copy to the other.
+
+| GPT-6.2 Astra decoder | Report supplied to grader | Errors | Checks passed | Source |
+| --- | --- | ---: | ---: | --- |
+| Medium | Medium report | 305 | 5 of 5 | Original |
+| Extra-high | None | 305 | 0 of 5 | Original |
+| Medium | None | 305 | 0 of 5 | Replay control |
+| Extra-high | Medium report | 305 | 5 of 5 | Replay control |
+
+All four prediction sequences matched. The numerical score measures decoder performance. The five checks also require a report, a correct assessment of the nominal model and a correct diagnosis. Both repair checks depend on that diagnosis. A missing report leaves the model's understanding unknown. The controls test the grader and add no leaderboard entries.
+
+We found this example by comparing the 274 verified QEC grades in the [fixed score matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/de355f9dcffa9e1ea004542c132875025784db92/data/audits/codex-52-task-effort-scores.csv). Grouping by model and task version, we compared every unordered pair of different reasoning efforts with the same prompt. Of 436 pairs, 121 tied on exact error count. Both runs passed all five checks in 117 ties, neither passed all five in three, and Task 14 was the sole split decision. We compared individual predictions for that split decision. Equal counts alone cannot establish identical predictions.
+
+Among the other 315 pairs, the run with more errors was the sole pass in three comparisons. Two shared the same Task 14 submission and one involved Task 09. In each, the run with fewer errors lacked a report. These [per-task counts](../data/audits/qec-effort-pairs-de355f9.csv) use overlapping pairs and count errors before the score floor. They do not estimate a causal effect of reasoning effort. Reproducing the report checks and exact prediction comparison requires the archived submissions and grading data.
+
 ### When equal scores hide different predictions
 
 In that snapshot, GPT-6.2 Astra and GPT-6.3 Astra had seven shared High-effort QEC grades. They had equal error counts on Tasks 01–06 and different counts on Task 15. We checked the six ties using the archived submissions, identical prompts and inputs within each task, and the frozen grading sandbox.
