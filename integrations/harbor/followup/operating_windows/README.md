@@ -28,7 +28,7 @@ Five Terra responses and eleven GPT-6.1 Sol responses used commands in the initi
 
 ## GPT-6.3 Astra coverage
 
-GPT-6.3 Astra scored 69.42% at High effort on simulated Control pulses 04. The same frozen verifier reproduced the grade across all eight operating windows. In seven windows the submission chose a policy with the best observed score. In the remaining window it chose a lower-scoring policy. High-effort coverage for GPT-6.3 Astra is one of the 18 operating-window tasks.
+GPT-6.3 Astra scored 69.42% at High effort on simulated Control pulses 04. The same frozen verifier reproduced the grade across all eight operating windows. In seven windows the submission chose a policy with the best observed score. In the remaining window it chose a lower-scoring policy. Two further High-effort grades replayed on the same frozen protocol. Control pulses 05 scored 68.40% and Readout 01 scored 75.13%. On each task, the submission selected a lower-scoring policy in two of eight windows. The review linked all eight point-losing checks per task to the final policy choices. GPT-6.3 Astra has High-effort grades on three of the 18 operating-window tasks.
 
 ## Matched reasoning efforts
 
