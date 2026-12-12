@@ -164,6 +164,48 @@ Each row uses a consistent reference across the task's model settings. The refer
 
 For the restricted-runtime Task 08, adaptive correlated matching made 2,092 errors. Earlier Max and Ultra margin comparisons used the 1,834-error windowed method, which was given the simulator's candidate noise circuits and inferred the active regime. The table uses the adaptive reference for all Task 08 settings. On that reference, Astra Max prevented 846 net errors, Sol Max prevented 363, Astra Ultra prevented 840, and Sol Ultra made 190 more errors. The windowed results remain available as a separate comparison with extra information.
 
+### Choosing a model without using the target score
+
+How often does a model chosen on other tasks beat a strong decoder? In a retrospective check, a model chosen by its scores on the other ten tasks beat ordinary matching on **11 of 11** tasks, nominal correlated matching on **9 of 11** and the strongest archived non-oracle reference on **6 of 11**. Picking the best of the seven after seeing each task’s scores gave 11 wins. No single model won more than seven.
+
+We used the seven models with High-effort grades on all 15 simulations in the [fixed matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/f68a06faad14532fe04f5f7d20c0435a5b570c60/data/audits/codex-52-task-effort-scores.csv). We set aside the three unchanged controls and Task 08, which has a different runtime contract. For each remaining task, we ranked the models by their unweighted mean rubric score on the other ten, retaining scored zeros and all historical grades, including runs flagged in the tool audit. No first-place ties occurred. GPT-6.3 Astra led for ten choices. GPT-6.1 Sol led when Task 10 was left out.
+
+The table compares logical errors on the same 300,000 simulated shots within each task. Positive savings mean fewer errors than the [strongest archived reference](https://github.com/itsloganmann/quantum-agent-bench-public/blob/f68a06faad14532fe04f5f7d20c0435a5b570c60/data/audits/qec-headroom-by-condition-c5b0cf3.csv). The last column counts how many more errors the selected model made than the lowest-error model among the seven on that task.
+
+| Task | Selected model errors | Reference errors | Errors saved | Extra errors versus best of seven |
+| --- | ---: | ---: | ---: | ---: |
+| 04 | 3,462 | 3,631 | +169 | 536 |
+| 05 | 1,933 | 2,143 | +210 | 243 |
+| 06 | 1,670 | 1,717 | +47 | 253 |
+| 07 | 6,767 | 9,394 | +2,627 | 102 |
+| 09 | 3,758 | 3,394 | -364 | 575 |
+| 10 | 2,325 | 1,474 | -851 | 905 |
+| 11 | 369 | 366 | -3 | 116 |
+| 12 | 353 | 361 | +8 | 0 |
+| 13 | 1,568 | 1,313 | -255 | 369 |
+| 14 | 302 | 298 | -4 | 13 |
+| 15 | 308 | 309 | +1 | 0 |
+
+For example, Task 10 had 2,325 errors under the selected model versus 1,474 under the reference. Another model in the panel made 1,420. The selected submission recorded 41 tool starts and 40 completions. We retained the archived grade and flagged the [budget overrun](qec-tool-budget.md). Omitting this choice without replacing it leaves six wins in ten. All six wins had complete action records within budget, passed the five grading checks and matched the applicable diagnosis fields exactly. A one-error margin on Task 15 describes this draw only.
+
+Keeping one model fixed across all eleven tasks gave the following win counts against the strongest reference. The last column also requires complete records within 40 starts, all five checks and an exact diagnosis.
+
+| High-effort model | Fewer errors | Also meets all checks |
+| --- | ---: | ---: |
+| gpt-6-astra | 6 | 5 |
+| gpt-6-sol | 2 | 1 |
+| gpt-6.1-sol | 6 | 3 |
+| gpt-6.1-terra | 6 | 5 |
+| gpt-6.2-astra | 6 | 6 |
+| gpt-6.2-sol | 5 | 5 |
+| gpt-6.3-astra | 7 | 7 |
+
+Ranking by all eleven original changed-condition tasks selected GPT-6.3 Astra for the four separate checks. It tied nominal correlated matching on each stationary control and made 15 more errors than the fitted reference on Task 01 and one more on each of Tasks 02 and 03. On restricted Task 08 it beat the strongest reference by 847 errors. These four tasks were excluded from model selection and the eleven-task comparison.
+
+To reproduce the error comparisons, take the High rows in the linked matrix and compare each selected score to one minus the reference error count divided by ordinary matching errors. For a positive score, the error count is the nearest integer to ordinary errors × (1 − score). A clipped zero cannot identify the exact error count. No selected score was zero. The tool and report checks require private records.
+
+This is a retrospective selection exercise on known simulations. The model choice excludes each target score, but the reference was selected on the grading sample. The tasks share simulation methods, and the rankings reuse many of the same scores. The win counts do not estimate the probability of success on a new device.
+
 ### What changes with a stronger baseline?
 
 Six models had High-effort grades on all 15 current QEC tasks in the [matrix at a7abaf6](https://github.com/itsloganmann/quantum-agent-bench-public/blob/a7abaf68d4c5ab200ccd64de38fa2e56b3efdb95/data/audits/codex-52-task-effort-scores.csv). We kept those models fixed to compare the three references. They were GPT-6 Astra, GPT-6 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6.2 Astra and GPT-6.2 Sol. Task 08 uses the restricted-runtime prompt.
