@@ -65,6 +65,20 @@ GPT-6.3 Astra completed all 18 simulated operating-window tasks at High effort. 
 
 For the final nine runs, the review linked 72 of 72 point-losing checks to the final policy choices. There was one rollout per model, task and effort on this fixed simulator cohort.
 
+### Comparison with keeping the previous setting
+
+We scored GPT-6.3 Astra’s submitted choices, the unchanged setting, and the best supplied option on the same grading windows. The last column selects each window’s best option after observing the grading outcomes. It is a retrospective ceiling for the supplied options.
+
+| Simulated task group | Windows | GPT-6.3 Astra High | Unchanged setting | Best supplied option in hindsight |
+| --- | ---: | ---: | ---: | ---: |
+| Control pulses | 56 | 69.24% | 20.35% | 69.52% |
+| Readout | 88 | 75.00% | 53.97% | 75.29% |
+| All tasks | 144 | 72.76% | 40.90% | 73.05% |
+
+The submitted choices improved on the unchanged setting in 119 windows, tied in 23 and scored lower in 2. They matched the best observed option in 114 windows. The remaining 30 choices cost 0.28 percentage points overall.
+
+These are fixed simulator windows and a bounded set of options. Each task has eight equally weighted windows and one rollout. The comparison applies to the scores on these fixed simulated windows.
+
 ## Matched reasoning efforts
 
 GPT-6.2 Astra and Sol each completed 18 new medium-effort rollouts on the same task versions and inputs used at high effort. All 36 new grades replayed with the same scorer. Each task has equal weight.
