@@ -177,6 +177,27 @@ A submission can win in several columns. Each win means strictly fewer logical e
 
 To reproduce the table, filter the linked matrix to the six models at High effort and the error-correction environment. Use the [reference error counts](../data/audits/qec-headroom-by-condition-c5b0cf3.csv) for each task. Count a win if the score exceeds one minus the reference errors divided by ordinary matching errors, allowing half a unit in the ninth decimal place for rounding. A zero score alone cannot distinguish a tie with ordinary matching from a loss.
 
+### When a correct diagnosis falls short of repair
+
+In the [82c387a score matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/82c387a421b0ec32db1be047001fc261b80e484b/data/audits/codex-52-task-effort-scores.csv), **197 of 214** submissions on changed conditions diagnosed the fault correctly. Of these, **73** missed a repair requirement. The [per-task counts](../data/audits/qec-diagnosis-and-repair-82c387a.csv) separate the full set from the same six High-effort models compared above. The two groups overlap.
+
+| Outcome on simulated Tasks 04–15 | All graded | Of these, beat strongest reference | Matched High | Of these, beat strongest reference |
+| --- | ---: | ---: | ---: | ---: |
+| No report | 5 | 3 | 0 | 0 |
+| Report submitted, diagnosis incorrect | 12 | 1 | 1 | 1 |
+| Correct diagnosis, missed absolute repair threshold | 72 | 0 | 31 | 0 |
+| Passed absolute threshold, missed relative threshold | 1 | 0 | 0 | 0 |
+| Passed all five checks | 124 | 104 | 40 | 34 |
+| Total | 214 | 108 | 72 | 35 |
+
+The strongest archived non-oracle decoder is a retrospective comparison. Four submissions beat it despite a missing report or incorrect diagnosis. Conversely, 20 passed all five checks while making more errors than that reference. The numeric score measures error reduction against ordinary matching, floored at zero. It can be positive even when the report is missing.
+
+The five checks cover report presence, whether the nominal model is adequate, diagnosis, absolute repair and relative repair. Diagnosis checks the scope and timing of the change and, where applicable, at least 50% overlap by Jaccard similarity between reported and affected qubits. The grader tracks the proposed mechanism separately. Absolute repair requires a correct diagnosis and at least half the gap from ordinary matching to the true-model correlated reference closed. When the stale fit loses accuracy, at least half that loss must also be recovered. Relative repair additionally requires at least 75% of the improvement over the stale fit achieved by the designated adaptive or pairwise reference.
+
+Tasks 04–05 have a fixed mismatch (38 grades). Tasks 06–15 have time-varying noise (176 grades). The 56 unchanged controls on Tasks 01–03 are separate. All 56 passed diagnosis and 48 passed all five checks. Task 08 uses its restricted-runtime prompt.
+
+We rechecked all 270 archived results against the frozen scoring rules using the saved reports and error counts. All 210 retained work folders agreed with the archived report records, including all five missing reports. For the other 60, we used the archived report objects. The score CSV alone cannot reconstruct report decisions. Settings on a task share the same 300,000 simulated shots. These are descriptive counts, with no new model runs or grade changes.
+
 ### When equal scores hide different predictions
 
 In that snapshot, GPT-6.2 Astra and GPT-6.3 Astra had seven shared High-effort QEC grades. They had equal error counts on Tasks 01–06 and different counts on Task 15. We checked the six ties using the archived submissions, identical prompts and inputs within each task, and the frozen grading sandbox.
