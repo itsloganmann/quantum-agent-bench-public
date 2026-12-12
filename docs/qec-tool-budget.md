@@ -16,6 +16,46 @@ We reconciled the runner's records with the original output streams. Counted eve
 
 The [reference selection](qec-baseline-calibration.md#baseline-comparison-on-the-current-qec-versions) is retrospective and varies by task. The counts describe these submissions. They give more weight to tasks with more grades. They are neither independent replications nor estimates of the effect of an extra call.
 
+## Can one submission both diagnose and improve?
+
+**Yes on each of the 15 tasks, with a different submission allowed for each task.** We checked whether the same run passed all five grading checks, reported the simulator's condition exactly and made fewer logical errors than the strongest archived non-oracle reference on that task. Among the 229 grades with at most 40 recorded tool starts and a completion record for every start, 98 beat the reference. Of those, 96 passed all five checks and 93 also matched the stricter report criteria.
+
+We used the [fixed 277-grade snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/f22ef6097cd6f3ecacbdb9f499a3f16a75417c8d/data/audits/codex-52-task-effort-scores.csv). A completion record can include a failed command. The stricter report check requires the correct adequacy decision, scope, stationarity and mechanism, plus the exact affected-qubit set for local and moving faults. The original grader allows partial localization and scores the decoder separately. These extra checks leave every grade unchanged.
+
+| Simulated condition | Complete records within budget | Exact report and all five passes | Also beat the reference |
+| --- | ---: | ---: | ---: |
+| Unchanged controls, 01–03 | 47 | 40 | 8 |
+| Changed conditions, 04–15 | 182 | 103 | 85 |
+| Total | 229 | 143 | 93 |
+
+On the controls, improvement means better decoding under unchanged conditions. The correct report says that the nominal model remains adequate. On changed conditions, 18 of 103 submissions with an exact report and all five passes still failed to beat the stronger reference.
+
+### Coverage by task
+
+Each task uses the same 300,000 simulated grading shots for every submission on that task. The reference is fitted pairwise correlated matching for Tasks 01–05 and adaptive correlated matching for Tasks 06–15. We selected these references retrospectively from the [archived methods](qec-baseline-calibration.md#headroom-by-current-qec-task). Task 08 uses the accepted restricted-runtime prompt.
+
+| Task | Complete records within budget | Meet all three criteria | Distinct qualifying models | Qualifying High settings |
+| --- | ---: | ---: | ---: | ---: |
+| 01 | 17 | 2 | 2 | 2 |
+| 02 | 14 | 4 | 2 | 0 |
+| 03 | 16 | 2 | 2 | 1 |
+| 04 | 18 | 16 | 6 | 6 |
+| 05 | 16 | 13 | 6 | 6 |
+| 06 | 14 | 11 | 4 | 4 |
+| 07 | 11 | 7 | 5 | 5 |
+| 08 | 18 | 12 | 4 | 4 |
+| 09 | 16 | 3 | 3 | 2 |
+| 10 | 14 | 8 | 4 | 3 |
+| 11 | 14 | 2 | 2 | 1 |
+| 12 | 14 | 5 | 4 | 3 |
+| 13 | 16 | 1 | 1 | 0 |
+| 14 | 15 | 3 | 2 | 1 |
+| 15 | 16 | 4 | 3 | 1 |
+
+**Task 13 depends on one result.** [GPT-6.2 Astra at Xhigh](qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-13) made 1,175 errors against 1,313 for adaptive matching. GPT-6.1 Sol at High also beat that reference and passed all five checks, but its reported qubit set was only a partial match. Fourteen tasks have qualifying submissions from at least two models.
+
+At High effort alone, 39 of 119 eligible records qualified, covering 13 tasks. Tasks 02 and 13 needed another effort level for coverage in this sample. Models have unequal coverage. No single model and effort combination qualified on more than eight tasks. This retrospective check shows where the benchmark can distinguish improvements. It cannot establish how often an agent will succeed on a new sample. Reproduction of the report and event checks requires the private archives.
+
 ## Settings with a 41st start
 
 Use the task number, model and effort together to filter the [frozen matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/1af890e599d307884a5300801cd8da3eb01be3e8/data/audits/codex-52-task-effort-scores.csv). All listed tasks are in error correction.
