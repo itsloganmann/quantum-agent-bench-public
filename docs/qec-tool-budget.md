@@ -101,6 +101,28 @@ Across the entire benchmark, the original eight models share 47 High tasks. All 
 
 The nine-model ordering changes. GPT-6.2 Sol leads on 42 tasks and GPT-6 Astra leads on 39. Both the task mix and denominator change, so this does not establish a better model under equal compute. The filter covers observed QEC starts only. It does not certify tool use on other environments.
 
+## How sensitive is the High ranking to the task set?
+
+Omitting Error Correction 11 alone switches the highest mean from GPT-6.2 Sol to GPT-6 Astra. On that task, the two scores were 71.28% and 32.80%. On the other 41 tasks, the means were 63.52% and 64.05%. We checked every single omission. GPT-6.2 Sol led in 36 of the 42 comparisons. GPT-6.3 Astra and GPT-6 Astra each led in three.
+
+The [December 12 matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/f62b5a183f5e138150e6931c93c8a2497ad5e213/data/audits/codex-52-task-effort-scores.csv) contains 458 numeric High grades and ten unscored attempts. We retained the 42 task versions with a numeric score for all nine models, including earned zeros. The [task list and omission results](../data/audits/high-task-inclusion-f62b5a1.csv) identify which tasks enter each mean.
+
+| Model | All 42 shared tasks | 39 within the QEC call limit | 36 with complete QEC records | Times first after one omission from 42 |
+|---|---:|---:|---:|---:|
+| GPT-6.2 Sol | 63.70% | 65.11% | 67.12% | 36 |
+| GPT-6.3 Astra | 63.61% | 64.59% | 66.86% | 3 |
+| GPT-6 Astra | 63.31% | 65.53% | 67.49% | 3 |
+| GPT-6.2 Astra | 62.07% | 63.59% | 65.68% | 0 |
+| GPT-6.1 Sol | 61.13% | 63.21% | 64.70% | 0 |
+| GPT-6.1 Terra | 56.51% | 56.97% | 58.62% | 0 |
+| GPT-6 Sol | 51.54% | 53.37% | 56.99% | 0 |
+| GPT-5.6 Luna | 43.12% | 46.44% | 49.78% | 0 |
+| GPT-6 Luna | 42.95% | 46.26% | 50.11% | 0 |
+
+The 42 tasks include ten simulated error-correction tasks. We checked the recorded tool starts and completions for all 90 of those submissions. Four submissions exceeded 40 starts, across Tasks 06, 10 and 11. Removing those tasks for every model gives the 39-task comparison. On Tasks 02, 04 and 13, at least one model stayed within the limit but had a start without a matching completion. Removing these tasks too leaves 36, including four error-correction tasks. These filters apply only to QEC tool records. The same 32 other tasks stay in all three columns.
+
+To reproduce the table, join the task list to the pinned matrix by task, version, prompt revision and environment. Select verified High rows and average each model's unrounded scores equally over the tasks marked 1 in the chosen column. For the last column, leave out one shared task at a time and rank the nine new means. The comparisons overlap. They measure sensitivity to task selection. They do not estimate the effect of enforcing a tool limit on the same problem. The raw tool records remain private.
+
 ## A separate exclusion
 
 GPT-6.3 Astra Ultra on Error Correction 12 launched a helper. The parent record does not account for the helper's actions. The combined budget cannot be verified, so the [current matrix](../data/audits/codex-52-task-effort-scores.csv) marks this attempt unscored and leaves its score blank. It is outside all 277 grades above.

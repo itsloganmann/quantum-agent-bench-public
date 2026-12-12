@@ -1,0 +1,53 @@
+task,task_version,prompt_revision,environment,n_graded_high,shared_42,within_limit_39,complete_within_limit_36,leader_omitting_only_this_task
+Control pulses 01,original three-environment evaluation,,control-pulses,9,1,1,1,gpt-6.3-astra
+Control pulses 02,original three-environment evaluation,,control-pulses,9,1,1,1,gpt-6-astra
+Control pulses 03,mixed-device-v3,,control-pulses,9,1,1,1,gpt-6.2-sol
+Control pulses 04,operating-windows-v2,,control-pulses,9,1,1,1,gpt-6.2-sol
+Control pulses 05,operating-windows-v2,,control-pulses,9,1,1,1,gpt-6.2-sol
+Control pulses 06,mixed-device-v3,,control-pulses,9,1,1,1,gpt-6.2-sol
+Control pulses 07,operating-windows-v2,,control-pulses,9,1,1,1,gpt-6.2-sol
+Control pulses 08,original three-environment evaluation,,control-pulses,8,0,0,0,
+Control pulses 09,original three-environment evaluation,,control-pulses,8,0,0,0,
+Control pulses 10,operating-windows-v2,,control-pulses,9,1,1,1,gpt-6.2-sol
+Control pulses 11,operating-windows-v2,,control-pulses,9,1,1,1,gpt-6.2-sol
+Control pulses 12,operating-windows-v2,,control-pulses,9,1,1,1,gpt-6.2-sol
+Control pulses 13,operating-windows-v2,,control-pulses,9,1,1,1,gpt-6.2-sol
+Control pulses 14,original three-environment evaluation,,control-pulses,8,0,0,0,
+Control pulses 15,original three-environment evaluation,,control-pulses,8,0,0,0,
+Error correction 01,original three-environment evaluation,,error-correction,9,1,1,1,gpt-6.2-sol
+Error correction 02,original three-environment evaluation,,error-correction,9,1,1,0,gpt-6.3-astra
+Error correction 03,original three-environment evaluation,,error-correction,9,1,1,1,gpt-6.2-sol
+Error correction 04,original three-environment evaluation,,error-correction,9,1,1,0,gpt-6.2-sol
+Error correction 05,original three-environment evaluation,,error-correction,9,1,1,1,gpt-6.2-sol
+Error correction 06,original three-environment evaluation,,error-correction,9,1,0,0,gpt-6.2-sol
+Error correction 07,original three-environment evaluation,,error-correction,8,0,0,0,
+Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,9,1,1,1,gpt-6.2-sol
+Error correction 09,original three-environment evaluation,,error-correction,8,0,0,0,
+Error correction 10,original three-environment evaluation,,error-correction,9,1,0,0,gpt-6.2-sol
+Error correction 11,original three-environment evaluation,,error-correction,9,1,0,0,gpt-6-astra
+Error correction 12,original three-environment evaluation,,error-correction,8,0,0,0,
+Error correction 13,original three-environment evaluation,,error-correction,9,1,1,0,gpt-6.2-sol
+Error correction 14,original three-environment evaluation,,error-correction,8,0,0,0,
+Error correction 15,original three-environment evaluation,,error-correction,8,0,0,0,
+Readout 01,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 02,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 03,original three-environment evaluation,,readout,9,1,1,1,gpt-6.2-sol
+Readout 04,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 05,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 06,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 07,original three-environment evaluation,,readout,9,1,1,1,gpt-6-astra
+Readout 08,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 09,original three-environment evaluation,,readout,9,1,1,1,gpt-6.2-sol
+Readout 10,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 11,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 12,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 13,original three-environment evaluation,,readout,9,1,1,1,gpt-6.3-astra
+Readout 14,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Readout 15,operating-windows-v2,,readout,9,1,1,1,gpt-6.2-sol
+Budgeted pulse search,pulse-budget-v4,,showcase,9,1,1,1,gpt-6.2-sol
+Missing-detector recovery,detector-transfer-v4,,showcase,9,1,1,1,gpt-6.2-sol
+Readout threshold calibration,readout-window-v3,,showcase,9,1,1,1,gpt-6.2-sol
+Robust pulse retuning,pulse-retune-v4,,showcase,9,1,1,1,gpt-6.2-sol
+Post-quantum migration,pqc-migration-v5,,showcase,9,1,1,1,gpt-6.2-sol
+Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,8,0,0,0,
+European call pricing,European call pricing v0,,finance,9,1,1,1,gpt-6.2-sol
