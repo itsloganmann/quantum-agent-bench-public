@@ -340,6 +340,17 @@ Each row summarizes one rollout on two simulated devices. The grader gives diagn
 
 Repair earned less credit than diagnosis on both tasks. Task 03 still exceeded the 80% difficulty target. Both scores use the frozen mixed-device v3 rubric.
 
+## Original pulse tasks at High effort
+
+GPT-6.3 Astra submitted one response per simulation. These two tasks use the original grading protocol. Each score combines 40% diagnosis and 60% repair, computed before rounding.
+
+| Task | Diagnosis | Repair | Total |
+| --- | ---: | ---: | ---: |
+| Control pulses 01 | 0.00% | 37.09% | 22.26% |
+| Control pulses 02 | 100.00% | 44.61% | 66.76% |
+
+On Task 01 the model detected a change but missed one required diagnosis component, losing all diagnosis credit. On Task 02 it earned full diagnosis credit and less than half the available repair credit. The grader scores the submitted pulse separately from the diagnosis.
+
 ## Try a new set of windows in Harbor
 
 Run these commands from the repository root with uv and Docker available.
