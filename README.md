@@ -218,7 +218,7 @@ The second version scored **89.9%** for Astra and **89.8%** for Sol on disagreei
 
 ## Inference support
 
-[bf16.ai](https://bf16.ai) approved an inference credit grant for public benchmark cases. Activation is pending.
+[bf16.ai](https://bf16.ai) provided in-kind inference credits for public benchmark cases.
 
 ## Software and licensing
 
