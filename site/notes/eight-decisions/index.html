@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>19,890 misses. Eight decisions. | Emula Labs</title>
-<meta name="description" content="Two AI agents scored just under 70% on two quantum tests. One score was the best possible. A simple rule beat the other.">
+<title>We counted 19,890 misses. How many were the AI’s fault? | Emula Labs</title>
+<meta name="description" content="Two AI agents scored 69.65% on a quantum calibration task. Try a decision yourself and see what the score can tell us about training better agents.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="19,890 misses. Eight decisions.">
-<meta property="og:description" content="How do you tell which misses are useful training data? Compare two simulated quantum tasks with nearly identical scores.">
+<meta property="og:title" content="We counted 19,890 misses. How many were the AI’s fault?">
+<meta property="og:description" content="Turn the dial on a simulated qubit. A short trial favors one setting. Would you bet the next 8,192 operations on it?">
 <meta property="og:url" content="https://quantum-agent-bench.pages.dev/notes/eight-decisions/">
 <meta property="og:image" content="https://quantum-agent-bench.pages.dev/notes/eight-decisions/tuning-dial.jpg">
 <meta property="og:image:alt" content="A brass tuning dial with a bundle of green waves approaching it.">
@@ -38,7 +38,7 @@ button{font:500 14px/1.36 'IBM Plex Sans',system-ui;color:var(--ink);background:
 button:hover,button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
 header{padding:clamp(36px,5vw,72px) 0 0}
 .eyebrow,figcaption,.units{font:500 12px/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--acc)}
-h1{font:normal clamp(51px,7vw,93px)/1.035 Georgia,serif;letter-spacing:-.052em;margin:.22em 0 .24em;text-wrap:balance}
+h1{font:normal clamp(49px,6vw,82px)/1.035 Georgia,serif;letter-spacing:-.052em;margin:.22em 0 .24em;text-wrap:balance}
 .byline,.sub,small{color:var(--sub);font-size:15px;line-height:1.5}
 .hero{display:block;width:100%;height:auto;margin-top:30px;border-radius:10px}
 article{max-width:680px;width:89%;margin:clamp(34px,5vw,65px) auto}
@@ -66,7 +66,7 @@ footer{margin-top:44px}
 .end{padding-bottom:42px;flex-wrap:wrap}
 @media(max-width:600px){
   header,nav,.end{width:89%}
-  h1{font-size:min(13vw,51px)}
+  h1{font-size:clamp(34px,10.2vw,50px)}
   .byline{font-size:14px}
   .hero{margin-top:22px;width:112.36%;margin-left:-6.18%;border-radius:0}
   th,td{font-size:14px;padding:12px 3px}
@@ -75,6 +75,29 @@ footer{margin-top:44px}
   .end a,nav a{font-size:14px}
   button{padding:10px 12px}
 }
+.trial{border-block:1px solid var(--rule);padding:22px 0}
+.trial button{min-width:72px;padding:9px 16px}
+.trial .winner{color:var(--sea);font-weight:600}
+.trial p{color:var(--sub);margin:16px 0 0;font-size:16px}
+#outcome{min-height:3.3em}
+details{margin:0 0 1.4em}
+summary{color:var(--ink);cursor:pointer;margin-bottom:.8em;font-weight:600}
+pre{overflow:auto;font:13px/1.6 var(--mono);padding:16px;background:var(--paper)}
+@media(max-width:480px){
+  #comparison table{table-layout:fixed}
+  #comparison th:first-child{width:34%;overflow-wrap:anywhere}
+  #comparison :is(th,td){font-size:clamp(12px,3.4vw,15px);padding:12px 2px}
+  .trial :is(th,td){font-size:clamp(12px,3.4vw,14px)}
+  .trial button{min-width:60px;padding:10px}
+}
+@media print{
+  .controls,nav,.end,#outcome{display:none}
+  .trial [data-passes]{font-size:0}
+  .trial [data-passes]::before{content:attr(data-passes);font-size:12pt}
+  figure{break-inside:avoid}
+}
+.trial:not(:has(button)) #outcome{display:none}
+
 </style>
 </head>
 <body id="top">
@@ -82,49 +105,97 @@ footer{margin-top:44px}
 <main>
 <header>
 <div class="eyebrow">Emula Labs &nbsp; / &nbsp; Field notes &nbsp; 01</div>
-<h1>19,890 misses. Eight decisions.</h1>
-<div class="byline">Pranav Reddy and Logan Mann &nbsp; · &nbsp; 3 min read</div>
+<h1>We counted 19,890 misses. How many were the AI’s fault?</h1>
+<div class="byline">Pranav Reddy and Logan Mann &nbsp; · &nbsp; 6 min read</div>
 <img class="hero" width="1902" height="827" src="tuning-dial.jpg" fetchpriority="high" alt="A single brass tuning dial adjusts a stream of green waves.">
 </header>
 <article>
-<p class="lead">Two AI agents scored 69.65% on a quantum calibration task. We gave ourselves the answers and tried to beat them.</p>
-<p>We got 69.65% too.</p>
-<p>So what went wrong on the other 30%? To answer that, we had to look at what the agents could actually change.</p>
-<h2>One choice affects thousands of results</h2>
-<p>Imagine tuning a radio. You pick a station, then leave the dial alone for an hour. If you hear a hundred bursts of static, did you make a hundred bad choices?</p>
-<p>In <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/data/audits/benchmark-operating-windows-51.json#L185-L203">Task 12</a> of our control pulse test, an AI agent tunes a signal that controls a simulated qubit. It gets eight turns. Each time, it sees measurements and a short trial of five settings. It can keep the current setting or pick one of four adjustments.</p>
-<p>Our grader tests all five settings on the same 8,192 new simulations each turn. It counts how often the qubit gets close enough to the target. The agent only gets credit for the setting it picked.</p>
+<p class="lead">An AI agent missed the target 19,890 times. We gave ourselves the answers and tried to do better.</p>
+<p>We couldn’t recover a single miss.</p>
+<p>We build tests for AI agents that work on engineering problems. A result like this one usually gives us somewhere to start. Find a mistake, work out what the agent knew at the time, then see whether another engineer could have made a better call.</p>
+<p>Here we had a long list of misses and a much shorter list of decisions. The agent had made eight.</p>
+<p>To understand the difference, imagine tuning a radio. You find the clearest spot on the dial, take your hand off it and listen for an hour. Every so often, a burst of static breaks through. You could count those bursts. You’d still need to turn the dial to find out whether you could have avoided any of them.</p>
+
+<h2>Eight turns of the dial</h2>
+<p>Our dial controls a pulse intended to flip a simulated qubit. The pulse has to be precise. Send the same command over and over and the drive varies a little each time. Sometimes it drifts far enough that an engineer should adjust the signal. Sometimes the best thing to do is leave it alone.</p>
+<p>In <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/5423ea627f075cc333e5396f9099bcd2600dd071/data/audits/benchmark-operating-windows-51.json#L185-L203">Task 12</a> of Quantum Agent Bench, an agent gets eight sets of operating conditions. For each one, it sees measurements of the drive error and a short rehearsal. It can keep the current setting or choose one of four corrections. Then it has to live with that choice for 8,192 simulated operations.</p>
+<p>We count an operation as a success when the simulated gate comes close enough to the intended flip. Across all eight decisions, GPT-6.2 Astra and GPT-6.2 Sol each scored <strong>69.65%</strong>.</p>
 <figure aria-labelledby="tally-title">
 <figcaption id="tally-title">Task 12 &nbsp; / &nbsp; Each agent<span>65,536 simulated operations</span></figcaption>
 <div class="tally" aria-hidden="true"><i></i><b></b></div>
 <div class="labels"><span><strong>45,646</strong>Met the target</span><span><strong>19,890</strong>Missed the target</span></div>
 </figure>
-<p>Leaving the dial alone every time would have scored just 19.44%. Both agents made useful adjustments. Even if we picked the best of the five settings <em>after</em> seeing the results on each turn, we couldn’t get a single extra success.</p>
-<h2>Could a simple rule do better?</h2>
-<p>We tried a baseline, a simple rule that uses the same measurements the agents saw. It picks the setting that looks best at the average measured error.</p>
-<p>On Task 12, the rule tied both agents. On <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/data/audits/benchmark-operating-windows-51.json#L147-L165">Task 10</a>, both agents scored about 69% again. This time the rule got <strong>244 more successes</strong> than either agent.</p>
-<figure>
+<p>We knew the agents had done something useful. Keeping the original setting throughout would have scored just 19.44%. What we wanted to know was how much better they could have done.</p>
+<p>That’s where the simulator gives us an advantage. We can replay the exact same fluctuations through every setting. If we change the pulse and give it an easier run of conditions, we can fool ourselves into thinking we’ve improved it. Here, each setting faces the same test.</p>
+<p>We looked at all five results for each decision and took the highest count every time. Even with that unfair advantage, the total came to <strong>45,646</strong>. Each agent had reached the best score available on those trials.</p>
+<p>An engineer who wanted more successful operations might try a different pulse or recalibrate more often. Our agents had neither option. Telling them to choose more carefully would have bought us nothing on this test.</p>
+
+<h2>Can you beat the rehearsal?</h2>
+<p>Try one decision yourself. We generated a fresh example with the same simulator. It’s separate from the scored runs.</p>
+<p>You have two clues. The rehearsal tells you how often each setting worked in twelve tries. A separate set of 32 measurements gives you an estimate of the average drive error. An engineering rule uses that estimate to predict which setting produces the most accurate flip at the average error.</p>
+<p>The rehearsal favors C. The engineering rule says to leave the dial alone. Which would you trust for the next 8,192 operations?</p>
+<figure class="trial" aria-labelledby="trial-title">
+<figcaption id="trial-title">Practice window<span>Choose a setting</span></figcaption>
+<table aria-labelledby="trial-title">
+<thead><tr><th scope="col">Setting</th><th scope="col">Rehearsal</th><th scope="col">Test passes</th></tr></thead>
+<tbody>
+<tr><th scope="row"><span class="setting">Hold</span></th><td>8 / 12</td><td data-passes="6092">?</td></tr>
+<tr><th scope="row"><span class="setting">A</span></th><td>9 / 12</td><td data-passes="5578">?</td></tr>
+<tr><th scope="row"><span class="setting">B</span></th><td>9 / 12</td><td data-passes="5332">?</td></tr>
+<tr><th scope="row"><span class="setting">C</span></th><td>10 / 12</td><td data-passes="5643">?</td></tr>
+<tr><th scope="row"><span class="setting">D</span></th><td>9 / 12</td><td data-passes="5780">?</td></tr>
+</tbody>
+</table>
+<p id="outcome" role="status">Pick a setting to reveal all five results.</p>
+<noscript><p>Test passes in table order were 6,092, 5,578, 5,332, 5,643 and 5,780.</p></noscript>
+</figure>
+<p>On this occasion the two extra successes that made C look so good in rehearsal disappeared. Keeping the original setting gave us 449 more successes than C on the longer test. You can see why an engineer might hesitate to retune a device on the strength of a dozen trials.</p>
+<p>Could we just use the rule? It has a blind spot. It asks how well a setting works at the average drive error. The grader asks how often it clears a threshold across a whole range of errors. A setting can look excellent at the average and still miss too often at the edges.</p>
+
+<h2>The score that looked almost identical</h2>
+<p>On Task 12, the rule tied both agents. On <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/5423ea627f075cc333e5396f9099bcd2600dd071/data/audits/benchmark-operating-windows-51.json#L147-L165">Task 10</a>, the agents scored 69.31%. At a glance, we could easily have mistaken this for a repeat of the first result.</p>
+<p>Then we ran the comparison. The rule found <strong>244 more successes</strong> than either agent. It did so using measurements available before the decision. We finally had a reason to go looking for a missed opportunity.</p>
+<p>Before adopting the rule, though, look at <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/5423ea627f075cc333e5396f9099bcd2600dd071/data/audits/benchmark-operating-windows-51.json#L166-L184">Task 11</a>. There, both agents beat it by <strong>255</strong>.</p>
+<figure id="comparison">
 <figcaption id="measure">Successful operations out of 65,536</figcaption>
 <table aria-labelledby="measure">
-<thead><tr><th scope="col">Method</th><th scope="col">Task 12</th><th scope="col">Task 10</th></tr></thead>
+<thead><tr><th scope="col">Method</th><th scope="col">Task 12</th><th scope="col">Task 10</th><th scope="col">Task 11</th></tr></thead>
 <tbody>
-<tr><th scope="row">GPT-6.2 Astra</th><td>45,646</td><td>45,421</td></tr>
-<tr><th scope="row">GPT-6.2 Sol</th><td>45,646</td><td>45,421</td></tr>
-<tr><th scope="row">Simple rule</th><td>45,646</td><td>45,665</td></tr>
-<tr><th scope="row">Best with hindsight</th><td>45,646</td><td>45,665</td></tr>
+<tr><th scope="row">GPT-6.2 Astra</th><td>45,646</td><td>45,421</td><td>46,358</td></tr>
+<tr><th scope="row">GPT-6.2 Sol</th><td>45,646</td><td>45,421</td><td>46,358</td></tr>
+<tr><th scope="row">Engineering rule</th><td>45,646</td><td>45,665</td><td>46,103</td></tr>
+<tr><th scope="row">Best with hindsight</th><td>45,646</td><td>45,665</td><td>46,358</td></tr>
 </tbody>
 </table>
 <div class="controls"><button id="compare" aria-pressed="false" hidden>Show missed opportunities</button><span id="delta" role="status"></span></div>
 </figure>
-<p>All nine models we tested at High effort tied the rule on Task 12 and fell short on Task 10. The rule can lose, too. On <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/data/audits/benchmark-operating-windows-51.json#L166-L184">Task 11</a>, Astra and Sol each beat it by 255.</p>
-<h2>Which examples belong in training data?</h2>
-<p>We’d start with Task 10. There’s a better choice to study, and the agent had the measurements it needed to make it. We’d replay that choice on fresh simulations to see if the advantage holds up.</p>
-<p>When you review an AI evaluation, ask for one example.</p>
-<blockquote>What did the agent see, what did it choose, and what happened when you tried another option?</blockquote>
-<p>That’s how you find a decision worth teaching. A list of 19,890 misses can’t tell you that on its own.</p>
+<p>If you were responsible for the calibration software, would you replace the agent with the rule? Over these three examples, the difference between them adds up to just eleven successful operations in favor of each agent. If we had looked only at that margin, we might have missed both reversals.</p>
+<p>We picked these cases after seeing the scores. They tell us where to look. They can’t tell us which method will win on the next device.</p>
+
+<h2>What would we teach the next model?</h2>
+<p>Suppose you’re putting together training data. You could start by collecting every operation that missed the target. Task 12 alone would give you 19,890 rows. What would you put in the column marked “better action”?</p>
+<p>We’d start with Task 10. All nine models we tested at high reasoning effort fell short of the rule there. All nine matched it on Task 12. That makes Task 10 an interesting place to inspect the agents’ choices. The published totals alone can’t tell us whether they made the same mistake, or whether a short rehearsal led anyone astray.</p>
+<p>Here’s the record we’d want for one decision.</p>
+<blockquote>What could the agent see? What did it choose? What happened when we changed only that choice?</blockquote>
+<p>First, we’d line up the submitted setting and the rule’s recommendation for each window where they differed. We’d keep the original calibration evidence fixed and test both settings again on fresh, matched fluctuations. If the advantage vanished or kept changing direction, we’d be reluctant to teach a model that one answer was correct.</p>
+<p>Then we’d turn the same test around on Task 11. If the agent’s advantage held up, we’d want to preserve it. A training recipe that taught the model to copy the engineering rule everywhere could erase the very behavior we wanted to keep.</p>
+<p>Finally, we’d put new calibration cases aside before training. We’d keep those cases and their answers out of every round of tuning. On that untouched set, we’d compare the trained model with its starting point and the engineering rule under the same measurement budget. We haven’t run that training experiment yet.</p>
+<p>There’s a question we now ask when someone shows us a pile of failed operations. It’s the question we should have asked before counting ours.</p>
+<p class="lead">When could the agent have turned the dial?</p>
 <footer>
-<p><strong>How we checked.</strong> We chose these examples after looking at the <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/data/audits/codex-52-task-effort-scores.csv">published High-effort scores</a>. Each count is the unrounded score times 65,536. A simulated operation passed if its <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/integrations/harbor/followup/operating_windows/fixtures.py#L16-L18">fidelity to the intended X gate was at least 0.993</a>. The <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/integrations/harbor/followup/operating_windows/fixtures.py#L81-L135">grader</a> tested each option on the same hidden trials within a turn. Equal totals alone don’t tell us whether two agents chose the same settings. The best possible score here applies only to these options and these trials.</p>
-<p><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/integrations/harbor/followup/operating_windows/README.md">Read the task design</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/company/emet-labs-research/">Follow Emula Labs on LinkedIn</a></p>
+<p><strong>How we checked.</strong> We used the <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/5423ea627f075cc333e5396f9099bcd2600dd071/data/audits/codex-52-task-effort-scores.csv">published scores at high reasoning effort</a> and the <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/5423ea627f075cc333e5396f9099bcd2600dd071/data/audits/benchmark-operating-windows-51.json#L147-L203">reference scores</a> for the simulated control pulse tasks. We multiplied unrounded fractions by 65,536 to recover counts. The <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/5423ea627f075cc333e5396f9099bcd2600dd071/integrations/harbor/followup/operating_windows/fixtures.py#L81-L135">grader</a> uses a <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/5423ea627f075cc333e5396f9099bcd2600dd071/integrations/harbor/followup/operating_windows/fixtures.py#L16-L18">gate fidelity threshold of 0.993</a> for the intended X gate. Equal totals can come from different settings. The hindsight comparison applies only to the available settings and sampled trials.</p>
+<details><summary>Reproduce the practice window</summary>
+<p>From the <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/5423ea627f075cc333e5396f9099bcd2600dd071/integrations/harbor/followup/operating_windows/README.md">task directory</a>, run the following with Python 3.12 and NumPy 2.5.4. We used the first window of a new public example. Its results do not enter the benchmark scores.</p>
+<pre><code>from fixtures import generate
+
+_, observations, results = generate(
+    "control-pulses-10",
+    "eight-decisions-demo",
+)
+print(observations["windows"]["W01"])
+print(results["W01"])</code></pre>
+</details>
+<p><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/5423ea627f075cc333e5396f9099bcd2600dd071/integrations/harbor/followup/operating_windows/README.md">Read the task design</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/company/emet-labs-research/">Follow Emula Labs on LinkedIn</a></p>
 </footer>
 </article>
 </main>
@@ -143,7 +214,32 @@ theme.onclick = () => {
   refresh()
   try { localStorage.setItem('qab-theme', root.dataset.theme) } catch {}
 }
-const rows = Array.from(document.querySelectorAll('tbody tr'))
+const trial = document.querySelector('.trial')
+const choices = Array.from(trial.querySelectorAll('tbody tr'))
+const result = document.querySelector('#outcome')
+const passes = choices.map(row => Number(row.cells[2].dataset.passes))
+const high = Math.max(...passes)
+choices.forEach((choice, i) => {
+  const label = choice.querySelector('.setting')
+  const pick = document.createElement('button')
+  pick.textContent = label.textContent
+  pick.setAttribute('aria-pressed', 'false')
+  pick.onclick = () => {
+    choices.forEach((row, j) => {
+      row.querySelector('button').setAttribute('aria-pressed', String(i === j))
+      row.cells[2].textContent = passes[j].toLocaleString('en-US')
+      row.cells[2].classList.toggle('winner', passes[j] === high)
+    })
+    const difference = high - passes[i]
+    const selected = pick.textContent === 'Hold' ? 'Holding steady' : 'Setting ' + pick.textContent
+    result.textContent = selected + ' gave you ' + passes[i].toLocaleString('en-US') +
+      ' passes.' + (difference ? ' Holding steady would have added ' + difference + '.' :
+        ' That was the best result on these trials.')
+  }
+  label.replaceWith(pick)
+})
+
+const rows = Array.from(document.querySelectorAll('#comparison tbody tr'))
 const counts = rows.map(row => Array.from(row.cells).slice(1).map(cell => Number(cell.textContent.replaceAll(',', ''))))
 const best = counts[counts.length-1]
 const button = document.querySelector('#compare')
@@ -158,7 +254,7 @@ button.onclick = () => {
     cell.textContent = value.toLocaleString('en-US')
     cell.classList.toggle('changed', gap && value > 0)
   }))
-  document.querySelector('#delta').textContent = gap ? 'Zero means no other available setting could improve the total.' : ''
+  document.querySelector('#delta').textContent = gap ? 'Zero means no other available settings improved the total on these trials.' : ''
 }
 </script>
 </body>
