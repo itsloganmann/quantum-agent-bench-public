@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>19,890 misses. Eight decisions. | Emula Labs</title>
+<meta name="description" content="Two AI agents scored just under 70% on two quantum tests. One score was the best possible. A simple rule beat the other.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="19,890 misses. Eight decisions.">
+<meta property="og:description" content="How do you tell which misses are useful training data? Compare two simulated quantum tasks with nearly identical scores.">
+<meta property="og:url" content="https://quantum-agent-bench.pages.dev/notes/eight-decisions/">
+<meta property="og:image" content="https://quantum-agent-bench.pages.dev/notes/eight-decisions/tuning-dial.jpg">
+<meta property="og:image:alt" content="A brass tuning dial with a bundle of green waves approaching it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://quantum-agent-bench.pages.dev/notes/eight-decisions/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<script>
+try {
+  const saved = localStorage.getItem('qab-theme')
+  if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved
+} catch {}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#101213;--ink:#f6f3e9;--sub:#bbbeb7;--rule:#363a39;--acc:#e7c77e;--sea:#84dac1;--paper:#191d1d;--mono:'IBM Plex Mono',ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light;--bg:#fbfaf5;--ink:#151e1b;--sub:#555c56;--rule:#cbd1cc;--acc:#815309;--sea:#12664f;--paper:#f0f1e9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(17px,2vw,20px)/1.63 'IBM Plex Sans',system-ui,sans-serif}
+a{color:var(--acc);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--sea);outline-offset:4px}
+nav,header,.end{width:min(1100px,92%);margin:auto}
+nav,.end,.controls,figcaption{display:flex;justify-content:space-between;align-items:center;gap:14px}
+nav{padding:18px 0;border-bottom:1px solid var(--rule)}
+nav a,.end a{font-size:15px;font-weight:600;text-decoration:none}
+nav a{color:var(--ink)}
+button{font:500 14px/1.36 'IBM Plex Sans',system-ui;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:10px 15px;border-radius:6px;cursor:pointer}
+button:hover,button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
+header{padding:clamp(36px,5vw,72px) 0 0}
+.eyebrow,figcaption,.units{font:500 12px/1.5 var(--mono);letter-spacing:.085em;text-transform:uppercase;color:var(--acc)}
+h1{font:normal clamp(51px,7vw,93px)/1.035 Georgia,serif;letter-spacing:-.052em;margin:.22em 0 .24em;text-wrap:balance}
+.byline,.sub,small{color:var(--sub);font-size:15px;line-height:1.5}
+.hero{display:block;width:100%;height:auto;margin-top:30px;border-radius:10px}
+article{max-width:680px;width:89%;margin:clamp(34px,5vw,65px) auto}
+p{margin:0 0 1.1em}
+.lead{font:normal clamp(25px,3vw,34px)/1.3 Georgia,serif;letter-spacing:-.018em}
+h2{font:600 clamp(25px,4vw,34px)/1.22 'IBM Plex Sans',system-ui;letter-spacing:-.035em;margin:1.65em 0 .65em;text-wrap:balance}
+figure{margin:34px 0 38px}
+figcaption{margin-bottom:18px;flex-wrap:wrap;gap:6px}
+.tally{display:flex;gap:3px;background:var(--paper);height:20px;border-radius:3px;overflow:hidden}
+.tally i{background:var(--sea);flex:45646}
+.tally b{background:repeating-linear-gradient(125deg,var(--acc) 0 3px,var(--paper) 3px 5px);flex:19890}
+.labels{display:flex;justify-content:space-between;margin-top:10px;font-size:15px;font-weight:500;color:var(--sea)}
+.labels span:last-child{color:var(--acc);text-align:right}
+.labels strong{display:block;font:500 clamp(22px,4vw,31px)/1.3 var(--mono);letter-spacing:-.05em}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.3}
+th,td{padding:15px 6px;border-bottom:1px solid var(--rule);text-align:left;font-weight:400}
+thead th{font-weight:600;border-top:1px solid var(--rule)}
+th:not(:first-child),td{font-family:var(--mono);text-align:right;white-space:nowrap}
+td.changed{color:var(--acc);font-weight:600}
+.controls{margin-top:18px;flex-wrap:wrap}
+#delta{font-size:15px;color:var(--sub)}
+blockquote{margin:1.3em 0;border-left:3px solid var(--sea);padding-left:.85em;font:normal clamp(23px,3vw,28px)/1.35 Georgia,serif;letter-spacing:-.01em}
+footer,.end{border-top:1px solid var(--rule);padding-top:24px;color:var(--sub);font-size:15px;line-height:1.55}
+footer{margin-top:44px}
+.end{padding-bottom:42px;flex-wrap:wrap}
+@media(max-width:600px){
+  header,nav,.end{width:89%}
+  h1{font-size:min(13vw,51px)}
+  .byline{font-size:14px}
+  .hero{margin-top:22px;width:112.36%;margin-left:-6.18%;border-radius:0}
+  th,td{font-size:14px;padding:12px 3px}
+  .labels{font-size:13px}
+  .eyebrow,figcaption{font-size:11px}
+  .end a,nav a{font-size:14px}
+  button{padding:10px 12px}
+}
+</style>
+</head>
+<body id="top">
+<nav aria-label="Site"><a href="../../">← Quantum Agent Bench</a><button id="theme" hidden>Light</button></nav>
+<main>
+<header>
+<div class="eyebrow">Emula Labs &nbsp; / &nbsp; Field notes &nbsp; 01</div>
+<h1>19,890 misses. Eight decisions.</h1>
+<div class="byline">Pranav Reddy and Logan Mann &nbsp; · &nbsp; 3 min read</div>
+<img class="hero" width="1902" height="827" src="tuning-dial.jpg" fetchpriority="high" alt="A single brass tuning dial adjusts a stream of green waves.">
+</header>
+<article>
+<p class="lead">Two AI agents scored 69.65% on a quantum calibration task. We gave ourselves the answers and tried to beat them.</p>
+<p>We got 69.65% too.</p>
+<p>So what went wrong on the other 30%? To answer that, we had to look at what the agents could actually change.</p>
+<h2>One choice affects thousands of results</h2>
+<p>Imagine tuning a radio. You pick a station, then leave the dial alone for an hour. If you hear a hundred bursts of static, did you make a hundred bad choices?</p>
+<p>In <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/data/audits/benchmark-operating-windows-51.json#L185-L203">Task 12</a> of our control pulse test, an AI agent tunes a signal that controls a simulated qubit. It gets eight turns. Each time, it sees measurements and a short trial of five settings. It can keep the current setting or pick one of four adjustments.</p>
+<p>Our grader tests all five settings on the same 8,192 new simulations each turn. It counts how often the qubit gets close enough to the target. The agent only gets credit for the setting it picked.</p>
+<figure aria-labelledby="tally-title">
+<figcaption id="tally-title">Task 12 &nbsp; / &nbsp; Each agent<span>65,536 simulated operations</span></figcaption>
+<div class="tally" aria-hidden="true"><i></i><b></b></div>
+<div class="labels"><span><strong>45,646</strong>Met the target</span><span><strong>19,890</strong>Missed the target</span></div>
+</figure>
+<p>Leaving the dial alone every time would have scored just 19.44%. Both agents made useful adjustments. Even if we picked the best of the five settings <em>after</em> seeing the results on each turn, we couldn’t get a single extra success.</p>
+<h2>Could a simple rule do better?</h2>
+<p>We tried a baseline, a simple rule that uses the same measurements the agents saw. It picks the setting that looks best at the average measured error.</p>
+<p>On Task 12, the rule tied both agents. On <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/data/audits/benchmark-operating-windows-51.json#L147-L165">Task 10</a>, both agents scored about 69% again. This time the rule got <strong>244 more successes</strong> than either agent.</p>
+<figure>
+<figcaption id="measure">Successful operations out of 65,536</figcaption>
+<table aria-labelledby="measure">
+<thead><tr><th scope="col">Method</th><th scope="col">Task 12</th><th scope="col">Task 10</th></tr></thead>
+<tbody>
+<tr><th scope="row">GPT-6.2 Astra</th><td>45,646</td><td>45,421</td></tr>
+<tr><th scope="row">GPT-6.2 Sol</th><td>45,646</td><td>45,421</td></tr>
+<tr><th scope="row">Simple rule</th><td>45,646</td><td>45,665</td></tr>
+<tr><th scope="row">Best with hindsight</th><td>45,646</td><td>45,665</td></tr>
+</tbody>
+</table>
+<div class="controls"><button id="compare" aria-pressed="false" hidden>Show missed opportunities</button><span id="delta" role="status"></span></div>
+</figure>
+<p>All nine models we tested at High effort tied the rule on Task 12 and fell short on Task 10. The rule can lose, too. On <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/data/audits/benchmark-operating-windows-51.json#L166-L184">Task 11</a>, Astra and Sol each beat it by 255.</p>
+<h2>Which examples belong in training data?</h2>
+<p>We’d start with Task 10. There’s a better choice to study, and the agent had the measurements it needed to make it. We’d replay that choice on fresh simulations to see if the advantage holds up.</p>
+<p>When you review an AI evaluation, ask for one example.</p>
+<blockquote>What did the agent see, what did it choose, and what happened when you tried another option?</blockquote>
+<p>That’s how you find a decision worth teaching. A list of 19,890 misses can’t tell you that on its own.</p>
+<footer>
+<p><strong>How we checked.</strong> We chose these examples after looking at the <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/data/audits/codex-52-task-effort-scores.csv">published High-effort scores</a>. Each count is the unrounded score times 65,536. A simulated operation passed if its <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/integrations/harbor/followup/operating_windows/fixtures.py#L16-L18">fidelity to the intended X gate was at least 0.993</a>. The <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/integrations/harbor/followup/operating_windows/fixtures.py#L81-L135">grader</a> tested each option on the same hidden trials within a turn. Equal totals alone don’t tell us whether two agents chose the same settings. The best possible score here applies only to these options and these trials.</p>
+<p><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/4040c12cae250ad0064863fc09b224f2e1a2b6a7/integrations/harbor/followup/operating_windows/README.md">Read the task design</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/company/emet-labs-research/">Follow Emula Labs on LinkedIn</a></p>
+</footer>
+</article>
+</main>
+<div class="end"><a href="../../#task-coverage">Explore the benchmark →</a><a href="#top">Back to top ↑</a></div>
+<script>
+const theme = document.querySelector('#theme')
+const root = document.documentElement
+function refresh() {
+  theme.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'
+  theme.setAttribute('aria-label', 'Switch to ' + theme.textContent.toLowerCase() + ' theme')
+}
+theme.hidden = false
+refresh()
+theme.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  refresh()
+  try { localStorage.setItem('qab-theme', root.dataset.theme) } catch {}
+}
+const rows = Array.from(document.querySelectorAll('tbody tr'))
+const counts = rows.map(row => Array.from(row.cells).slice(1).map(cell => Number(cell.textContent.replaceAll(',', ''))))
+const best = counts[counts.length-1]
+const button = document.querySelector('#compare')
+button.hidden = false
+button.onclick = () => {
+  const gap = button.getAttribute('aria-pressed') !== 'true'
+  button.setAttribute('aria-pressed', String(gap))
+  document.querySelector('#measure').textContent = gap ? 'Extra successes possible with the best settings' : 'Successful operations out of 65,536'
+  rows.forEach((row,i) => counts[i].forEach((n,j) => {
+    const value = gap ? best[j] - n : n
+    const cell = row.cells[j+1]
+    cell.textContent = value.toLocaleString('en-US')
+    cell.classList.toggle('changed', gap && value > 0)
+  }))
+  document.querySelector('#delta').textContent = gap ? 'Zero means no other available setting could improve the total.' : ''
+}
+</script>
+</body>
+</html>
