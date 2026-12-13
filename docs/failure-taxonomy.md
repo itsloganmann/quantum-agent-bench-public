@@ -42,6 +42,8 @@ The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) contains the hie
 
 The [public report](failure-analysis/index.html) shows the scoring and review labels alongside two worked examples.
 
+## Supplementary executable decoder audit
+
 <details>
 <summary>Case records by task and reasoning effort</summary>
 
