@@ -228,6 +228,50 @@ We used the [299 QEC grades in this snapshot](https://github.com/itsloganmann/qu
 
 </details>
 
+## How large were the improvements?
+
+On every simulated fault task, at least one submission prevented **30 or more errors in 300,000 shots** compared with the strongest archived non-oracle reference. At 300 fewer errors, only Tasks 04, 05, 07 and 08 qualified. These counts use the same submissions at both cutoffs.
+
+The size of the gain depends on the denominator. On Task 02, an unchanged control, the best qualifying submission prevented 25 of the reference's 63 errors (39.7%). On Task 10, it prevented 54 of 1,474 (3.7%). Task 10 had the larger gain per shot and the smaller reduction relative to the reference. It was the only task without a qualifying reduction of at least 5%.
+
+| Minimum net reduction | All tasks, ≥1 ID | All tasks, ≥2 IDs | Fault tasks, ≥1 ID | Fault tasks, ≥2 IDs |
+| --- | ---: | ---: | ---: | ---: |
+| 1 error | 15 | 15 | 12 | 12 |
+| 30 errors (1 per 10,000 shots) | 13 | 10 | 12 | 9 |
+| 300 errors (1 per 1,000 shots) | 4 | 4 | 4 | 4 |
+| 1% of reference errors | 15 | 15 | 12 | 12 |
+| 5% of reference errors | 14 | 10 | 11 | 7 |
+| 10% of reference errors | 12 | 9 | 9 | 6 |
+
+Each cell counts tasks on which at least one or at least two distinct model IDs met the cutoff. The first three tasks are unchanged controls. We used the [300 verified QEC grades](https://github.com/itsloganmann/quantum-agent-bench-public/blob/f203e6190feae435724299a9f804b9f70429913e/data/audits/codex-52-task-effort-scores.csv). Of these, 163 passed all five checks with an exact diagnosis and complete tool records within budget. Of those, 105 beat the reference. The one additional grade since the [model exclusion analysis](#does-one-model-account-for-the-improvements) failed both repair checks, leaving the qualifying gains unchanged.
+
+<details>
+<summary>Recalculate the cutoffs from the error counts</summary>
+
+Each model ID contributes its largest qualifying net reduction across efforts on a task. The two gain columns give the largest and second largest of those values from distinct IDs. See the [per-model counts](#does-one-model-account-for-the-improvements) and the [reference error counts](../data/audits/qec-headroom-by-condition-c5b0cf3.csv). Compare either column directly with the count cutoff, or divide it by the reference errors for a relative reduction. Include equality. All comparisons on a task use the same 300,000 simulated shots.
+
+| Task | Reference errors | Largest gain | Second model's gain |
+| --- | ---: | ---: | ---: |
+| 01 | 734 | 164 | 160 |
+| 02 | 63 | 25 | 21 |
+| 03 | 52 | 22 | 16 |
+| 04 | 3,631 | 705 | 386 |
+| 05 | 2,143 | 453 | 439 |
+| 06 | 1,717 | 163 | 52 |
+| 07 | 9,394 | 2,729 | 2,629 |
+| 08 | 2,092 | 847 | 846 |
+| 09 | 3,394 | 211 | 188 |
+| 10 | 1,474 | 54 | 49 |
+| 11 | 366 | 113 | 53 |
+| 12 | 361 | 138 | 8 |
+| 13 | 1,313 | 138 | 137 |
+| 14 | 298 | 84 | 9 |
+| 15 | 309 | 46 | 4 |
+
+</details>
+
+These illustrative cutoffs describe the archived sample. We chose them after seeing earlier results. Effort coverage varies, models can share ancestry and the same shots were used to select the reference and the best submission. A cutoff alone cannot establish statistical significance, a deployment benefit or performance on fresh shots.
+
 ## What if every task gets the same six attempts?
 
 With six submissions per task, 12 of 15 tasks had a qualifying improvement. On five tasks, both models qualified at a common effort level. We counted one submission from each of GPT-6.2 Astra and Sol at Low, High and Ultra on every task.
