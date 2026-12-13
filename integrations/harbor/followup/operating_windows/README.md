@@ -79,6 +79,31 @@ The submitted choices improved on the unchanged setting in 119 windows, tied in 
 
 These are fixed simulator windows and a bounded set of options. Each task has eight equally weighted windows and one rollout. The comparison applies to the scores on these fixed simulated windows.
 
+## Medium and High on the same windows
+
+Across 6 simulated pulse tasks, GPT-6.3 Astra chose the same setting at Medium and High in 48 of 48 windows. Both scored 69.08%.
+
+For each listed task we compared one GPT-6.3 Astra submission at each effort on the same eight simulated windows. Both chose among the same five options per window. The comparison covers the six pulse tasks with both grades. Task 07 has a High grade only. We replayed the original grader on the archived choices. Counts refer to successful operations or correct state assignments. The match column counts identical choices, even when several options earn similar scores.
+
+### Control pulses at two efforts
+
+Each task covers 65,536 simulated operations. The fixed rule uses the measured mean drive.
+
+| Task | Medium correct | Medium score | High correct | Matches | Fixed rule | Best in hindsight |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Control pulses 04 | 45,492 | 69.42% | 45,492 | 8/8 | 45,492 | 45,578 |
+| Control pulses 05 | 44,824 | 68.40% | 44,824 | 8/8 | 44,824 | 45,360 |
+| Control pulses 10 | 45,421 | 69.31% | 45,421 | 8/8 | 45,665 | 45,665 |
+| Control pulses 11 | 46,103 | 70.35% | 46,103 | 8/8 | 46,103 | 46,358 |
+| Control pulses 12 | 45,646 | 69.65% | 45,646 | 8/8 | 45,646 | 45,646 |
+| Control pulses 13 | 44,146 | 67.36% | 44,146 | 8/8 | 44,146 | 44,180 |
+
+Medium matched the fixed rule in 47 of 48 windows. The one different choice cost 244 successful operations on these draws. Choosing the best option after seeing the test outcomes would have added 1,155 correct operations across these tasks.
+
+The hindsight column sums the best observed count in each window. It uses information unavailable at decision time. For example, the rule recovered 244 operations on Task 10, yet both efforts and the rule left 536 successes available on Task 05. The gap isolates losses that a different selection could have avoided on these draws. It cannot tell us which alternative would win on a fresh draw. We average scores equally across tasks within each environment. Shared decisions do not identify the reasoning behind them. A single submission at each effort cannot establish a typical effect of reasoning effort.
+
+[Full score matrix](../../../../data/audits/codex-52-task-effort-scores.csv)
+
 ## Matched reasoning efforts
 
 GPT-6.2 Astra and Sol each completed 18 new medium-effort rollouts on the same task versions and inputs used at high effort. All 36 new grades replayed with the same scorer. Each task has equal weight.
