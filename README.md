@@ -8,13 +8,14 @@ Executable graders check submissions on held-out cases.
 
 ## Tasks
 
+The current catalog has 49 task versions. We retired [three probes](integrations/harbor/followup/band/) that allowed shortcuts.
+
 | Task family | Count | Decision |
 | --- | ---: | --- |
 | [Control pulses](integrations/harbor/followup/operating_windows/) | 15 | Which pulse adjustment restores gate fidelity? |
 | [Error correction](docs/qec-baseline-calibration.md) | 15 | Which decoder reduces logical errors on new measurements? |
 | [Readout](envs/readout_drift/TASK.md) | 15 | How should the agent classify qubit states after drift? |
-| [Calibration and decoder probes](integrations/harbor/followup/band/) | 4 | Can the agent recover from missing data or retune under a budget? |
-| [Post-quantum migration](integrations/harbor/followup/band/tasks/pqc-migration-v5/instruction.md) | 1 | How should a team migrate its cryptography? |
+| [Calibration and decoder probes](integrations/harbor/followup/band/) | 2 | Can the agent recover missing detector events or retune a pulse? |
 | [European call pricing](docs/quant-finance-pilot.md) | 1 | How accurately does a simulated circuit price an option? |
 | [Hardware readout](docs/garnet-replay.md) | 1 | Which state was prepared on IQM Garnet? |
 
@@ -25,7 +26,7 @@ Even with hindsight, no available choice improved that result.
 On [task 10](docs/eight-decisions.md#task-10), a fixed engineering rule recovered 244 more operations than either agent.
 The comparison tells us which misses a better decision could prevent.
 
-## Current calibration
+## Historical calibration
 
 The [score matrix](data/audits/codex-52-task-effort-scores.csv) covers 52 task versions and nine models.
 It contains 1,652 verified grades, 1,028 settings without a grade and 24 unscored attempts.

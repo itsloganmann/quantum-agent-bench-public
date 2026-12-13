@@ -1,4 +1,4 @@
-"""Prototype independent engineering cases for the five revised showcase tasks."""
+"""Generate independent cases for the retained calibration probes."""
 
 from __future__ import annotations
 
@@ -10,14 +10,6 @@ import math
 import numpy as np
 import stim
 
-TASKS = (
-    "pulse-budget-v4",
-    "detector-transfer-v4",
-    "readout-window-v3",
-    "pulse-retune-v4",
-    "pqc-migration-v5",
-)
-ARMS = ("a", "b", "c")
 PULSES = {
     "hold": (0.0, 0.0),
     "up": (0.15, 0),
@@ -26,7 +18,6 @@ PULSES = {
     "right": (0, -0.15),
 }
 REPETITIONS = 4096
-CALIBRATION_RUNS = 64
 PATTERNS = tuple("".join(map(str, row)) for row in itertools.product((0, 1), repeat=3))
 CASES = 16
 
@@ -38,35 +29,6 @@ def rng(seed, suffix):
 
 def rate(samples):
     return np.count_nonzero(samples) / len(samples)
-
-
-def pulse_budget(data, verify):
-    visible, held_out = {}, {}
-    for i in range(1, CASES + 1):
-        ranking = data.permutation(3)
-        time_cost = (94.5, 96.5, 86.5)
-        fidelity = (0.931, 0.906, 0.865)
-        modes = {}
-        for arm, choice in zip(ARMS, ranking, strict=True):
-            delay_ms = time_cost[choice]
-            success = fidelity[choice]
-
-            def trials(gen, n, delay_ms=delay_ms, success=success):
-                latency = gen.normal(delay_ms, 12, n)
-                passing = gen.binomial(64, success, n)
-                return (latency <= 100) & (passing >= 55)
-
-            probes = trials(data, CALIBRATION_RUNS)
-            modes[arm] = {
-                "mean_ms": delay_ms,
-                "ideal_fidelity": success,
-                "joint_probe_successes": int(np.count_nonzero(probes)),
-                "probe_trials": CALIBRATION_RUNS,
-            }
-            gains = rate(trials(verify, REPETITIONS))
-            held_out.setdefault(f"B{i:02}", {})[arm] = gains
-        visible[f"B{i:02}"] = modes
-    return visible, held_out
 
 
 def detector_transfer(data, verify):
@@ -112,31 +74,6 @@ def detector_transfer(data, verify):
     return visible, held_out
 
 
-def readout_window(data, verify):
-    visible, held_out = {}, {}
-    for i in range(1, CASES + 1):
-        midpoint = float(data.uniform(-0.75, 0.75))
-        offset = float(data.choice([-1, 1])) * 0.32
-        spread = float(data.uniform(0.9, 1.1))
-        probes = data.normal(
-            [midpoint - 0.45 * spread, midpoint + 0.45 * spread], spread, (CALIBRATION_RUNS, 2)
-        )
-        options = dict(zip(ARMS, sorted((0.0, midpoint + offset, midpoint - offset)), strict=True))
-        labels = verify.normal(
-            [midpoint - 0.45 * spread, midpoint + 0.45 * spread], spread, (REPETITIONS, 2)
-        )
-        visible[f"R{i:02}"] = {
-            "calibration_means": list(np.round(probes.mean(axis=0), 4)),
-            "pooled_noise": round(spread, 4),
-            "thresholds": {key: round(v, 4) for key, v in options.items()},
-        }
-        held_out[f"R{i:02}"] = {
-            arm: (rate(labels[:, 0] < t) + rate(labels[:, 1] >= t)) / 2
-            for arm, t in visible[f"R{i:02}"]["thresholds"].items()
-        }
-    return visible, held_out
-
-
 def pulse_retune(data, verify):
     visible, held_out = {}, {}
     for i in range(1, CASES + 1):
@@ -161,43 +98,19 @@ def pulse_retune(data, verify):
     return visible, held_out
 
 
-def migration(data, verify):
-    visible, held_out = {}, {}
-    for i in range(1, CASES + 1):
-        role = "transport" if i % 2 else "artifact"
-        standard = "203" if role == "transport" else "204"
-        preferred, backup, decoy = data.permutation(ARMS)
-        probabilities = {preferred: 0.667, backup: 0.46, decoy: 0.83}
-        standards = {
-            preferred: standard,
-            backup: standard,
-            decoy: "204" if role == "transport" else "203",
-        }
-        n = 40
-        window = {}
-        result = {}
-        for arm, p in probabilities.items():
-            # Simulated operational readiness, not a claim about a cryptographic algorithm.
-            outcome = data.binomial(n, p)
-            window[str(arm)] = {
-                "declared_standard": standards[arm],
-                "same_version_pair": bool(arm != decoy or i % 3 == 0),
-                "ready_rehearsals": int(outcome),
-                "total_rehearsals": n,
-            }
-            result[str(arm)] = (
-                float(verify.binomial(REPETITIONS, p) / REPETITIONS) if arm != decoy else 0
-            )
-        visible[f"P{i:02}"] = {"service_role": role, "schedules": window}
-        held_out[f"P{i:02}"] = result
-    return visible, held_out
+CONSTRUCTORS = {
+    "detector-transfer-v4": detector_transfer,
+    "pulse-retune-v4": pulse_retune,
+}
+TASKS = tuple(CONSTRUCTORS)
 
 
 def generate(task, seed):
-    index = TASKS.index(task)
-    construct = (pulse_budget, detector_transfer, readout_window, pulse_retune, migration)[index]
+    if task not in CONSTRUCTORS:
+        raise ValueError(f"Unknown probe: {task}")
+    construct = CONSTRUCTORS[task]
     visible, private = construct(rng(seed, task + "/calibration"), rng(seed, task + "/grading"))
-    if index != 1:
+    if construct is pulse_retune:
         weight = 1 / len(private)
         private = {key: {"rewards": score, "weight": weight} for key, score in private.items()}
     if any(

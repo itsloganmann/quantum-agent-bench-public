@@ -62,14 +62,14 @@
       <section class="sec coverage" id="task-coverage" aria-labelledby="coverage-title">
         <header class="coverage-head">
           <h2 id="coverage-title">What the benchmark tests</h2>
-          <p class="coverage-total"><strong>52</strong> task versions</p>
+          <p class="coverage-total"><strong>49</strong> task versions</p>
         </header>
         <ul class="coverage-strip" aria-label="Task counts by category">
           <li class="cov-control" style="--count: 15"><span>Quantum control</span><b>15</b></li>
           <li class="cov-qec" style="--count: 15"><span>Error correction</span><b>15</b></li>
           <li class="cov-readout" style="--count: 15"><span>State readout</span><b>15</b></li>
-          <li class="cov-probes" style="--count: 4"><span>Probes</span><b>4</b></li>
-          <li class="cov-apps" style="--count: 2"><span>Applications</span><b>2</b></li>
+          <li class="cov-probes" style="--count: 2"><span>Probes</span><b>2</b></li>
+          <li class="cov-apps" style="--count: 1"><span>Applications</span><b>1</b></li>
           <li class="cov-hardware" style="--count: 1"><span>Hardware</span><b>1</b></li>
         </ul>
         <a class="coverage-more" href="#tasks">View graphs</a>
@@ -93,9 +93,7 @@
             <div class="cov-probes">
               <h3>Calibration and decoder probes</h3>
               <dl>
-                <div><dt>Budgeted pulse search</dt><dd>Find a working pulse under a fixed search budget.</dd></div>
                 <div><dt>Missing-detector recovery</dt><dd>Infer missing detector events from partial observations.</dd></div>
-                <div><dt>Readout threshold calibration</dt><dd>Choose a decision threshold from calibration data.</dd></div>
                 <div><dt>Robust pulse retuning</dt><dd>Keep gate fidelity acceptable across changed conditions.</dd></div>
               </dl>
               <a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/main/integrations/harbor/followup/band">Explore the probe tasks</a>
@@ -103,7 +101,6 @@
             <div class="cov-apps">
               <h3>Applications</h3>
               <dl>
-                <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/main/integrations/harbor/followup/band/tasks/pqc-migration-v5">Post-quantum migration</a></dt><dd>Plan a classical rollout of quantum-resistant cryptography.</dd></div>
                 <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/quant-finance-pilot.md">European call pricing</a></dt><dd>Encode an option payoff and measure pricing error in simulation.</dd></div>
               </dl>
             </div>

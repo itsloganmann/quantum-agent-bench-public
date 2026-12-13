@@ -18,7 +18,7 @@
 | Which checks failed? | [Interactive report](https://quantum-agent-bench.pages.dev/analysis/) · [Classification rules](failure-taxonomy.md) · [Reading a trace](failure-analysis/) |
 | Do readout rules transfer to fresh shots? | [IQM Garnet results](garnet-replay.md) · [Hardware procedure](../integrations/harbor/hardware_readout/) |
 | How does pricing error depend on the grid? | [Simulation and hardware](quant-finance-pilot.md) · [Public examples](../integrations/harbor/followup/quant_finance_v0/) |
-| Which probes separated models? | [Four probes and a migration plan](../integrations/harbor/followup/band/) |
+| Which probes separated models? | [Two current probes and historical results](../integrations/harbor/followup/band/) |
 | Does tuning improve change detection? | [Adapter experiment](post-training-smoke.md) · [Separate training data](../training/small-decisions-v1/) |
 
 ## Public replays
