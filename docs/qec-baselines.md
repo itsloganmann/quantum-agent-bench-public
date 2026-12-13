@@ -432,6 +432,31 @@ Astra Low had the highest mean score. Astra Ultra made 579 fewer errors. Each ru
 
 This retrospective comparison retains all grades, including [incomplete tool records](qec-tool-budget.md). It measures decoder errors separately from qualification. The reference was selected on each frozen sample. All settings share shots within a task, and there was one submission per setting and task. These checks do not establish how often a repair will work on new draws or which task mix a device will encounter.
 
+## Does a choice based on earlier labels hold up?
+
+We compared two fixed sets of simulated predictions on Tasks 06–15, the ten with an offline adaptive reference. For each task, we chose GPT-6.3 Astra High if it made strictly fewer logical errors than the adaptive decoder on the first 20,000 grading shots in stored order. We kept the adaptive decoder on a tie. We counted errors on the remaining 280,000 shots only.
+
+**The early choice was worse on four of the nine tasks with the original runtime.** All four decisions came down to a tie or a single error. On Task 12, for instance, the decoders each made 23 errors on the first 20,000 shots. The tie rule kept the adaptive decoder, which then made 338 errors against Astra’s 330.
+
+| Task | First 20,000, adaptive minus Astra errors | Choice | Later adaptive errors | Later Astra errors | Later errors with choice |
+| --- | ---: | --- | ---: | ---: | ---: |
+| 06 | +8 | Astra | 1,598 | 1,559 | 1,559 |
+| 07 | +137 | Astra | 8,733 | 6,243 | 6,243 |
+| 09 | −26 | Adaptive | 3,180 | 3,518 | 3,180 |
+| 10 | +2 | Astra | 1,377 | 1,330 | 1,330 |
+| 11 | +1 | Astra | 344 | 348 | 348 |
+| 12 | 0 | Adaptive | 338 | 330 | 338 |
+| 13 | −12 | Adaptive | 1,225 | 1,468 | 1,225 |
+| 14 | +1 | Astra | 277 | 282 | 282 |
+| 15 | −1 | Adaptive | 284 | 282 | 284 |
+| **Nine tasks** | | | **17,356** | **15,360** | **14,789** |
+
+Across those 2,520,000 later shots, choosing by the first block saved 571 errors against always using Astra and 2,567 against always using the adaptive decoder. **Task 07 accounted for 2,490 of the latter.** Excluding it leaves 77 fewer errors than adaptive and 571 fewer than Astra across eight tasks. We kept Task 08 separate because of its restricted runtime. Astra led by 55 errors in its first block and made 1,166 errors afterward, against 1,958 for adaptive.
+
+**Limits.** We knew the full-batch totals before choosing this split. We fixed the rule before computing the two blocks. The blocks use disjoint labels, but both prediction files came from the original full batch. A decoder can use detector information across the split. The live task supplies no such grading labels for selection. This retrospective check cannot establish performance on a new acquisition or show that the choice could be made online.
+
+[Paired counts for both blocks](../data/audits/qec-label-split-b591f1e.csv). To check each row, subtract introduced errors from fixed errors. This equals adaptive errors minus Astra errors on that block. The two blocks together recover the original 300,000-shot comparison for each task. All grades and versions are unchanged.
+
 ## How many improvements are distinguishable?
 
 ### Where the Task 06 submissions disagreed
