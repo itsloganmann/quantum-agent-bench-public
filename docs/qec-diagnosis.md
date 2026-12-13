@@ -35,6 +35,34 @@ This follow-up uses the [same 296 frozen grades](https://github.com/itsloganmann
 
 Task 01 is an unchanged control. Task 08 used the restricted prompt. Models shared 300,000 simulated grading shots within each task. Effort labels do not equalize compute or time across models. Coverage varies, and these comparisons cannot show that changing the effort caused a better repair.
 
+## Can a passing decoder lose to a stronger reference?
+
+**Yes. On Task 05, both models below correctly identified the change and passed all five checks. Only one beat fitted pairwise matching.** They used the same High effort setting and the same 300,000 simulated grading shots. The benchmark score reflects the reduction in logical errors from ordinary matching, which made 4,266 errors. Fitted pairwise matching made 2,143.
+
+| Task 05 submission | Benchmark score | Logical errors | Compared with ordinary matching | Compared with fitted pairwise matching |
+| --- | ---: | ---: | ---: | ---: |
+| GPT-6 Astra | 60.38% | 1,690 | 2,576 fewer | 453 fewer |
+| GPT-6 Sol | 42.05% | 2,472 | 1,794 fewer | 329 more |
+
+The scores already distinguish these repairs. The extra comparison tells us whether either repair would improve on the [fitted decoder](qec-high.md#gpt-63-astra-at-high-effort-on-original-error-correction-05) on these shots. The two rows illustrate the extremes among seven passing submissions with exact diagnoses at High on Task 05.
+
+### How often did passing decoders fall on opposite sides of the reference?
+
+We used the [same 296 grades](https://github.com/itsloganmann/quantum-agent-bench-public/blob/b48e170a69455cf83444ab6b32762074dbbea69d/data/audits/codex-52-task-effort-scores.csv) and the tool and diagnosis checks above. Of 248 eligible submissions, 160 passed all five checks and diagnosed the condition exactly. Against the [lowest archived error count among non-oracle references](qec-baselines.md#retrospective-comparison-with-the-best-available-reference), 102 made fewer errors, 57 made more and one tied. On the changed tasks alone, 94 made fewer and 20 made more.
+
+We grouped submissions by task and effort and required at least two different model IDs that passed and diagnosed exactly. **In 11 of 47 comparable groups, one decoder beat the reference and another trailed it.** A tie counts on neither side. On Tasks 02 and 03, the trailing decoder lost by just one error in each such group.
+
+| Simulated condition | Comparable groups | Decoders on both sides of the reference | At least 10 errors on each side |
+| --- | ---: | ---: | ---: |
+| Unchanged controls 01 to 03 | 14 | 6 | 1 |
+| Changed, restricted prompt 08 | 5 | 0 | 0 |
+| Other changed tasks | 28 | 5 | 2 |
+| Total | 47 | 11 | 3 |
+
+**Check the counts** in the [90-row table](../data/audits/qec-passing-decoders-b48e170.csv). Keep rows with `exact_passing_models` of at least two. Count rows where `fewest_errors` is strictly below `reference_errors` and `most_errors` is strictly above it. Requiring a difference of at least ten in both directions leaves Task 01 High, Task 05 High and Task 09 Extra-high. We chose ten to show how much the count depends on small margins. We did not test for statistical significance.
+
+The 47 groups cover 13 tasks. No single effort on Task 13 or 15 had two eligible submissions that both passed and diagnosed exactly. Models recur across groups, grading shots are shared within each task, and the reference was selected retrospectively. The counts describe these frozen simulations. They do not show which individual shots changed or predict the best decoder on a new acquisition.
+
 ## Which decoder ran on Task 03 at Medium effort?
 
 GPT-6.3 Astra correctly reported unchanged noise and passed all five checks. The **68.64%** score measures the reduction in logical errors relative to ordinary matching. This stationary control tests decoder choice without an injected change.
