@@ -366,4 +366,12 @@ uvx --from harbor==0.27.0 harbor run \
   -p "$qab_example_dir/tasks/readout-01-operating-windows-v2" -a oracle
 ```
 
+The export creates two tasks. The command above checks readout. For pulse control, run this command in the same shell.
+
+```sh
+uvx --from harbor==0.27.0 harbor run -p "$qab_example_dir/tasks/control-pulses-04-operating-windows-v2" -a oracle
+```
+
+Both commands check packaging. The oracle copies the answer selected with hindsight from each window’s verification counts. It has access to outcomes a model never sees.
+
 Keep the generated directory and seed private for scored runs. The agent container sees only the instruction and calibration observations. The verifier receives reference outcomes in a separate, offline container.

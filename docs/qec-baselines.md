@@ -83,6 +83,26 @@ Each row uses a consistent reference across the task's model settings. The refer
 
 For the restricted-runtime Task 08, adaptive correlated matching made 2,092 errors. Earlier Max and Ultra margin comparisons used the 1,834-error windowed method, which was given the simulator's candidate noise circuits and inferred the active regime. The table uses the adaptive reference for all Task 08 settings. On that reference, Astra Max prevented 846 net errors, Sol Max prevented 363, Astra Ultra prevented 840, and Sol Ultra made 190 more errors. The windowed results remain available as a separate comparison with extra information.
 
+### Can an unchanged decoder pass after a fault?
+
+On all **12 changed conditions**, nominal correlated matching made fewer errors than ordinary matching even though it kept the pre-change noise model. It failed the numerical repair checks on **all 12**. It cleared them on all three unchanged controls. The same choice of decoder can therefore improve the numerical score without adapting to the fault.
+
+For example, on Task 09, ordinary matching made 5,735 logical errors in 300,000 simulated shots. Accounting for correlations with the original noise model reduced that count to 4,610, a 19.62% reduction. The unchanged decoder still failed the repair checks. Refitting the pairwise model reduced the count to 3,557 and cleared both numerical checks. Offline adaptive matching made 3,394 errors. For these decoder comparisons we assume a correct diagnosis and test only the two numerical requirements. The reference decoders did not submit reports.
+
+For model submissions, we compared the full five checks with a separate question. Did the submitted decoder make strictly fewer errors than the best archived non-oracle reference on the same task?
+
+| Condition | Grades | Passed all five checks | Passed and beat reference | Passed without beating reference | Beat reference but failed a check |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unchanged (01–03) | 62 | 54 | 15 | 39 | 0 |
+| Changed (04–15) | 237 | 143 | 119 | 24 | 4 |
+| All tasks | 299 | 197 | 134 | 63 | 4 |
+
+All 24 passing submissions in the changed group that fell short of the reference made more errors. Of the four that beat it but failed a check, three lacked a report and one gave an incorrect diagnosis. Of the 39 passing submissions on unchanged controls that did not beat the reference, 38 made more errors and one tied.
+
+**How to check.** Sum the [per-task counts](../data/audits/qec-repair-checks-6b4afd5.csv) by condition. The column `pass_without_win` includes `pass_tie`. For the numerical comparison, `nominal_correlated_reduction` is ordinary errors minus nominal correlated errors. The fitted reference cleared the numerical checks on four of 12 changed tasks. The adaptive reference cleared them on all ten where available. The [ordinary and correlated counts](../data/audits/qec-headroom-by-condition-c5b0cf3.csv), [fitted and adaptive counts](../data/audits/qec-reference-inputs-15fde47.csv) and [frozen matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/6b4afd5d844de802b1c07f9b246fc0fb397a76c6/data/audits/codex-52-task-effort-scores.csv) support the count comparisons. We checked the five outcomes against retained grading records. The scores alone cannot recover the reports.
+
+These are all numerical grades in that snapshot, including the [tool-budget exceptions](qec-tool-budget.md). Task 08 uses its restricted runtime. Within a task, submissions share a simulated sample. The strongest reference was selected retrospectively and methods have different inputs. The counts describe these submissions and do not estimate independent replication or real-time performance.
+
 ### When does the reference change the answer?
 
 On **Task 14**, GPT-6.2 Sol at Medium effort made **304 logical errors** in 300,000 simulated shots. It passed all five checks and reported the simulated condition exactly. It prevented 168 errors on net compared with fitted pairwise matching (472 errors), yet made six more errors than the adaptive decoder (298). The submission and shots stayed fixed.

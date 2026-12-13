@@ -1,0 +1,16 @@
+task,condition,nominal_correlated_reduction,nominal_correlated_meets_numerical_checks,refit_meets_numerical_checks,adaptive_meets_numerical_checks,graded,passed,pass_and_win,pass_without_win,pass_tie,win_without_pass
+Error correction 01,unchanged,255,yes,yes,unavailable,20,18,2,16,0,0
+Error correction 02,unchanged,108,yes,yes,unavailable,21,18,8,10,0,0
+Error correction 03,unchanged,116,yes,yes,unavailable,21,18,5,13,1,0
+Error correction 04,changed,334,no,yes,unavailable,21,19,19,0,0,0
+Error correction 05,changed,486,no,yes,unavailable,21,19,18,1,0,0
+Error correction 06,changed,784,no,yes,yes,21,18,18,0,0,0
+Error correction 07,changed,237,no,no,yes,18,15,15,0,0,2
+Error correction 08,changed,867,no,no,yes,21,16,16,0,0,0
+Error correction 09,changed,1125,no,yes,yes,19,5,3,2,0,1
+Error correction 10,changed,507,no,no,yes,19,10,10,0,0,0
+Error correction 11,changed,372,no,no,yes,20,11,2,9,0,0
+Error correction 12,changed,429,no,no,yes,19,9,8,1,0,0
+Error correction 13,changed,470,no,no,yes,20,3,3,0,0,1
+Error correction 14,changed,394,no,no,yes,19,13,3,10,0,0
+Error correction 15,changed,361,no,no,yes,19,5,4,1,0,0
