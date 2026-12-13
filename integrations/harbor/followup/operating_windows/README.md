@@ -81,9 +81,9 @@ These are fixed simulator windows and a bounded set of options. Each task has ei
 
 ## Medium and High on the same windows
 
-Across 6 simulated pulse tasks, GPT-6.3 Astra chose the same setting at Medium and High in 48 of 48 windows. Both scored 69.08%.
+GPT-6.3 Astra averaged 72.78% at Medium and 72.76% at High across 18 simulated tasks, weighting each task equally. The two efforts matched in 56 of 56 windows across seven pulse tasks (69.24% at both efforts). On 11 readout tasks they matched in 82 of 88 windows. Medium scored 75.03% and High scored 75.00%.
 
-For each listed task we compared one GPT-6.3 Astra submission at each effort on the same eight simulated windows. Both chose among the same five options per window. The comparison covers the six pulse tasks with both grades. Task 07 has a High grade only. We replayed the original grader on the archived choices. Counts refer to successful operations or correct state assignments. The match column counts identical choices, even when several options earn similar scores.
+For each listed task we compared one GPT-6.3 Astra submission at each effort on the same eight simulated windows. Both chose among the same five options per window. We replayed the original grader on the archived choices. Counts refer to successful operations or correct state assignments. The match column counts identical choices, even when several options earn similar scores.
 
 ### Control pulses at two efforts
 
@@ -93,14 +93,41 @@ Each task covers 65,536 simulated operations. The fixed rule uses the measured m
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Control pulses 04 | 45,492 | 69.42% | 45,492 | 8/8 | 45,492 | 45,578 |
 | Control pulses 05 | 44,824 | 68.40% | 44,824 | 8/8 | 44,824 | 45,360 |
+| Control pulses 07 | 46,013 | 70.21% | 46,013 | 8/8 | 45,504 | 46,120 |
 | Control pulses 10 | 45,421 | 69.31% | 45,421 | 8/8 | 45,665 | 45,665 |
 | Control pulses 11 | 46,103 | 70.35% | 46,103 | 8/8 | 46,103 | 46,358 |
 | Control pulses 12 | 45,646 | 69.65% | 45,646 | 8/8 | 45,646 | 45,646 |
 | Control pulses 13 | 44,146 | 67.36% | 44,146 | 8/8 | 44,146 | 44,180 |
 
-Medium matched the fixed rule in 47 of 48 windows. The one different choice cost 244 successful operations on these draws. Choosing the best option after seeing the test outcomes would have added 1,155 correct operations across these tasks.
+Medium matched the fixed rule in 53 of 56 windows. Where their choices differed, Medium gained 616 and lost 351 correct operations relative to the rule. Choosing the best option in each window after seeing the test outcomes would have yielded 1,262 more successful operations than Medium.
 
-The hindsight column sums the best observed count in each window. It uses information unavailable at decision time. For example, the rule recovered 244 operations on Task 10, yet both efforts and the rule left 536 successes available on Task 05. The gap isolates losses that a different selection could have avoided on these draws. It cannot tell us which alternative would win on a fresh draw. We average scores equally across tasks within each environment. Shared decisions do not identify the reasoning behind them. A single submission at each effort cannot establish a typical effect of reasoning effort.
+On Control pulses 07 the two efforts made the same choices. Relative to the measured-mean rule, one choice gained 616 successes and another lost 107. The net gain of 509 more than offset the 244 lost on Task 10. Across all seven pulse tasks, both efforts finished 265 operations ahead of the rule on 458,752 trials.
+
+### Readout at two efforts
+
+Each task covers 131,072 simulated assignments. The fixed rule uses Gaussian fits to the labeled calibration data.
+
+| Task | Medium correct | Medium score | High correct | Matches | Fixed rule | Best in hindsight |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Readout 01 | 98,514 | 75.16% | 98,470 | 5/8 | 98,514 | 98,660 |
+| Readout 02 | 98,092 | 74.84% | 98,267 | 7/8 | 98,056 | 98,585 |
+| Readout 04 | 98,257 | 74.96% | 97,956 | 7/8 | 98,257 | 98,286 |
+| Readout 05 | 98,550 | 75.19% | 98,550 | 8/8 | 98,550 | 98,932 |
+| Readout 06 | 97,895 | 74.69% | 97,895 | 8/8 | 97,748 | 98,500 |
+| Readout 08 | 98,635 | 75.25% | 98,422 | 7/8 | 98,562 | 99,369 |
+| Readout 10 | 98,845 | 75.41% | 98,845 | 8/8 | 98,914 | 98,914 |
+| Readout 11 | 98,611 | 75.23% | 98,611 | 8/8 | 98,611 | 98,728 |
+| Readout 12 | 98,073 | 74.82% | 98,073 | 8/8 | 98,073 | 98,920 |
+| Readout 14 | 98,738 | 75.33% | 98,738 | 8/8 | 98,300 | 99,062 |
+| Readout 15 | 97,555 | 74.43% | 97,555 | 8/8 | 97,339 | 97,622 |
+
+Medium matched the fixed rule in 80 of 88 windows. Where their choices differed, Medium gained 1,228 and lost 387 correct assignments relative to the rule. Choosing the best option in each window after seeing the test outcomes would have yielded 3,813 more correct assignments than Medium.
+
+Medium made 383 more correct assignments than High out of 1,441,792. Across the six windows where choices differed, Medium did better in four and High did better in two. Medium got 175 fewer assignments right than High on Readout 02 and 301 more on Readout 04. On Readout 06 both chose identically and finished 147 assignments ahead of the fixed rule, gaining 465 and losing 318 across windows.
+
+### What the comparison measures
+
+The hindsight column sums the best observed count in each window. It uses information unavailable at decision time. On Control pulses 05, both efforts and the rule left 536 successes available. The gap isolates losses that a different selection could have avoided on these draws. It cannot tell us which alternative would win on a fresh draw. The choices alone cannot identify the reasoning behind them. A single submission at each effort cannot establish a typical effect of reasoning effort.
 
 [Full score matrix](../../../../data/audits/codex-52-task-effort-scores.csv)
 
