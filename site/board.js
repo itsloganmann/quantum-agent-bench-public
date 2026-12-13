@@ -28,7 +28,7 @@ function defaultStudy(scope) {
 // Hard tier. Agents are ranked on the selected families only. Held-back families are shown
 // beside them, without a highlight, and do not count. A sub-bench that holds only part of
 // the selected set shows its families unranked, because the interval covers the whole set.
-export function hardTable(scope) {
+export function hardTable(scope, { compact = false } = {}) {
   const R = D.results
   const thr = R.threshold * 100
   const hf = scope.filter((f) => f.studies.hard)
@@ -82,9 +82,10 @@ export function hardTable(scope) {
     ${ids.map((id) => row(id, name[id])).join('')}
     <tr class="pending"><td colspan="${(ranked ? 6 : 3) + cols.length}">${esc(PENDING.join(', '))} <span class="stamp">pending</span> Not run on the hard tier yet.</td></tr>
     ${row('reference', 'Reference method', true)}${row('trivial', 'Floor: always answer "no change"', true)}</tbody></table></div>
+    ${short.length ? `<p class="foot"><sup>a</sup> Fewer than ${PROTOCOL.rollouts} rollouts finished for ${esc(short.join(', '))}.</p>` : ''}
+    ${compact ? '<p class="foot">Only selected families count toward rank. Pass rates include approximate 95% intervals.</p>' : `
     <p class="foot">Pass rate: the share of tasks that pass the pass rule, with an approximate 95% interval from a bootstrap over ${R.composite.clusters} seed clusters.${ranked ? ' Rank: 1 plus the number of agents whose interval sits wholly above. Held-back families do not count.' : ''} ${ranked ? heldText : ''}${shown.length > cols.length ? ` ${cols.length ? `Columns: ${cols.length} of ${shown.length} families. ` : ''}Each family has its own column in the Matrix view.` : ''}</p>
-    ${short.length ? `<p class="foot"><sup>a</sup>Fewer than ${PROTOCOL.rollouts} rollouts finished: ${esc(short.join(', '))}.</p>` : ''}
-    <p class="foot">All agents ran in ${STUDIES.hard.harness}, headless, with no network and the grader out of reach, ${d0 === d1 ? `on ${day(d0)}` : `from ${day(d0)} to ${day(d1)}`}. Minutes: shortest to longest rollout. ${esc(notes.join(' '))}</p>`
+    <p class="foot">All agents ran in ${STUDIES.hard.harness}, headless, with no network and the grader out of reach, ${d0 === d1 ? `on ${day(d0)}` : `from ${day(d0)} to ${day(d1)}`}. Minutes: shortest to longest rollout. ${esc(notes.join(' '))}</p>`}`
 }
 
 // The matched follow-up. One rollout per task and no interval, so nothing is ranked.
@@ -115,7 +116,7 @@ export function decoderTable() {
     <p class="foot">Share of the same ${d.tasks} error-correction tasks passed. A task passes when the diagnosis is correct and the agent's decoder meets the recovery thresholds on held-out measurements. Small text: 95% interval in percent. N/A: setting not supported. Highlighted: each model's best effort.</p>`
 }
 
-const TABLE = { hard: hardTable, diagnose: diagnoseTable, decoder: decoderTable }
+const TABLE = { hard: (scope) => hardTable(scope, { compact: true }), diagnose: diagnoseTable, decoder: decoderTable }
 
 // Every model against every family. A cell keeps its own study's metric, so read down a
 // column. A model that a study did not run shows "not run".
@@ -188,7 +189,7 @@ export function renderBoard(root, onBench) {
     const src = { hard: 'mismatch-envs selection.json and summary_hard.json', diagnose: D.tracks.structured.source, decoder: D.tracks.decoder.source }[S.study]
     const link = S.study === 'hard' ? src : `<a href="${REPO}/blob/main/${src}">${esc(src)}</a>`
     pane = `<div class="study"><div class="tg" role="group" aria-label="Study">${have.map((s) => `<button type="button" data-study="${s}" aria-pressed="${s === S.study}">${STUDIES[s].name}</button>`).join('')}</div>
-      <p>${esc(STUDIES[S.study].line)} <a href="#${STUDIES[S.study].route}">Open the full study</a></p></div>
+      <p><a href="#${STUDIES[S.study].route}">Full study and scoring method</a></p></div>
       <div class="pane">${TABLE[S.study](scope)}<p class="foot">Source: ${link}.</p></div>`
   }
   root.innerHTML = `<div class="shead"><h2><b>Leaderboard</b><i>/</i>${esc(bench)}<i>/</i>${esc(tail)}</h2>

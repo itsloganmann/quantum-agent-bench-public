@@ -21,6 +21,11 @@ const ROUTES = {
   definitions: ['method', 'definitions'], limits: ['method', 'limits'], canary: ['method', 'canary'], rebuild: ['method', 'rebuild'], run: ['method', 'run'], changelog: ['cite', 'changelog'],
   data: ['readout', 'sees'], breakdown: ['hard-tier', 'families'], defs: ['method', 'definitions'], 'tasks-h': ['hard-tier'],
 }
+// Keep bookmarked sections working after moving the long reports off the homepage.
+const RESULT_SECTIONS = new Set([
+  'codex-score-matrix', 'disclosed-readout', 'physical-readout', 'quant-finance-pilot',
+  'showcase-results', 'qec-baselines', 'post-training-smoke', 'operating-windows-results',
+])
 const PER_PART = 4 // families listed beside the chip for one device part
 let chip = null
 let current = null
@@ -82,6 +87,10 @@ function resolve(name) {
 
 function route() {
   const name = decodeURIComponent(location.hash.slice(1))
+  if (RESULT_SECTIONS.has(name)) {
+    location.replace('results/#' + name)
+    return
+  }
   const [page, sec] = resolve(name)
   const home = page === 'home'
   if (current === 'home' && !home) homeY = scrollY

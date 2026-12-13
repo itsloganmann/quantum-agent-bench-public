@@ -15,6 +15,13 @@
 .doc h4 { font: 600 13px var(--f-ui); margin: 18px 0 8px; color: var(--ink) }
 .doc .kick { margin: 0; font: 500 12px var(--f-mono); color: var(--ink-2); letter-spacing: 0.03em; display: flex; align-items: center; gap: 7px }
 .doc code { background: var(--panel); padding: 0 4px }
+.topics ul { margin: 6px 0 0; padding: 0; list-style: none }
+.topics a { display: block; padding: 5px 0; font-size: 14px }
+@media (min-width: 980px) {
+  .results { display: grid; grid-template-columns: minmax(0, 76ch) minmax(16rem, 22rem); justify-content: space-between; column-gap: 48px }
+  .results > :not(.topics) { grid-column: 1 }
+  .topics { grid-column: 2; grid-row: 3; align-self: start; position: sticky; top: calc(var(--nav-h) + 22px); margin-top: 30px; border-top: 1px solid var(--rule); padding-top: 12px; max-height: calc(100vh - var(--nav-h) - 44px); overflow: auto }
+}
 .crumb { font: 12px var(--f-mono); color: var(--ink-2); margin: 0 0 14px; letter-spacing: 0.03em }
 .crumb i { font-style: normal; margin: 0 7px; color: var(--muted) }
 .q { font-size: 15.5px }
