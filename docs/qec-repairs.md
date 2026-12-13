@@ -111,6 +111,21 @@ GPT-6.3 Astra Low correctly reported the change on the original prompt and misse
 
 **Equal totals can hide different mistakes.** In an isolated replay the Low submission used its fallback path. Forcing that path reproduced every prediction. Omitting the backward step in its state estimate raised its error count to 3,778. The analogous forward-only control for High made exactly as many errors as the intact Low submission, 3,769, but the two disagreed on 536 shots. Each was correct on 268 of those. The controls still use information from the full batch. Neither is an online test or an additional grade.
 
+### Can three effort levels close the gap on Task 09?
+
+GPT-6.3 Astra at Medium effort scored **34.30%** on the original simulated Task 09. It diagnosed the change correctly and missed both repair thresholds. Its decoder made 3,768 logical errors on 300,000 shots. Against ordinary matching (5,735 errors), it fixed 3,575 errors and introduced 1,608. Against offline adaptive matching (3,394 errors), it fixed 1,185 and introduced 1,559.
+
+We replayed three submissions on exactly the same shots. Each row counts the changes when switching from the named submission to Medium.
+
+| Starting effort | Starting errors | Fixed by Medium | Introduced by Medium | Net errors prevented |
+| --- | ---: | ---: | ---: | ---: |
+| Low | 3,769 | 1 | 0 | +1 |
+| High | 3,758 | 15 | 25 | −10 |
+
+**The three decoders agreed on 299,960 shots and were wrong together on 3,743.** A majority vote reproduced Low on every shot. Even a selector that knew the answer on all 40 disagreements would still make 349 more errors than offline adaptive matching if it had to choose one of the three predictions on each shot. Closing that gap requires changing predictions on shots where all three agree.
+
+This is a bound for these archived outputs on one simulated sample. We fixed the comparison before inspecting Medium's predictions, with earlier results known. The hypothetical selector uses the answer key. Neither it nor the majority vote adds a grade. These submissions do not isolate an effect of reasoning effort or establish performance on new shots.
+
 ### Which errors did the two tied submissions share?
 
 On the original Task 09, **GPT-6.2 Astra Medium and GPT-6.3 Astra Low each made 3,769 logical errors** on the same 300,000 simulated shots. Both correctly reported the change and missed both repair thresholds. Both scored 34.28% because each prevented 1,966 net errors relative to ordinary matching (5,735 errors).
