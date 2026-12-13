@@ -10,6 +10,7 @@ A correct diagnosis alone does not guarantee a better decoder.
 - **Equal scores.** Three submissions each made 1,669 logical errors on Task 06. On six of 300,000 shots, one decoder disagreed with the other two. [Compare their predictions](qec-baselines.md#where-the-task-06-submissions-disagreed)
 - **Model selection.** On 11 simulations with changed noise, at least one of seven high-effort models beat the strongest archived non-oracle decoder on each task. No single model won more than seven. [Selection test](qec-baselines.md#choosing-a-model-without-using-the-target-score)
 - **Reference choice.** On ten simulated tasks, 44 of 195 submissions beat fitted matching and lost to offline adaptive matching on the same shots. The references use different inputs, so the comparison cannot isolate an algorithmic advantage. [Compare the inputs and errors](qec-baselines.md#when-does-the-reference-change-the-answer)
+- **Task 10.** GPT-6.3 Astra Medium and High tied at 47.69%. [See which errors changed](#where-did-the-tied-decoders-differ-on-task-10)
 - **Task 09.** GPT-6.2 Astra Medium and GPT-6.3 Astra Low each made 3,769 errors. They disagreed on 216 shots and each got 108 of those right. Both model version and effort differed. [Compare the shared mistakes](qec-repairs.md#which-errors-did-the-two-tied-submissions-share)
 - **Task 08.** GPT-6.3 Astra Medium corrected 96 Low errors and introduced 92 on the same 300,000 simulated shots. [Compare the paired predictions and recovery checks](qec-baselines.md#which-predictions-changed-on-task-08)
 - **Task 07.** GPT-6.3 Astra’s Medium decoder made 680 fewer errors than the strongest archived reference. When we removed neighboring shots from its choice of matching model, it made 310 more. [Compare the three windows](qec-baselines.md#what-changed-on-task-07-at-medium-effort)
@@ -254,3 +255,18 @@ Choose a study or expand its list of individual checks. Earlier links point to t
 - <a id="seven-complete-high-effort-qec-panels"></a>[Seven complete High-effort QEC panels](qec-observations.md#seven-complete-high-effort-qec-panels)
 
 </details>
+
+## Where did the tied decoders differ on Task 10?
+
+GPT-6.3 Astra passed the same five checks at Medium and High on the original Task 10 simulation. Each decoder made 1,425 logical errors on 300,000 shots. The rubric measures the reduction from ordinary matching, so both earned (2,724 − 1,425) / 2,724 = 47.69%. Against the stronger offline adaptive reference, each saved 49 errors, or 3.32% of its 1,474 errors.
+
+Each row compares the Medium decoder with one alternative on the same shots. A fix means only the alternative was wrong. An introduced error means only Medium was wrong.
+
+| Alternative | Its errors | Fixed by Medium | Introduced by Medium | Both wrong | Both right |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Ordinary matching | 2,724 | 1,769 | 470 | 955 | 296,806 |
+| Correlated matching | 2,217 | 1,055 | 263 | 1,162 | 297,520 |
+| Offline adaptive matching | 1,474 | 140 | 91 | 1,334 | 298,435 |
+| GPT-6.3 Astra High | 1,425 | 1 | 1 | 1,424 | 298,574 |
+
+High fixed 141 adaptive errors and introduced 92. Medium retained 140 of those fixes. It missed the other one and avoided one of the 92 new errors. The tie therefore hides two changed predictions. One submission at each effort on one simulation cannot tell us how often this tradeoff will recur.
