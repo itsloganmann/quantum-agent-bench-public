@@ -47,6 +47,11 @@ The [earlier 51-task study](docs/codex-51-task-high-effort.md) excluded pricing 
 
 </details>
 
+## QAB Small
+
+[QAB Small](https://github.com/itsloganmann/qab-small) is a separate post-training dataset with [1,152 labeled training decisions](https://github.com/itsloganmann/qab-small/blob/main/train.jsonl) and [576 evaluation prompts](https://github.com/itsloganmann/qab-small/blob/main/eval.jsonl).
+The splits use different simulations of the same 18 pulse and readout designs. [Pilot results and costs](https://github.com/itsloganmann/qab-small/blob/main/results/03B.md) are reported separately from the 52-task leaderboard.
+
 ## Software and licensing
 
 Logan Mann and Pranav Reddy, UC Santa Barbara.
