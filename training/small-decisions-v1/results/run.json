@@ -1,0 +1,65 @@
+{
+  "scope": "Training set only. One model, one fit. All evaluation sets excluded.",
+  "model": "upstage/SOLAR-10.7B-v1.0",
+  "source_commit": "edb5bd324c3e61d3b49245f443b5d572f8b12717",
+  "config": {
+    "batch": 8,
+    "choices": [
+      330,
+      365,
+      334
+    ],
+    "data": "430e1797e3a5fe5283ca8505d41df15e0be1972758b41410b1b61387023b2689",
+    "device": "NVIDIA L40S",
+    "epochs": 8,
+    "lr": 0.0002,
+    "max_len": 164,
+    "parameters": 10731524096,
+    "revision": "5a06298f374dae1fb918d73fba72c7722ce71d36",
+    "seed": 1298851,
+    "steps": 288,
+    "torch": "2.10.0+cu128",
+    "training_tokens": 42750,
+    "vram": 47665709056
+  },
+  "fit": {
+    "peak_bytes": 26028397056,
+    "seconds": 75.484234592,
+    "steps": 288,
+    "weights": "0a53c87816d0d582f951e9fcff8559bf00e4ca7803efcafbbed859f35ac4c120"
+  },
+  "before": {
+    "count": 288,
+    "predictions_sha256": "618b0ffe56b1f7140a2dbf46f25b11136584113e9048fa46f66048036e8c46a6",
+    "seconds": 4.496446862000084
+  },
+  "after": {
+    "count": 288,
+    "predictions_sha256": "574906412be7ae36aba9c9a7c1d9c74f74ad36576492b135d1e422609550b7e1",
+    "seconds": 4.41311356999995
+  },
+  "untrained_adapter": {
+    "count": 288,
+    "equal_logits": true,
+    "trainable": 6815744
+  },
+  "dry_check": {
+    "gradient_norm": 1.7854046821594238,
+    "loss": 1.1695598363876343,
+    "optimizer_steps": 0,
+    "peak_bytes": 25290006016
+  },
+  "reload": "Exact before and after prediction files reproduced after loading the saved adapter in a new process on the same GPU.",
+  "elapsed_rental_seconds": 1073,
+  "posted_credit_usd": 0.2,
+  "source_files_sha256": {
+    "study.py": "316faabeaca3eacee5c4faccc12108cd1e27131444cc82e8132b3962e8a60172",
+    "generate.py": "7b2fe35a9c0237b57c91320112c120ed06d0711fd2dc7991f30f53a8550e9ff7",
+    "verify.py": "41436c6f212cd3c7f94f483d38bfe516fb16eb72dd5ab51dd2382b8ee351e065",
+    "paired.py": "06aa194c41d39d1a9828f6ee31261cc0bdf094369b979386b02900fba87a54b7",
+    "checks.py": "97d0f5ed212e0fe8d0220411be1c2ae459d2d56c53cdb6867c4dc9abea336fe1",
+    "requirements.txt": "425d8724ad1345ed9d3b125ecde69606daf3a4cd46fcf190f6783d36ad220ed3",
+    "weights.sha256": "a0d147353426bccb8cf8f073c57106f3b3980c02f416d85464a615d99b571526"
+  },
+  "scoring_sha256": "eb2d69f0ed8c6543c37aff1234a31969d80e8881eb1f9b82f1e63c37e074ea17"
+}

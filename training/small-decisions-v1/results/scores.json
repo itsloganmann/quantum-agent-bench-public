@@ -1,0 +1,72 @@
+{
+  "all": {
+    "after": 288,
+    "before": 142,
+    "both_right": 142,
+    "both_wrong": 0,
+    "delta_pp": 50.69444444444444,
+    "gained": 146,
+    "lost": 0,
+    "n": 288,
+    "pairs": 144,
+    "pairs_right": [
+      22,
+      144
+    ]
+  },
+  "decoder": {
+    "after": 96,
+    "before": 32,
+    "both_right": 32,
+    "both_wrong": 0,
+    "delta_pp": 66.66666666666667,
+    "gained": 64,
+    "lost": 0,
+    "n": 96,
+    "pairs": 48,
+    "pairs_right": [
+      0,
+      48
+    ]
+  },
+  "pulse": {
+    "after": 96,
+    "before": 49,
+    "both_right": 49,
+    "both_wrong": 0,
+    "delta_pp": 48.958333333333336,
+    "gained": 47,
+    "lost": 0,
+    "n": 96,
+    "pairs": 48,
+    "pairs_right": [
+      8,
+      48
+    ]
+  },
+  "readout": {
+    "after": 96,
+    "before": 61,
+    "both_right": 61,
+    "both_wrong": 0,
+    "delta_pp": 36.458333333333336,
+    "gained": 35,
+    "lost": 0,
+    "n": 96,
+    "pairs": 48,
+    "pairs_right": [
+      14,
+      48
+    ]
+  },
+  "training_pair_resampling": {
+    "central_95_pp": [
+      46.52777777777778,
+      54.861111111111114
+    ],
+    "draws": 50000,
+    "meaning": "Training-set composition sensitivity only. Both predictions are fixed.",
+    "seed": 1298851
+  },
+  "training_target_met": true
+}
