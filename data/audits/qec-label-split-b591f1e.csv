@@ -1,0 +1,21 @@
+task,runtime,split,shots,adaptive_errors,astra_high_errors,fixed_by_high,introduced_by_high,both_wrong,both_correct,adaptive_minus_high,selected_from_first_20000,selected_errors_on_remainder
+Error correction 06,original,selection,20000,119,111,10,2,109,19879,8,high,
+Error correction 06,original,test,280000,1598,1559,145,106,1453,278296,39,high,1559
+Error correction 07,original,selection,20000,661,524,259,122,402,19217,137,high,
+Error correction 07,original,test,280000,8733,6243,3831,1341,4902,269926,2490,high,6243
+Error correction 08,restricted,selection,20000,134,79,72,17,62,19849,55,high,
+Error correction 08,restricted,test,280000,1958,1166,1071,279,887,277763,792,high,1166
+Error correction 09,original,selection,20000,214,240,69,95,145,19691,-26,adaptive,
+Error correction 09,original,test,280000,3180,3518,1113,1451,2067,275369,-338,adaptive,3180
+Error correction 10,original,selection,20000,97,95,8,6,89,19897,2,high,
+Error correction 10,original,test,280000,1377,1330,133,86,1244,278537,47,high,1330
+Error correction 11,original,selection,20000,22,21,2,1,20,19977,1,high,
+Error correction 11,original,test,280000,344,348,22,26,322,279630,-4,high,348
+Error correction 12,original,selection,20000,23,23,1,1,22,19976,0,adaptive,
+Error correction 12,original,test,280000,338,330,24,16,314,279646,8,adaptive,338
+Error correction 13,original,selection,20000,88,100,25,37,63,19875,-12,adaptive,
+Error correction 13,original,test,280000,1225,1468,326,569,899,278206,-243,adaptive,1225
+Error correction 14,original,selection,20000,21,20,2,1,19,19978,1,high,
+Error correction 14,original,test,280000,277,282,20,25,257,279698,-5,high,282
+Error correction 15,original,selection,20000,25,26,0,1,25,19974,-1,adaptive,
+Error correction 15,original,test,280000,284,282,28,26,256,279690,2,adaptive,284
