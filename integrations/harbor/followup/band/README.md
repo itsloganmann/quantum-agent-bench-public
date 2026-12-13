@@ -18,15 +18,21 @@ All 192 checks with lost credit were linked to decisions in the final responses.
 
 ## Which choices changed with effort?
 
-On Budgeted pulse search v4, GPT-6.3 Astra made the same 16 choices at Medium and High effort. Both scored 66.81%. Even with the test outcomes in hand, changing any choice could not have raised that score.
+GPT-6.3 Astra made the same 96 choices at Medium and High effort across five simulated tasks. Both reached the best observed score on four of the five tasks. On readout threshold calibration, a different threshold in seven of 16 cases would have lifted the score from 66.84% to 67.06% on those draws.
 
-Each row compares one GPT-6.3 Astra submission per effort with identical inputs and the same grader. The score measures weighted test outcomes. For example, a pulse search can miss its deadline or performance target even when the chosen option succeeds most often. The hindsight column selects the best observed option in each case after seeing the test data.
+Each row compares one GPT-6.3 Astra submission per effort with identical inputs and the same grader. The score measures weighted test outcomes. In Budgeted pulse search, the chosen search must finish within 100 ms and pass at least 55 of 64 probes. Even the strongest available choice can miss those targets.
 
 | Simulated task | Version | Medium | High | Same choices | Best in hindsight |
 | --- | --- | ---: | ---: | ---: | ---: |
 | Budgeted pulse search | pulse-budget-v4 | 66.81% | 66.81% | 16/16 | 66.81% |
+| Missing-detector recovery | detector-transfer-v4 | 65.99% | 65.99% | 32/32 | 65.99% |
+| Post-quantum migration | pqc-migration-v5 | 66.58% | 66.58% | 16/16 | 66.58% |
+| Readout threshold calibration | readout-window-v3 | 66.84% | 66.84% | 16/16 | 67.06% |
+| Robust pulse retuning | pulse-retune-v4 | 66.69% | 66.69% | 16/16 | 66.69% |
 
-Matching choices do not identify how the model reached them. Decisions within one submission share a prompt. These comparisons cannot establish a typical effect of changing reasoning effort.
+The hindsight column selects the best observed option in each case after seeing the test data. The missing-detector row counts eight output choices for each of four cases. These choices share a prompt. We compared the recorded choices directly and checked ties at full grader precision because the [score matrix](../../../../data/audits/codex-52-task-effort-scores.csv) stores some historical values rounded to nine decimal places.
+
+Matching choices do not identify how the model reached them. One submission per effort cannot establish a typical effect of changing reasoning effort.
 
 ## Eight-model comparison
 

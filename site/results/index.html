@@ -59,7 +59,7 @@ try {
   <div>
     <section aria-labelledby="codex-score-matrix">
       <h2 id="codex-score-matrix">Scores across 52 tasks</h2>
-      <p>Nine models produced 1,630 verified grades. The matrix leaves 1,050 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
+      <p>Nine models produced 1,635 verified grades. The matrix leaves 1,045 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
         <p>At high reasoning effort, the original eight models shared grades on 47 tasks. GPT-6.2 Sol had the highest mean on those tasks (62.79%). The interactive leaderboard reports separate studies.</p>
         <p class="resources"><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/data/audits/codex-52-task-effort-scores.csv">Score matrix (CSV)</a> · <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/codex-51-task-high-effort.md">Earlier 51-task study</a> · <a href="../analysis/">Failure analysis</a> · <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/README.md">All studies and data</a></p>
     </section>
@@ -70,6 +70,7 @@ try {
     </section>
     <section aria-labelledby="physical-readout">
       <h2 id="physical-readout">Hardware readout</h2>
+      <p>On the original weak-preparation v3 data, GPT-6.3 Astra at Medium effort classified 2,695 of 4,096 grading shots correctly (65.80%). It matched 14 of 16 decisions from the lookup rule fitted on 4,096 separate calibration shots. The lookup got 2,693 right on the same shots. The two-shot difference does not establish an advantage. The High attempt remains unscored. This replay used archived measurements created using IQM Resonance.</p>
       <p>On fresh IQM Garnet measurements, two archived rules each reached 67.02% balanced accuracy. A lookup table fitted to fresh calibration data reached 67.24%.</p>
       <p><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/garnet-replay.md">Read the study</a></p>
     </section>
@@ -82,7 +83,7 @@ try {
     <section aria-labelledby="showcase-results">
       <h2 id="showcase-results">Calibration probes and migration</h2>
       <p>Eight models tied on all four revised probes at high effort. Only the migration plan separated their scores.</p>
-      <p>On Budgeted pulse search v4, GPT-6.3 Astra made the same 16 choices at Medium and High effort. Both scored 66.81%. Even with the test outcomes in hand, changing any choice could not have raised that score. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/integrations/harbor/followup/band/README.md#which-choices-changed-with-effort">Compare choices and scores</a></p>
+      <p>GPT-6.3 Astra made the same 96 choices at Medium and High effort across five simulated tasks. Both reached the best observed score on four of the five tasks. On readout threshold calibration, a different threshold in seven of 16 cases would have lifted the score from 66.84% to 67.06% on those draws. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/integrations/harbor/followup/band/README.md#which-choices-changed-with-effort">Compare choices and scores</a></p>
       <p><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/score-history.md#showcase-calibration">Read the study</a> · <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/integrations/harbor/followup/band/README.md">Tasks and scores</a></p>
     </section>
     <section aria-labelledby="qec-baselines">

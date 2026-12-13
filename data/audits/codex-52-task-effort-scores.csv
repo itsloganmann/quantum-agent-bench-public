@@ -2392,7 +2392,7 @@ Budgeted pulse search,pulse-budget-v4,,showcase,gpt-5.6-luna,high,verified,0.668
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Budgeted pulse search,pulse-budget-v4,,showcase,gpt-5.6-luna,max,no_grade,
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,low,no_grade,
-Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,medium,no_grade,
+Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,medium,verified,0.659883035210787
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,high,verified,0.659883035
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,xhigh,no_grade,
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-6.3-astra,max,no_grade,
@@ -2444,7 +2444,7 @@ Missing-detector recovery,detector-transfer-v4,,showcase,gpt-5.6-luna,high,verif
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Missing-detector recovery,detector-transfer-v4,,showcase,gpt-5.6-luna,max,no_grade,
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,low,no_grade,
-Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,medium,no_grade,
+Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,medium,verified,0.6684341430664062
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,high,verified,0.668434143
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,xhigh,no_grade,
 Readout threshold calibration,readout-window-v3,,showcase,gpt-6.3-astra,max,no_grade,
@@ -2496,7 +2496,7 @@ Readout threshold calibration,readout-window-v3,,showcase,gpt-5.6-luna,high,veri
 Readout threshold calibration,readout-window-v3,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Readout threshold calibration,readout-window-v3,,showcase,gpt-5.6-luna,max,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,low,no_grade,
-Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,medium,no_grade,
+Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,medium,verified,0.6668548583984375
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,high,verified,0.666854858
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,xhigh,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-6.3-astra,max,no_grade,
@@ -2548,7 +2548,7 @@ Robust pulse retuning,pulse-retune-v4,,showcase,gpt-5.6-luna,high,verified,0.666
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Robust pulse retuning,pulse-retune-v4,,showcase,gpt-5.6-luna,max,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,low,no_grade,
-Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,medium,no_grade,
+Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,medium,verified,0.6657867431640625
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,high,verified,0.665786743
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,xhigh,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-6.3-astra,max,no_grade,
@@ -2600,7 +2600,7 @@ Post-quantum migration,pqc-migration-v5,,showcase,gpt-5.6-luna,high,verified,0.6
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-5.6-luna,xhigh,no_grade,
 Post-quantum migration,pqc-migration-v5,,showcase,gpt-5.6-luna,max,no_grade,
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,low,no_grade,
-Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,medium,no_grade,
+Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,medium,verified,0.657958984375
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,high,unscored,
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,xhigh,no_grade,
 Qubit preparation inference,hardware-readout-weak-preparation-v3,,hardware,gpt-6.3-astra,max,no_grade,
