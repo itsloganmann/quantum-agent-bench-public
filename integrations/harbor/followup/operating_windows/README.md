@@ -99,7 +99,7 @@ Each task covers 65,536 simulated operations. The fixed rule uses the measured m
 | Control pulses 12 | 45,646 | 69.65% | 45,646 | 8/8 | 45,646 | 45,646 |
 | Control pulses 13 | 44,146 | 67.36% | 44,146 | 8/8 | 44,146 | 44,180 |
 
-Medium matched the fixed rule in 53 of 56 windows. Where their choices differed, Medium gained 616 and lost 351 correct operations relative to the rule. Choosing the best option after seeing the test outcomes would have added 1,262 correct operations across these tasks.
+Medium matched the fixed rule in 53 of 56 windows. Where their choices differed, Medium gained 616 and lost 351 correct operations relative to the rule. Choosing the best option in each window after seeing the test outcomes would have yielded 1,262 more successful operations than Medium.
 
 On Control pulses 07 the two efforts made the same choices. Relative to the measured-mean rule, one choice gained 616 successes and another lost 107. The net gain of 509 more than offset the 244 lost on Task 10. Across all seven pulse tasks, both efforts finished 265 operations ahead of the rule on 458,752 trials.
 
@@ -121,7 +121,7 @@ Each task covers 131,072 simulated assignments. The fixed rule uses Gaussian fit
 | Readout 14 | 98,738 | 75.33% | 98,738 | 8/8 | 98,300 | 99,062 |
 | Readout 15 | 97,555 | 74.43% | 97,555 | 8/8 | 97,339 | 97,622 |
 
-Medium matched the fixed rule in 80 of 88 windows. Where their choices differed, Medium gained 1,228 and lost 387 correct assignments relative to the rule. Choosing the best option after seeing the test outcomes would have added 3,813 correct assignments across these tasks.
+Medium matched the fixed rule in 80 of 88 windows. Where their choices differed, Medium gained 1,228 and lost 387 correct assignments relative to the rule. Choosing the best option in each window after seeing the test outcomes would have yielded 3,813 more correct assignments than Medium.
 
 Medium made 383 more correct assignments than High out of 1,441,792. Across the six windows where choices differed, Medium did better in four and High did better in two. Medium got 175 fewer assignments right than High on Readout 02 and 301 more on Readout 04. On Readout 06 both chose identically and finished 147 assignments ahead of the fixed rule, gaining 465 and losing 318 across windows.
 
