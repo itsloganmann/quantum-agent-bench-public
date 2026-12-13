@@ -1,4 +1,4 @@
-"""Export the five band-calibrated showcase tasks to separate Harbor containers."""
+"""Export the active calibration probes to separate Harbor containers."""
 
 from __future__ import annotations
 

@@ -1,14 +1,28 @@
-# Showcase tasks calibrated to 60–70%
+# Calibration and decoder probes
+
+The [exporter](export.py) builds two tasks from a private seed.
+
+- [Missing-detector recovery](tasks/detector-transfer-v4/instruction.md)
+- [Robust pulse retuning](tasks/pulse-retune-v4/instruction.md)
+
+Three versions allowed shortcuts. A policy could rank pulse searches without probes,
+select the first migration schedule or choose the middle readout threshold without
+calibration. We retired these versions. The [original exporter](https://github.com/itsloganmann/quantum-agent-bench-public/tree/d557b1a6e95cd99de7193b47b47ab53e55ca9bda/integrations/harbor/followup/band)
+remains available for historical replay.
+
+## Historical five-task results
+
+The following tables and score files describe the original five tasks.
 
 GPT-6.2 Astra and GPT-6.2 Sol each ran one high-effort rollout per task on fresh simulator cases. Both models scored within 60–70% on all five tasks.
 
 | Task | GPT-6.2 Astra | GPT-6.2 Sol | Best outcome on those cases |
 | --- | ---: | ---: | ---: |
-| [Budgeted pulse search](tasks/pulse-budget-v4/instruction.md) | 66.8% | 66.8% | 66.8% |
+| [Budgeted pulse search](https://github.com/itsloganmann/quantum-agent-bench-public/blob/d557b1a6e95cd99de7193b47b47ab53e55ca9bda/integrations/harbor/followup/band/tasks/pulse-budget-v4/instruction.md) | 66.8% | 66.8% | 66.8% |
 | [Missing-detector recovery](tasks/detector-transfer-v4/instruction.md) | 66.0% | 66.0% | 66.0% |
-| [Readout threshold calibration](tasks/readout-window-v3/instruction.md) | 66.8% | 66.8% | 67.1% |
+| [Readout threshold calibration](https://github.com/itsloganmann/quantum-agent-bench-public/blob/d557b1a6e95cd99de7193b47b47ab53e55ca9bda/integrations/harbor/followup/band/tasks/readout-window-v3/instruction.md) | 66.8% | 66.8% | 67.1% |
 | [Robust pulse retuning](tasks/pulse-retune-v4/instruction.md) | 66.7% | 66.7% | 66.7% |
-| [Post-quantum migration rehearsal](tasks/pqc-migration-v5/instruction.md) | 66.6% | 66.6% | 66.6% |
+| [Post-quantum migration rehearsal](https://github.com/itsloganmann/quantum-agent-bench-public/blob/d557b1a6e95cd99de7193b47b47ab53e55ca9bda/integrations/harbor/followup/band/tasks/pqc-migration-v5/instruction.md) | 66.6% | 66.6% | 66.6% |
 
 The scores measure independent outcomes. They include the probability a valid search meets its budget, balanced classification of missing detector events and qubit states, the rate of acceptable pulse fidelity, and the readiness rate for compatible fictional migration schedules. The best-outcome column shows the best available choices on the realized test data. This quantifies loss from uncertainty and operating conditions even when a model chooses the best option. The panel made the same selections or tied in total reward on these five tasks.
 
@@ -70,5 +84,3 @@ All ten low-effort showcase grades replayed on the same held-out inputs and grad
 ## All six reasoning settings
 
 At extra-high, max and ultra effort, all 30 showcase grades replayed on the same inputs and scorers as high effort. Both models again matched their earlier scores. Including the two separate original Garnet grades per effort, all 36 additional grades matched. Each model used one rollout per task and effort.
-
-Run the [export script](export.py) with a new private 32-byte hexadecimal seed and a split name. The agent container sees a calibration observation file. The independent outcomes stay inside the verifier container. The generator uses NumPy and Stim. Subsequent rollouts on new simulator cases have their own score receipts. [Earlier showcase versions](../README.md)
