@@ -16,6 +16,18 @@ Both models achieved the best observed score on four tasks. On readout, the thre
 
 All 192 checks with lost credit were linked to decisions in the final responses. Harbor 0.27.0 reproduced the reference and empty-submission checks for all five tasks with zero infrastructure errors. [Verified scores](results.json)
 
+## Which choices changed with effort?
+
+On Budgeted pulse search v4, GPT-6.3 Astra made the same 16 choices at Medium and High effort. Both scored 66.81%. Even with the test outcomes in hand, changing any choice could not have raised that score.
+
+Each row compares one GPT-6.3 Astra submission per effort with identical inputs and the same grader. The score measures weighted test outcomes. For example, a pulse search can miss its deadline or performance target even when the chosen option succeeds most often. The hindsight column selects the best observed option in each case after seeing the test data.
+
+| Simulated task | Version | Medium | High | Same choices | Best in hindsight |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Budgeted pulse search | pulse-budget-v4 | 66.81% | 66.81% | 16/16 | 66.81% |
+
+Matching choices do not identify how the model reached them. Decisions within one submission share a prompt. These comparisons cannot establish a typical effect of changing reasoning effort.
+
 ## Eight-model comparison
 
 All 40 high-effort rollouts were graded on the same five task versions and held-out cases. The six added models used the ChatGPT subscription. Each task score is the percentage of outcome credit awarded by its rubric.
