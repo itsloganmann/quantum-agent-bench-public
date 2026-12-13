@@ -38,6 +38,8 @@ Both submissions produced valid circuits on every case. The High submission
 priced the options more accurately on average. With one submission per effort,
 we cannot tell how consistently that difference would recur.
 
+GPT-6.2 Sol scored 84.84% at both High and Extra-high. Each submission produced eight valid circuits. The two submissions matched on simulated price error and two-qubit gate count in every case, averaging $0.554 in absolute error and 7.5 two-qubit gates per circuit. This completes Extra-high coverage for Sol across all 52 tasks. With one submission per effort, the comparison describes these two programs only.
+
 The project encoding reference scored 84.31% and the incomplete starter scored 45.40%.
 Three outputs used the wrong qubit order for a multiplexed rotation. One called an API
 absent from Qiskit 2.2.3. The top two agents in the original panel implemented the same open

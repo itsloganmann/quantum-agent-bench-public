@@ -2666,7 +2666,7 @@ European call pricing,European call pricing v0,,finance,gpt-6.2-astra,ultra,no_g
 European call pricing,European call pricing v0,,finance,gpt-6.2-sol,low,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.2-sol,medium,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.2-sol,high,verified,0.8484062749318437
-European call pricing,European call pricing v0,,finance,gpt-6.2-sol,xhigh,no_grade,
+European call pricing,European call pricing v0,,finance,gpt-6.2-sol,xhigh,verified,0.8484062749318435
 European call pricing,European call pricing v0,,finance,gpt-6.2-sol,max,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.2-sol,ultra,no_grade,
 European call pricing,European call pricing v0,,finance,gpt-6.1-terra,low,no_grade,
