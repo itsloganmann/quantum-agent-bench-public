@@ -7,12 +7,12 @@
   "name": "Readout drift",
   "short": "Readout",
   "part": "readout",
-  "line": "Tell 0 from 1 again after the readout signal drifts. Refit only if something really moved.",
-  "question": "A qubit was read out and calibrated this morning. Has the IQ signal drifted since, and how? Refit the discriminator only if something really changed.",
+  "line": "Detect readout drift and refit the discriminator when needed.",
+  "question": "Has the IQ signal changed since calibration? If so, how should the discriminator change?",
   "gets": "4,000 labelled calibration shots, and a few hundred new unlabelled shots from 8 runs, as points in the IQ plane.",
-  "returns": "A discriminator for each run, a changed call, the drift families and their sizes.",
+  "returns": "A discriminator per run, a drift decision and estimates of drift type and size.",
   "changes": "Phase rotation, phase ramp, gain drop, resonator shift, noise growth, T1 drop, and a change the device model does not describe.",
-  "grader": "State assignment error on fresh shots the agent never saw",
+  "grader": "State assignment error on held-out shots",
   "tools": "NumPy and SciPy simulator of dispersive readout",
   "sources": [
     [

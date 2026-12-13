@@ -1,7 +1,7 @@
 // Page wiring: load the data, draw the home page (hero, device, leaderboard, wall), and route
 // each link to the home page, a family page or a study page. The home page stays in the
 // document while another page is open, so the 3D chip is built once.
-import { D, S, $, esc, day, loadAll, fams, fam, scored, status } from './data.js'
+import { D, S, $, esc, loadAll, fams, fam, scored, status } from './data.js'
 import { renderBoard } from './board.js'
 import { renderWall, drawThumbs, counts } from './wall.js'
 import { familyPage } from './family.js'
@@ -14,6 +14,14 @@ const PAGES = {
 // name -> [page, section]. Family slugs are added from the registry. The last line keeps
 // links from earlier versions of the site working.
 const ROUTES = {
+  'codex-score-matrix': ['home', 'codex-score-matrix'],
+  'operating-windows-results': ['home', 'operating-windows-results'],
+  'qec-baselines': ['home', 'qec-baselines'],
+  'physical-readout': ['home', 'physical-readout'],
+  'disclosed-readout': ['home', 'disclosed-readout'],
+  'showcase-results': ['home', 'showcase-results'],
+  'quant-finance-pilot': ['home', 'quant-finance-pilot'],
+  'post-training-smoke': ['home', 'post-training-smoke'],
   home: ['home'], leaderboard: ['home', 'leaderboard'], tasks: ['home', 'tasks'], device: ['home', 'device'],
   'task-coverage': ['home', 'task-coverage'],
   controls: ['hard-tier', 'controls'], time: ['hard-tier', 'time'], shortcuts: ['hard-tier', 'shortcuts'],
@@ -35,8 +43,6 @@ function setBench(id) {
 
 function renderHero() {
   const all = fams()
-  const latest = [D.results.scored[1], D.tracks.structured.verified].sort().at(-1)
-  $('#kick').textContent = `${D.reg.version} · data as of ${day(latest)}`
   $('#ver').textContent = D.reg.version
   $('#benches').innerHTML = D.reg.benches.map((b) => {
     const mine = all.filter((f) => f.bench === b.id)

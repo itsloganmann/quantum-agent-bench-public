@@ -2,12 +2,9 @@
 
 **Quantum Agent Bench** · Logan Mann and Pranav Reddy · December 2026
 
-The agent writes an executable quantum circuit for a European call on a synthetic
-risk-neutral grid. Hidden cases vary strike, maturity, volatility, interest rates and
-dividends beyond the public examples. The scorer checks the index distribution and
-each conditional payoff probability, then measures simulated price error and circuit
-cost. The finite-grid weighted payoff sum is the exact classical reference for the same
-inputs. A continuous Black–Scholes–Merton evaluation measures grid bias separately.
+The agent encodes a European call payoff on a synthetic risk-neutral grid. Hidden cases vary strike, maturity, volatility, rates and dividends.
+
+The grader checks the index distribution and conditional payoff probabilities, then measures circuit cost and simulated pricing error. The exact weighted sum on the same grid isolates circuit error. A continuous Black–Scholes–Merton calculation measures grid bias.
 
 [Run the public Harbor examples](../integrations/harbor/followup/quant_finance_v0/)
 

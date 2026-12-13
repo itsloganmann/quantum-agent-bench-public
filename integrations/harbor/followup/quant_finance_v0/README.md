@@ -1,9 +1,6 @@
 # European call pricing on a small quantum circuit
 
-This is the public-example Harbor package for the Quantum Agent Bench pricing pilot.
-It includes two runnable public contracts and the same scoring method as the private
-eight-case development panel. Public example scores have a different denominator and
-should be labeled separately.
+Run two public contracts with the grader used for the eight development cases. Report these scores separately because the case counts differ. [Methods and results](../../../../docs/quant-finance-pilot.md)
 
     harbor trials start -p integrations/harbor/followup/quant_finance_v0 -a oracle
 

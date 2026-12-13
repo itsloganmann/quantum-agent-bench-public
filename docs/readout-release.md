@@ -1,8 +1,6 @@
 # Install and replay the public readout grader
 
-`qec-drift` 0.3.0 includes the readout grader and its calibration-only starter solution.
-The readout grader requires macOS with `/usr/bin/sandbox-exec`. It runs the solution
-in a separate process under that sandbox.
+Download the [`qec-drift` 0.3.0 wheel](https://doi.org/10.5281/zenodo.24754604). It includes the grader and a calibration-only solution. The grader runs the solution in a separate process under `/usr/bin/sandbox-exec` on macOS.
 
 From a fresh directory containing the release wheel, run:
 

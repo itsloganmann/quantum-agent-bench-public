@@ -1,0 +1,232 @@
+# Changes in repair quality across effort levels
+
+[All decoder studies](qec-baseline-calibration.md) · [Tool limits](qec-tool-budget.md)
+
+## Which repairs changed between Low and High effort?
+
+GPT-6.3 Astra passed **9 of 11** changed-condition tasks at each effort. Both reports identified the simulated condition exactly on all 11. The same number of passes hid two different outcomes.
+
+| Repair result | Tasks | Count |
+| --- | --- | ---: |
+| Both passed | 04, 05, 06, 07, 08, 11, 12, 14 | 8 |
+| Only Low passed | 13 | 1 |
+| Only High passed | 15 | 1 |
+| Neither passed | 09 | 1 |
+
+Each pair used the same task version and 300,000 simulated grading shots. Task 08 kept its restricted runtime. Task 10 Low was unscored, so the comparison covers 11 of 12 changed conditions. Both efforts passed all three stationary controls separately. Low made fewer logical errors on two changed tasks, tied on three and made more on six. These are single attempts on shared cases.
+
+### Task 15 on the same shots
+
+Both submissions identified the moving gate fault and all 20 affected sites. High made 308 logical errors and passed both repair checks. Low made 414 and exceeded both limits (353 for absolute repair and 332 for relative repair). The scores of 59.58% and 45.67% measure the reduction from ordinary matching.
+
+The last two columns show how Low changed errors relative to each row in an isolated replay.
+
+| Comparison | Errors | Fixed by Low | Introduced by Low |
+| --- | ---: | ---: | ---: |
+| Ordinary matching | 762 | 510 | 162 |
+| Nominal correlated matching | 401 | 18 | 31 |
+| Adaptive correlated matching | 309 | 48 | 153 |
+| GPT-6.3 Astra High | 308 | 48 | 154 |
+
+High corrected 28 errors from adaptive matching and introduced 27. Its one-error advantage is specific to this simulated batch.
+
+An equal score can also hide different mistakes. [GPT-6.2 Sol Max](qec-moving.md#sol-at-max-effort-on-original-error-correction-15) also made 414 errors. Against the same nominal correlated predictions, Sol fixed 17 errors and introduced 30. Low fixed 18 and introduced 31.
+
+Both Astra submissions contained an optional compiled refinement. It was unavailable in the replay sandbox. For each effort, forcing portable matching reproduced every prediction from the unmodified replay. The original High receipt recorded an error count without a prediction digest, so the paired counts describe the reconstructed outputs. The replay adds no model grades or hardware evidence.
+
+## How much did shot order matter on Task 14?
+
+On the same 300,000 simulated shots, GPT-6.3 Astra at Low and High effort correctly reported the moving gate fault and all affected sites. Both repairs passed. High made 302 logical errors. Low agreed on all but one prediction and made 303 errors. Their scores of 64.55% and 64.44% measure the reduction from 852 errors with ordinary matching.
+
+The choice of reference changes the conclusion. Low made 155 fewer errors than nominal correlated matching (458). Against adaptive matching (298), Low corrected 21 errors but introduced 26. The five extra errors describe this batch only.
+
+We replayed the Low decoder with the same matching step and changed how it used surrounding observations to locate the fault. The last two columns compare the submitted decoder with each alternative.
+
+| Observations used to infer the fault | Logical errors | Fixed by submission | Introduced by submission |
+| --- | ---: | ---: | ---: |
+| Current shot alone | 581 | 363 | 85 |
+| Earlier and current shots | 309 | 9 | 3 |
+| Full sequence (submitted) | 303 | 0 | 0 |
+
+Most of the reduction from 581 to 303 errors was already present when the decoder used only earlier and current shots. The optional compiled path was unavailable during grading. Forcing the portable fallback reproduced all 300,000 predictions. These offline controls add no grades and measure no hardware latency.
+
+## What changed the repair on Task 13?
+
+GPT-6.3 Astra correctly reported the moving fault, its mechanism and all affected sites at both Low and High effort. On the same 300,000 frozen simulated shots, Low passed both repair checks with **1,176 errors**. High missed both with **1,568**. The two submissions disagreed on 774 shots. Low fixed 583 errors and introduced 191 relative to High. This is one comparison between two submitted programs. It cannot establish a general effect of reasoning effort.
+
+The grade measures the reduction in errors relative to ordinary matching (1,972 errors). Low scored 40.37% and High scored 20.49%. Against adaptive matching (1,313 errors), Low corrected 321 mistakes and introduced 184. Where all three references agreed, Low prevented eight net errors on 298,013 shots. On the other 1,987 shots it prevented 129. The third reference was nominal correlated matching (1,502 errors).
+
+We varied two decisions in the Low program while keeping the matching method and shots fixed. The location list could stay as inferred from the visible deployment data or be revised from the unlabeled grading batch. The state estimate could use observations through the current shot or include later shots as well.
+
+| Candidate fault locations | Forward state estimate | State estimate using both directions |
+| --- | ---: | ---: |
+| Fixed from deployment | 1,543 | 1,499 |
+| Updated from the grading batch | 1,214 | 1,176 (submitted) |
+
+Updating the list reduced errors by 329 with forward estimates and 323 with both directions. Including later shots reduced errors by 44 with a fixed list and 38 with an updated list. Only the second row met the 1,328-error recovery limit. Even its forward column uses the batch to select locations, so it does not establish live decoding performance.
+
+The optional compiled search was unavailable in grading. Forcing the matching fallback reproduced every submitted prediction. These retrospective controls add no grades. The agent's separate development simulation is excluded.
+
+## How similar were the Task 11 decoders?
+
+On the original prompt, GPT-6.3 Astra Low identified the moving fault and passed all five checks. Its decoder made **370 logical errors on 300,000 frozen simulated shots**. The 58.00% grade measures the reduction of 511 errors relative to ordinary matching. Adaptive matching made four fewer errors than Low.
+
+| Comparison on the same shots | Errors | Errors Low corrected | Errors Low introduced | Net errors prevented by Low |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary nominal matching | 881 | 659 | 148 | 511 |
+| Nominal correlated matching | 509 | 204 | 65 | 139 |
+| Adaptive correlated matching | 366 | 23 | 27 | −4 |
+| GPT-6.3 Astra High | 369 | 0 | 1 | −1 |
+| Low with forward state selection only | 372 | 7 | 5 | 2 |
+
+Seven different decoder programs made 369 errors each. They were GPT-6.2 Astra at Medium, Extra-high, Max and Ultra, GPT-6.2 Sol at Medium and Max, and GPT-6.3 Astra at High. All 21 pairs agreed on every prediction. Compared with adaptive matching, each corrected 24 errors and introduced 27. Low agreed with this group on 299,999 shots and missed the remaining one. Across the 20 graded submissions, two beat adaptive matching. Agreement on these shots does not establish that the programs behave identically on new data.
+
+The Low submission used a sequence of detector observations to infer the fault location before applying correlated matching. It selected cases for further search, but the optional compiled routine was unavailable in the grader. Forcing the matching fallback reproduced all 300,000 submitted predictions. Choosing the best state at each step without tracing back through later observations gave 372 errors. These retrospective controls add no grades. The separate simulation used by the agent during development did not supply the graded predictions.
+
+## Did tied decoders make the same mistakes on Task 10?
+
+We compared all five pairs with equal logical error counts among the 19 graded submissions on the original prompt. Seven submissions contributed to these ties. We checked their binary predictions on the same 300,000 frozen simulated shots.
+
+| Submissions | Errors each | Shots with different predictions per pair | Errors shared per pair |
+|---|---:|---:|---:|
+| GPT-6.2 Astra Low and Max | 1,424 | 2 | 1,423 |
+| GPT-6.2 Astra Extra-high and Ultra, GPT-6.3 Astra High | 1,425 | 0 in all three pairs | 1,425 |
+| GPT-6.2 Astra Medium and GPT-6.2 Sol Low | 1,430 | 40 | 1,410 |
+
+In the last row, each submission was right on 20 of the 40 disagreements. In the middle row, all three fixed the same 141 errors from adaptive correlated matching and introduced the same 92. Matching on this sample does not establish that the implementations are equivalent on new data.
+
+**Separate unscored attempt.** GPT-6.3 Astra Low reported the moving fault correctly. Its decoder tried to launch a C++ compiler during grading. The sandbox denied the request, and the decoder had no fallback. The original instructions omitted this restriction. Replaying the unmodified submission reproduced the failure before any logical predictions were returned. The matrix leaves this score blank and excludes the attempt from the 19 grades. The agent's separate development simulation cannot supply a held-out score.
+
+## Where did Task 09 lose ground?
+
+GPT-6.3 Astra Low correctly reported the change on the original prompt and missed both repair thresholds. The submitted decoder made **3,769 logical errors** in 300,000 frozen simulated shots. Its 34.28% grade measures the reduction from ordinary matching. A stronger reference changes the comparison.
+
+| Reference | Reference errors | Errors Low fixed | Errors Low introduced | Net errors prevented |
+|---|---:|---:|---:|---:|
+| Ordinary matching | 5,735 | 3,575 | 1,609 | +1,966 |
+| Nominal correlated matching | 4,610 | 2,167 | 1,326 | +841 |
+| Adaptive correlated matching | 3,394 | 1,185 | 1,560 | −375 |
+
+**Most of the deficit came on shots where all three references agreed.** On those 293,859 shots, the references shared 1,837 errors. Low fixed 419 but introduced 731, for 312 additional errors. On the remaining 6,141 shots it fixed 766 adaptive errors and introduced 829, for 63 additional errors. High also lost ground in both groups, by 301 and 63 respectively. These are descriptive counts on shared shots. Agreement alone cannot tell a decoder which predictions to change.
+
+**Equal totals can hide different mistakes.** In an isolated replay the Low submission used its fallback path. Forcing that path reproduced every prediction. Omitting the backward step in its state estimate raised its error count to 3,778. The analogous forward-only control for High made exactly as many errors as the intact Low submission, 3,769, but the two disagreed on 536 shots. Each was correct on 268 of those. The controls still use information from the full batch. Neither is an online test or an additional grade.
+
+## What improved on Task 08?
+
+A decoder can improve by solving the original problem more accurately, by adapting to the changed noise, or both. We separated these effects in the GPT-6.3 Astra Low and High submissions on the restricted-runtime prompt. Both diagnosed the change correctly and passed all five checks. **A lower error count alone would not tell us whether they tracked the change.**
+
+We replayed each program on the same 300,000 simulated shots. In isolated copies we forced the original noise model, retained only a fixed background correction, or let the decoder track changes. We also stopped each variant after correlated matching or let it refine uncertain predictions using likelihoods. The table shows logical errors. Only the two entries in bold are graded submissions.
+
+| Noise model | Low, matching | Low, with refinement | High, matching | High, with refinement |
+|---|---:|---:|---:|---:|
+| Original | 2,724 | 1,938 | 2,724 | 1,896 |
+| Fixed background correction | 2,486 | 1,709 | 2,486 | 1,687 |
+| Changes tracked | 1,805 | **1,269** | 1,804 | **1,245** |
+
+Even with the original noise model, refinement beat the adaptive reference (2,092 errors) by 154 errors at Low and 196 at High. Given a correct diagnosis, both counts would satisfy the two numerical repair limits of 2,261 and 2,250 errors. These controls use the submitted algorithms, which were developed after seeing the deployment observations. They isolate use of a changing noise model during decoding. They do not test what an agent could design without those observations.
+
+**How much did tracking add?** Keeping refinement on, tracking instead of using the fixed background corrected 644 errors and introduced 204 at Low, preventing 440 net errors. At High it corrected 619 and introduced 177, preventing 442. The effects depend on the order of comparison. For High, refinement prevented 828 errors with the original model but 559 with tracking. Adding the largest improvements from each switch would overstate the benefit.
+
+### Paired results on the frozen test
+
+| Reference | Reference errors | Errors Low fixed | Errors Low introduced | Net prevented |
+|---|---:|---:|---:|---:|
+| Ordinary matching | 3,591 | 2,718 | 396 | 2,322 |
+| Nominal correlated matching | 2,724 | 1,802 | 347 | 1,455 |
+| Adaptive correlated matching | 2,092 | 1,118 | 295 | 823 |
+| GPT-6.3 Astra High | 1,245 | 77 | 101 | −24 |
+
+Low scored **64.66%** and High **65.33%**, both relative to ordinary matching. Before refinement the tracked decoders disagreed on three shots. The final submissions disagreed on 178. Of the adaptive reference's 2,092 errors, both submissions corrected 1,086, Low alone corrected 32 and High alone corrected 57. Both missed 917. The full batch was available to each decoder. These are retrospective controls on one draw and carry no new grades or hardware claims.
+
+Low's development simulation also produced 1,269 errors. We reconstructed its labeled rows from the logged simulation settings and verified that the two datasets differ even after removing row order. Ordinary matching made 3,839 errors in development and 3,591 on the frozen test. Only the latter test determined the grade.
+
+## Low and High effort on Task 07
+
+GPT-6.3 Astra Low made 6,765 logical errors and High made 6,767 on the same 300,000 simulated shots. Both passed all five checks. The two decoders agreed on 299,994 shots, so the two-error gap gives little reason to prefer one effort level.
+
+| Reference for Task 07 | Reference errors | Errors Low fixed | Errors Low introduced | Net prevented |
+|---|---:|---:|---:|---:|
+| Ordinary matching | 16,187 | 12,071 | 2,649 | 9,422 |
+| Nominal correlated matching | 15,950 | 11,586 | 2,401 | 9,185 |
+| Fitted to unlabeled observations | 9,394 | 4,088 | 1,459 | 2,629 |
+| GPT-6.3 Astra High | 6,767 | 4 | 2 | 2 |
+
+Low's **58.21%** reduction uses ordinary matching as the denominator. Among the 9,394 errors of the fitted decoder, both efforts fixed 4,088, High alone fixed two and both missed 5,304. On shots that the fitted decoder got right, High alone introduced four errors and both efforts introduced 1,459.
+
+### What did the grader execute?
+
+On 20,000 validation shots, Low's compiled search made 31 errors. The grader ran its matching fallback, which made 45 errors on those validation shots. We verified the path by placing a diagnostic stop in an isolated copy. The unmodified submission earned the grade.
+
+### How much did temporal context help?
+
+We changed only how the fallback combined evidence across shots. With neither direction of temporal inference it made 8,479 errors. With the forward pass it made 6,854. Adding the backward pass fixed 136 and introduced 47, leaving 6,765. All three variants still selected candidate sites using the whole batch. These retrospective controls measure the contribution of temporal inference on one frozen draw. They establish neither streaming performance nor hardware latency and add no grades.
+
+## Low and High effort on Task 06
+
+GPT-6.3 Astra Low made 1,673 logical errors and High made 1,670 on the same 300,000 simulated shots. Both passed the five checks. The two decoders disagreed on just five shots. Low fixed one error relative to High and introduced four. On Tasks 01 through 05 and 12, the Low and High submissions differed in source code but agreed on every prediction within each pair.
+
+| Reference for Task 06 | Reference errors | Errors Low fixed | Errors Low introduced | Net prevented |
+|---|---:|---:|---:|---:|
+| Ordinary matching | 3,129 | 2,059 | 603 | 1,456 |
+| Nominal correlated matching | 2,345 | 994 | 322 | 672 |
+| Fitted to unlabeled observations | 1,717 | 155 | 111 | 44 |
+
+Low's **46.53%** reduction uses ordinary matching as its denominator. Its compiled search made 34 errors in development on 20,000 validation shots. The grader used the matching fallback, which made 47 errors on those validation shots. An isolated copy with a diagnostic stop in that path confirmed the fallback. The unchanged submission earned the grade.
+
+### Does the choice of neighboring shots matter?
+
+We replayed each decoder with different amounts of context on the original shots. These retrospective checks add no grades.
+
+| GPT-6.3 Astra | Current shot alone | Current and earlier shots | Full submitted rule | Errors fixed / introduced by full vs earlier |
+|---|---:|---:|---:|---:|
+| Low | 1,943 | 1,695 | 1,673 | 37 / 15 |
+| High | 1,752 | 1,673 | 1,670 | 8 / 5 |
+
+Low used a centered 21-shot window. Moving it to end at the current shot exchanged ten later shots for ten earlier ones. The 37 corrections and 15 new errors persisted after excluding the 30 boundary positions where either window was incomplete. The single-shot control rescaled the current count to the same window length. For High, the earlier-only control removed the backward pass. These changes test different ways of using context. They do not establish a latency benefit or a hardware result.
+
+**Equal totals can hide different failures.** Low's submitted rule and High's earlier-only control each made 1,673 errors. They disagreed on 14 shots, with seven correct predictions unique to each. This is a comparison on one frozen draw.
+
+## Low effort on Task 05
+
+GPT-6.3 Astra correctly located a change in noise on one qubit and passed all five checks. Low, Medium and High made identical predictions on 300,000 frozen simulated grading shots. Each made 1,933 logical errors, a **54.69%** reduction against ordinary matching (4,266 errors). Nominal correlated matching made 3,780 errors. Against a decoder fitted to the unlabeled observations (2,143 errors), each fixed 634 errors and introduced 424. The net reduction of 210 errors describes one prediction pattern shared by all three effort settings.
+
+At Low effort, the compiled search made 47 errors on 20,000 validation shots during development. The same submission used its correlated matching fallback in the grader and made 64 errors on those validation shots. An isolated diagnostic copy raised a unique error at the fallback, confirming which path ran. Only the unchanged submission received a grade.
+
+At Medium effort, the agent reported 1,309 errors on a separate simulation it generated from its fitted model. The grader used a different sample and the submission’s fallback decoder. We confirmed the fallback with a diagnostic copy that stopped on entering that branch. A second copy using only correlated matching on the adjusted circuit reproduced all 300,000 graded predictions. Only the original submission counted toward the score.
+
+## Can one fitted rate match the Task 04 result?
+
+**Yes, by error count.** GPT-6.3 Astra at Medium effort correctly identified a global change in readout noise and passed all five checks. Low, Medium and High made identical predictions on the 300,000 frozen simulated shots. Each reduced 4,870 ordinary matching errors to 3,462, a **28.91%** reduction. Against the archived fitted pairwise decoder, each corrected 683 errors and introduced 514.
+
+We checked a simpler explanation for the repeated score. We replaced the nominal circuit’s common bit-flip probability with a single value estimated from the unlabeled deployment observations. With this change alone, correlated matching also made 3,462 errors. The two methods were both right on 296,536 shots and both wrong on 3,460. On four shots they disagreed, with two errors in each direction. The score alone cannot distinguish these decisions.
+
+Of the 21 model settings graded on Task 04, four had fewer errors than the single-rate fit, 15 tied and two had more. The bitwise comparison above covers the three GPT-6.3 Astra submissions. Equal counts on other submissions do not establish identical decisions.
+
+### Does the same assumption work on other tasks?
+
+We applied the same rule to every original-prompt task with this exact nominal circuit. Task 08 has a different runtime contract and is excluded. Each row uses 300,000 simulated grading shots. Fixes and introductions are relative to nominal correlated matching. The final column retains the strongest non-oracle comparator in the archived reference set.
+
+| Task | Estimated flip rate | Single-rate errors | Nominal correlated errors | Fixed | Introduced | Archived best errors |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 01 | 0.2918% | 752 | 749 | 0 | 3 | 734 |
+| 04 | 1.4959% | 3,462 | 4,536 | 1,682 | 608 | 3,631 |
+| 05 | 1.2635% | 3,713 | 3,780 | 1,053 | 986 | 2,143 |
+| 06 | 0.6875% | 2,348 | 2,345 | 307 | 310 | 1,717 |
+| 07 | 2.0773% | 15,954 | 15,950 | 6,356 | 6,360 | 9,394 |
+| 09 | 1.1532% | 4,739 | 4,610 | 1,171 | 1,300 | 3,394 |
+| 10 | 0.7483% | 2,142 | 2,217 | 350 | 275 | 1,474 |
+| 13 | 0.6309% | 1,513 | 1,502 | 160 | 171 | 1,313 |
+
+The fit improved on nominal correlated matching on three tasks and lost on five. It beat the archived best on Task 04 only. On the unchanged Task 01 it added three errors without fixing any. On Task 07 the net change of four additional errors masks 12,716 disagreements. A global rate adjustment is a useful comparison for the specific shift on Task 04. These results give little support for applying it indiscriminately.
+
+**Method.** This retrospective check was motivated by the known Task 04 tie. We fixed the rule before scoring these fits. We kept every other noise parameter unchanged and fitted one probability across all X_ERROR instructions, including reset and measurement. For each detector, multiply the sign factors (1 − 2q) of all independent errors that flip it in the undecomposed Stim model, where q is the probability of that error. Half of one minus that product is the predicted firing probability. Match the average of the 120 predictions to the observed fraction of fired detectors across 20,000 deployment shots (2,000 on Task 10). Solve on [0, 0.1] and keep the unrounded estimate. No grading labels enter the fit.
+
+We used Stim 1.16.0 and PyMatching 2.4.0 with correlations enabled on the decomposed model. A second calculation checked the fitted rates by bisection. Decoding the same shots in seven chunks reproduced every prediction. This analysis adds no grades and leaves the scoring rule and archived references unchanged. The fitted rate alone cannot distinguish measurement faults from reset faults.
+
+**Execution check.** During development the Medium submission logged 36 errors on 20,000 validation shots with a compiled search available. The unmodified grader replay made 49 on those same validation shots. In a temporary copy, an exception triggered only when the compiled library was unavailable. Both the validation and grading replays reached that branch. The unmodified grading replay reproduced the official result with the correlated fallback. The separate development simulation gives no grade for the compiled search on the frozen inputs.
+
+## Low effort on Task 04
+
+GPT-6.3 Astra correctly reported a global change in readout noise and passed all five checks. Low and High made the same 3,462 logical errors on the same 300,000 simulated grading shots. Ordinary nominal matching made 4,870 errors, so the benchmark score was **28.91%**. Nominal correlated matching made 4,536 errors. A separate decoder fitted to the unlabeled observations made 3,631. Against that fit, Low corrected 683 errors and introduced 514. The two effort settings provide one observed prediction pattern on this sample.
+
+The compiled search at Low effort made 37 errors on 20,000 validation shots during development. The grading environment ran the correlated matching fallback, which made 49 on those validation shots. A diagnostic copy confirmed the branch by raising a unique error there. All reported grades use the unmodified submissions.

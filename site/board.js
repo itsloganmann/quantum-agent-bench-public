@@ -82,7 +82,7 @@ export function hardTable(scope) {
     ${ids.map((id) => row(id, name[id])).join('')}
     <tr class="pending"><td colspan="${(ranked ? 6 : 3) + cols.length}">${esc(PENDING.join(', '))} <span class="stamp">pending</span> Not run on the hard tier yet.</td></tr>
     ${row('reference', 'Reference method', true)}${row('trivial', 'Floor: always answer "no change"', true)}</tbody></table></div>
-    <p class="foot">Pass rate: the share of tasks that pass the pass rule, with an approximate 95% interval from a bootstrap over ${R.composite.clusters} seed clusters.${ranked ? ' Rank: 1 plus the number of agents whose interval sits wholly above. Held-back families do not count.' : ''} ${ranked ? heldText : ''}${shown.length > cols.length ? ` ${cols.length ? `Columns: ${cols.length} of ${shown.length} families. ` : ''}Each family has its own column in the Matrix view.` : ''}</p>
+    <p class="foot">Pass rate: the share of tasks that meet the pass criteria, with an approximate 95% interval from a bootstrap over ${R.composite.clusters} seed clusters.${ranked ? ' Rank: 1 plus the number of agents whose interval sits wholly above. Held-back families do not count.' : ''} ${ranked ? heldText : ''}${shown.length > cols.length ? ` ${cols.length ? `Columns: ${cols.length} of ${shown.length} families. ` : ''}Each family has its own column in the Matrix view.` : ''}</p>
     ${short.length ? `<p class="foot"><sup>a</sup>Fewer than ${PROTOCOL.rollouts} rollouts finished: ${esc(short.join(', '))}.</p>` : ''}
     <p class="foot">All agents ran in ${STUDIES.hard.harness}, headless, with no network and the grader out of reach, ${d0 === d1 ? `on ${day(d0)}` : `from ${day(d0)} to ${day(d1)}`}. Minutes: shortest to longest rollout. ${esc(notes.join(' '))}</p>`
 }

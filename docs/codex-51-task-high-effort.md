@@ -1,6 +1,8 @@
 # 51-task Codex scorecard
 
-Eight Codex models ran the 51-task comparison at **high reasoning effort**. The scorecard covers 15 control-pulse, 15 error-correction, 15 readout, five showcase and one IQM Garnet task. Research reviewed all 408 rollouts. Five decoder rollouts had no measurable grade, leaving 403 scores.
+Eight models each attempted 51 tasks at high effort. Five decoder rollouts had no measurable grade. The table reports 403 scores across 408 rollouts. Use the 46 shared tasks to compare means.
+
+The study includes 15 tasks each in pulse control, error correction and readout, five showcase tasks and one IQM Garnet task. The [52-task matrix](../data/audits/codex-52-task-effort-scores.csv) adds option pricing.
 
 [Open the per-task PNG](quantum-agent-bench-51-eight-codex-high.png) · [Download the unrounded scores and task versions](../data/audits/benchmark-51-eight-codex-high.json)
 

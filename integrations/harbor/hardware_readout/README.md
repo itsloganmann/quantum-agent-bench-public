@@ -1,8 +1,8 @@
 # Hardware readout task
 
-The operator runs one hardware job on one physical qubit. The acquisition supports IQM Resonance Garnet and IBM Quantum Open Plan. For each shot, the circuit prepares a labeled state and records three sequential classical bits in separate registers. The model sees calibration counts and submits a rule for deciding the original preparation from the three bits. The verifier applies the rule to separate hardware shots. The score is the mean accuracy across the two preparations.
+One hardware job on IQM Resonance Garnet or IBM Quantum Open Plan produces two sets of shots. Each shot prepares one qubit and records three sequential readings in separate registers. The agent uses calibration counts to infer a rule for identifying the preparation. The grader averages accuracy across both labels on separate shots.
 
-This task measures assignment relative to the intended preparation. Errors can include imperfect preparation, readout and relaxation during the repeated measurements. The experiment does not establish that repeat measurements are independent, that physical drift occurred, or which hardware mechanism caused a particular mismatch. Preset publication order separates the two splits by submitted circuit instance. Claims about acquisition timing require additional evidence.
+Preparation errors, readout errors and relaxation can all affect the result. The protocol cannot establish independence, physical drift or a specific cause. The split follows circuit submission order. Acquisition timing requires separate evidence.
 
 ## Operator procedure
 

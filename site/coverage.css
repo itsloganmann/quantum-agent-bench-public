@@ -34,3 +34,11 @@
   .coverage-core, .coverage-detail { grid-template-columns: 1fr }
   .coverage-detail .cov-probes { grid-row: auto }
 }
+
+.evidence { scroll-margin-top: 6rem }
+.evidence > p { max-width: 75ch; color: var(--ink-2); line-height: 1.55; margin: 0.6rem 0 }
+.evidence .resources { display: flex; flex-wrap: wrap; gap: 0.5rem 1.3rem; margin: 1.2rem 0 2rem }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1.5rem 2.5rem }
+.findings section { scroll-margin-top: 6rem; border-top: 1px solid var(--rule); padding-top: 1rem }
+.findings h3 { margin: 0; font: 600 1.05rem/1.35 var(--f-ui) }
+.findings p { margin: 0.45rem 0 0; color: var(--ink-2); line-height: 1.55 }

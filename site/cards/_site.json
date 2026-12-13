@@ -4,12 +4,12 @@
     {
       "id": "chip",
       "name": "Chip",
-      "line": "Calibration under drift: readout, control pulses, flux lines."
+      "line": "Calibrate readout, control pulses and flux lines."
     },
     {
       "id": "qec",
       "name": "QEC",
-      "line": "Error correction under drift: diagnose the change, then repair or write the decoder."
+      "line": "Diagnose changes in noise and adapt a decoder."
     }
   ],
   "parts": [

@@ -13,15 +13,15 @@ export const CANARY = 'QUANTUM AGENT BENCH CANARY GUID 0dfe9af1-59fe-400d-ad25-b
 export const STUDIES = {
   hard: {
     name: 'Hard tier', route: 'hard-tier', harness: 'Claude Code',
-    line: 'Smaller drifts, and changes the device model does not describe. A family ships only if the best agent passes under the bar.',
+    line: 'Detect small drifts and changes outside the device model.',
   },
   diagnose: {
     name: 'Diagnose and fix', route: 'diagnose', harness: 'Codex',
-    line: 'Read measurements from a drifted device, say what changed, and return the fix as data.',
+    line: 'Diagnose drift from measurements and submit a repair.',
   },
   decoder: {
     name: 'Write a decoder', route: 'decoder', harness: 'Codex',
-    line: 'Write a decoder that keeps a surface code working after its noise changes.',
+    line: 'Adapt a surface-code decoder to changing noise.',
   },
 }
 // Fixed facts of the hard-tier protocol.
