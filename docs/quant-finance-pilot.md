@@ -40,6 +40,8 @@ we cannot tell how consistently that difference would recur.
 
 GPT-6.2 Astra scored 83.39% at Low and 84.84% at Medium, High and Ultra. GPT-6.2 Sol scored 84.84% at Low, High, Extra-high, Max and Ultra. All nine GPT-6.2 programs produced valid circuits on all eight cases. Each had the same mean absolute price error of $0.554. Astra at Low averaged 10 two-qubit gates per circuit. The other eight programs averaged 7.5 each. The composite includes circuit cost. Astra at Low and High had identical simulated price errors on each case, even though their composite scores differed. With one program per setting, this comparison cannot isolate the effect of reasoning effort.
 
+Across the full 52-task matrix, GPT-6.2 Astra has grades on every task at Low, Medium, High and Ultra. GPT-6.2 Sol has grades on every task at Low, High, Extra-high, Max and Ultra.
+
 The project encoding reference scored 84.31% and the incomplete starter scored 45.40%.
 Three outputs used the wrong qubit order for a multiplexed rotation. One called an API
 absent from Qiskit 2.2.3. The top two agents in the original panel implemented the same open
