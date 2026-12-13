@@ -281,6 +281,46 @@ The High to Ultra comparison includes six unchanged controls and 24 pairs with f
 
 There was one submission per setting. The rows reuse submissions and the two models share a generation. Equal counts can hide different predictions. These comparisons describe this archive and do not establish that changing effort caused a difference.
 
+## How much does one task change the result?
+
+Across the 11 original simulated fault tasks, each of six GPT-6.2 settings made fewer errors in total than the strongest archived non-oracle references. **Omit Task 07 and all six made more.** Omitting any other single task left at least five of the six ahead.
+
+We used the same 90 submissions as in the effort comparison above. The 11 tasks are 04–07 and 09–15. We set aside the unchanged controls (01–03) and the restricted runtime (08) for this comparison. Each task has 300,000 shots. For each task we used the strongest archived non-oracle result, fitted pairwise matching on Tasks 04–05 and offline adaptive matching on Tasks 06–07 and 09–15. Together these references made 24,400 errors across these 11 tasks, including 9,394 on Task 07 alone.
+
+### Errors prevented on the original fault tasks
+
+A positive number means fewer logical errors than the reference. The first numeric column counts tasks with fewer errors. The last two columns add up to the 11-task total.
+
+| GPT-6.2 setting | Tasks won out of 11 | All 11 | Task 07 alone | Other ten |
+| --- | ---: | ---: | ---: | ---: |
+| Astra Low | 7 | +1,848 | +2,053 | -205 |
+| Astra High | 6 | +2,028 | +2,625 | -597 |
+| Astra Ultra | 5 | +2,427 | +3,051 | -624 |
+| Sol Low | 6 | +435 | +912 | -477 |
+| Sol High | 5 | +514 | +1,595 | -1,081 |
+| Sol Ultra | 5 | +158 | +777 | -619 |
+
+Astra Ultra won on five of the 11 tasks. It prevented 3,051 errors on Task 07 and added 624 on net across the other ten. Counting task wins and adding up errors answer different questions.
+
+### Mean score and error count across all 15 tasks
+
+The picture changes when we include the three controls and Task 08. Five settings made fewer total errors than the references, and three still did after removing Task 07. The reference total across all 15 tasks was 27,341.
+
+| GPT-6.2 setting | Mean rubric score | Total errors | Net prevented | Net prevented without 07 |
+| --- | ---: | ---: | ---: | ---: |
+| Astra Low | 49.95% | 24,670 | +2,671 | +618 |
+| Astra High | 46.68% | 24,491 | +2,850 | +225 |
+| Astra Ultra | 47.11% | 24,091 | +3,250 | +199 |
+| Sol Low | 47.79% | 26,579 | +762 | -150 |
+| Sol High | 47.66% | 26,043 | +1,298 | -297 |
+| Sol Ultra | 46.43% | 27,363 | -22 | -799 |
+
+Astra Low had the highest mean score. Astra Ultra made 579 fewer errors. Each rubric score here measures the fraction of ordinary matching errors removed on that task. Averaging those fractions gives each task equal weight. Summing errors gives each simulated shot equal weight. The two summaries order seven of the 15 pairs of settings differently.
+
+**Reproduction.** Filter the [fixed score matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/dd8419bbddbed1d0679eff8fa56fce9c45769d5e/data/audits/codex-52-task-effort-scores.csv) to error correction, GPT-6.2 Astra and Sol, and Low, High and Ultra. All 90 grades are positive. Join the [reference counts](../data/audits/qec-headroom-by-condition-c5b0cf3.csv) by task. Round `ordinary_errors × (1 − score_0_to_1)` to the nearest integer. Subtract that count from `best_archived_non_oracle_errors` on each task and sum the differences within each setting. Repeat the sum leaving out one task at a time, keeping the model and effort fixed.
+
+This retrospective comparison retains all grades, including [incomplete tool records](qec-tool-budget.md). It measures decoder errors separately from qualification. The reference was selected on each frozen sample. All settings share shots within a task, and there was one submission per setting and task. These checks do not establish how often a repair will work on new draws or which task mix a device will encounter.
+
 ## How many improvements are distinguishable?
 
 ### Where the Task 06 submissions disagreed
