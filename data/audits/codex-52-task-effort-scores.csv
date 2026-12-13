@@ -520,7 +520,7 @@ Control pulses 10,operating-windows-v2,,control-pulses,gpt-5.6-luna,high,verifie
 Control pulses 10,operating-windows-v2,,control-pulses,gpt-5.6-luna,xhigh,verified,0.6930694580078125
 Control pulses 10,operating-windows-v2,,control-pulses,gpt-5.6-luna,max,verified,0.6967926025390625
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,low,no_grade,
-Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,verified,0.7034759521484375
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,high,verified,0.7034759521484375
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-6.3-astra,max,no_grade,
@@ -572,7 +572,7 @@ Control pulses 11,operating-windows-v2,,control-pulses,gpt-5.6-luna,high,verifie
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-5.6-luna,xhigh,verified,0.7021331787109375
 Control pulses 11,operating-windows-v2,,control-pulses,gpt-5.6-luna,max,verified,0.7021331787109375
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,low,no_grade,
-Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,medium,verified,0.696502685546875
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,high,verified,0.696502685546875
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
 Control pulses 12,operating-windows-v2,,control-pulses,gpt-6.3-astra,max,no_grade,
