@@ -1,0 +1,16 @@
+task,ordinary_errors,reference_errors,grades,wins,ties,losses,wins_below_cutoff,nonwins_at_or_above_cutoff
+Error correction 01,1004,734,20,2,0,18,2,0
+Error correction 02,172,63,21,8,0,13,0,10
+Error correction 03,169,52,21,5,1,15,0,13
+Error correction 04,4870,3631,21,19,0,2,19,0
+Error correction 05,4266,2143,21,18,0,3,0,0
+Error correction 06,3129,1717,21,18,0,3,0,0
+Error correction 07,16187,9394,18,17,0,1,4,0
+Error correction 08,3591,2092,21,16,0,5,0,0
+Error correction 09,5735,3394,20,4,0,16,4,0
+Error correction 10,2724,1474,19,10,0,9,0,0
+Error correction 11,881,366,20,2,0,18,0,9
+Error correction 12,989,361,19,8,0,11,0,2
+Error correction 13,1972,1313,20,4,0,16,4,0
+Error correction 14,852,298,19,3,0,16,0,11
+Error correction 15,762,309,19,4,0,15,0,4

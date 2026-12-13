@@ -6,6 +6,7 @@ A correct diagnosis alone does not guarantee a better decoder.
 
 ## Key comparisons
 
+- **Reading a score.** GPT-6.3 Astra High scored 28.91% on Task 04 and saved 169 errors against the stronger reference. At 64.55% on Task 14 it made four more. [Why one cutoff misclassifies at least 82 of 300 grades](qec-score-cutoff.md)
 - **Equal scores.** Three submissions each made 1,669 logical errors on Task 06. On six of 300,000 shots, one decoder disagreed with the other two. [Compare their predictions](qec-baselines.md#where-the-task-06-submissions-disagreed)
 - **Model selection.** On 11 simulations with changed noise, at least one of seven high-effort models beat the strongest archived non-oracle decoder on each task. No single model won more than seven. [Selection test](qec-baselines.md#choosing-a-model-without-using-the-target-score)
 - **Reference choice.** On ten simulated tasks, 44 of 195 submissions beat fitted matching and lost to offline adaptive matching on the same shots. The references use different inputs, so the comparison cannot isolate an algorithmic advantage. [Compare the inputs and errors](qec-baselines.md#when-does-the-reference-change-the-answer)
