@@ -26,10 +26,17 @@ finite-shot accuracy and two-qubit cost. A failed circuit earns zero for its cas
 | GPT-6 Luna | 42.34% | 8/8 | $9.177 |
 | GPT-5.6 Luna | 42.34% | 8/8 | $9.177 |
 
-A later [GPT-6.3 Astra High run](../data/audits/codex-52-task-effort-scores.csv)
-on the same task version scored 84.84% with eight valid circuits out of eight
-and a simulated mean absolute price error of $0.554. This ninth submission
-was evaluated in simulation only.
+We later tested [GPT-6.3 Astra](../data/audits/codex-52-task-effort-scores.csv)
+on the same eight simulated cases at two reasoning efforts.
+
+| Reasoning effort | Composite | Valid circuits | Simulated price MAE |
+| --- | ---: | ---: | ---: |
+| Medium | 32.60% | 8/8 | $4.598 |
+| High | 84.84% | 8/8 | $0.554 |
+
+Both submissions produced valid circuits on every case. The High submission
+priced the options more accurately on average. With one submission per effort,
+we cannot tell how consistently that difference would recur.
 
 The project encoding reference scored 84.31% and the incomplete starter scored 45.40%.
 Three outputs used the wrong qubit order for a multiplexed rotation. One called an API
