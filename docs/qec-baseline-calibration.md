@@ -8,6 +8,7 @@ A correct diagnosis alone does not guarantee a better decoder.
 
 - **Model selection.** On 11 simulations with changed noise, at least one of seven high-effort models beat the strongest archived non-oracle decoder on each task. No single model won more than seven. [Selection test](qec-baselines.md#choosing-a-model-without-using-the-target-score)
 - **Joint success.** Of 296 grades, 248 met the tool and logging checks. Of those, 102 passed the required checks, matched the diagnosis fields and beat the strongest archived non-oracle reference. [Eligibility and results](qec-diagnosis.md#how-often-did-two-models-diagnose-and-improve)
+- **Passing repairs.** On Task 05, two High-effort submissions diagnosed the same change correctly and passed all five checks. One made 453 fewer errors than fitted pairwise matching and the other made 329 more. [Compare the repairs](qec-diagnosis.md#can-a-passing-decoder-lose-to-a-stronger-reference)
 - **Execution limits.** The earlier 277-grade audit used a different snapshot. [Tool counts and exclusions](qec-tool-budget.md)
 
 [Study guide](README.md) · [Failure analysis](failure-taxonomy.md) · [Calibration history](score-history.md)
