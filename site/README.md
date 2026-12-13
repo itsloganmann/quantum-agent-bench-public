@@ -6,7 +6,7 @@ Serve the checked-in files with no build step.
 uv run python -m http.server 8000 --directory site
 ```
 
-The homepage summarizes the current score matrix. The interactive tables cover earlier studies. Rebuild the tables and task cards from the public snapshots.
+The results page summarizes the current score matrix. The interactive tables cover earlier studies. Rebuild the tables and task cards from the public snapshots.
 
 ```sh
 uv run python site/build_tracks.py
@@ -15,6 +15,12 @@ uv run python site/build_registry.py
 
 Keep every site file below 600 lines. The Cloudflare Pages project uses this
 directory as the static deployment output.
+
+## Homepage and results
+
+Keep the leaderboard and task graphs together on the homepage. Publish score
+updates, audit notes and per-task comparisons in `site/results/index.html`.
+Keep its topic links and section IDs stable so bookmarks continue to work.
 
 ## Blog
 

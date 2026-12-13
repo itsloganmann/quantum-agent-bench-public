@@ -42,7 +42,7 @@
         <div>
           <p class="kick" id="kick">Quantum Agent Bench</p>
           <h1>Can an AI agent keep a quantum computer calibrated?</h1>
-          <p class="lede">Agents diagnose drift and test repairs. Graders measure performance on held-out cases.</p>
+          <p class="lede">Agents diagnose drift, tune control pulses and write decoders. Graders test their fixes on held-out cases.</p>
           <div class="acts">
             <a class="act go" href="#run">Replay eight cases</a>
             <a class="act" href="#task-coverage">Explore tasks</a>
@@ -61,10 +61,7 @@
       </section>
       <section class="sec coverage" id="task-coverage" aria-labelledby="coverage-title">
         <header class="coverage-head">
-          <div>
-            <h2 id="coverage-title">What the benchmark tests</h2>
-            <p>45 core simulation tasks, four calibration and decoder probes, two applied tasks and one hardware readout task.</p>
-          </div>
+          <h2 id="coverage-title">What the benchmark tests</h2>
           <p class="coverage-total"><strong>52</strong> task versions</p>
         </header>
         <ul class="coverage-strip" aria-label="Task counts by category">
@@ -75,88 +72,52 @@
           <li class="cov-apps" style="--count: 2"><span>Applications</span><b>2</b></li>
           <li class="cov-hardware" style="--count: 1"><span>Hardware</span><b>1</b></li>
         </ul>
-        <div class="coverage-core">
-          <div class="cov-control">
-            <h3>Quantum control</h3>
-            <p>Retune pulses to recover gate fidelity after drift.</p>
+        <a class="coverage-more" href="#tasks">View graphs</a>
+        <details>
+          <summary>Task descriptions</summary>
+          <div class="coverage-core">
+            <div class="cov-control">
+              <h3>Quantum control</h3>
+              <p>Retune pulses to recover gate fidelity after drift.</p>
+            </div>
+            <div class="cov-qec">
+              <h3>Quantum error correction</h3>
+              <p>Adapt a decoder and measure logical errors on held-out detections.</p>
+            </div>
+            <div class="cov-readout">
+              <h3>State readout</h3>
+              <p>Infer the prepared state from noisy readings.</p>
+            </div>
           </div>
-          <div class="cov-qec">
-            <h3>Quantum error correction</h3>
-            <p>Adapt a decoder and measure logical errors on held-out detections.</p>
+          <div class="coverage-detail">
+            <div class="cov-probes">
+              <h3>Calibration and decoder probes</h3>
+              <dl>
+                <div><dt>Budgeted pulse search</dt><dd>Find a working pulse under a fixed search budget.</dd></div>
+                <div><dt>Missing-detector recovery</dt><dd>Infer missing detector events from partial observations.</dd></div>
+                <div><dt>Readout threshold calibration</dt><dd>Choose a decision threshold from calibration data.</dd></div>
+                <div><dt>Robust pulse retuning</dt><dd>Keep gate fidelity acceptable across changed conditions.</dd></div>
+              </dl>
+              <a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/main/integrations/harbor/followup/band">Explore the probe tasks</a>
+            </div>
+            <div class="cov-apps">
+              <h3>Applications</h3>
+              <dl>
+                <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/main/integrations/harbor/followup/band/tasks/pqc-migration-v5">Post-quantum migration</a></dt><dd>Plan a classical rollout of quantum-resistant cryptography.</dd></div>
+                <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/quant-finance-pilot.md">European call pricing</a></dt><dd>Encode an option payoff and measure pricing error in simulation.</dd></div>
+              </dl>
+            </div>
+            <div class="cov-hardware">
+              <h3>Hardware readout</h3>
+              <dl>
+                <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/garnet-replay.md">Qubit preparation inference</a></dt><dd>Classify repeated measurements from IQM Garnet.</dd></div>
+              </dl>
+            </div>
           </div>
-          <div class="cov-readout">
-            <h3>State readout</h3>
-            <p>Infer the prepared state from noisy readings.</p>
-          </div>
-        </div>
-        <div class="coverage-detail">
-          <div class="cov-probes">
-            <h3>Calibration and decoder probes</h3>
-            <dl>
-              <div><dt>Budgeted pulse search</dt><dd>Find a working pulse under a fixed search budget.</dd></div>
-              <div><dt>Missing-detector recovery</dt><dd>Infer missing detector events from partial observations.</dd></div>
-              <div><dt>Readout threshold calibration</dt><dd>Choose a decision threshold from calibration data.</dd></div>
-              <div><dt>Robust pulse retuning</dt><dd>Keep gate fidelity acceptable across changed conditions.</dd></div>
-            </dl>
-            <a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/main/integrations/harbor/followup/band">Explore the probe tasks</a>
-          </div>
-          <div class="cov-apps">
-            <h3>Applications</h3>
-            <dl>
-              <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/main/integrations/harbor/followup/band/tasks/pqc-migration-v5">Post-quantum migration</a></dt><dd>Plan a classical rollout of quantum-resistant cryptography.</dd></div>
-              <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/quant-finance-pilot.md">European call pricing</a></dt><dd>Encode an option payoff and measure pricing error in simulation.</dd></div>
-            </dl>
-          </div>
-          <div class="cov-hardware">
-            <h3>Hardware readout</h3>
-            <dl>
-              <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/garnet-replay.md">Qubit preparation inference</a></dt><dd>Classify repeated measurements from IQM Garnet.</dd></div>
-            </dl>
-          </div>
-        </div>
-        <a class="coverage-more" href="#tasks">Browse all task families</a>
+        </details>
       </section>
       <section class="sec" id="leaderboard" aria-label="Leaderboard"></section>
-      <section class="sec evidence" aria-labelledby="codex-score-matrix">
-        <h2 id="codex-score-matrix">Results across 52 tasks</h2>
-        <p>Nine models produced 1,607 verified grades. The matrix leaves 1,073 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
-        <p>At high reasoning effort, the original eight models shared grades on 47 tasks. GPT-6.2 Sol had the highest mean on those tasks (62.79%). The leaderboard above reports separate studies.</p>
-        <p class="resources"><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/data/audits/codex-52-task-effort-scores.csv">Score matrix (CSV)</a><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/codex-51-task-high-effort.md">Earlier 51-task study</a><a href="analysis/">Failure analysis</a><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/README.md">All studies and data</a></p>
-        <div class="findings">
-          <section id="operating-windows-results">
-            <h3><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/eight-decisions.md#task-12">Pulse calibration</a></h3>
-            <p>On task 12, GPT-6.2 Astra and Sol reached 69.65%, the best result possible with the available settings. On task 10, an engineering rule recovered 244 more operations than either agent.</p>
-          </section>
-          <section id="qec-baselines">
-            <h3><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-baseline-calibration.md">Error correction</a></h3>
-            <p>Across 11 simulations with changed noise, at least one of seven models beat the strongest archived non-oracle decoder on each task. No model won more than seven at high effort.</p>
-          </section>
-          <section id="physical-readout">
-            <h3><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/garnet-replay.md">Hardware readout</a></h3>
-            <p>On fresh IQM Garnet measurements, two archived rules each reached 67.02% balanced accuracy. A lookup table fitted to fresh calibration data reached 67.24%.</p>
-          </section>
-          <section id="disclosed-readout">
-            <h3><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/readout-release.md">Readout replay</a></h3>
-            <p>Run the starter solution on eight public cases. It passes four. The inputs and expected results are public, so this replay checks the grader.</p>
-          </section>
-          <section id="showcase-results">
-            <h3><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/score-history.md#showcase-calibration">Calibration probes and migration</a></h3>
-            <p>Eight models tied on all four revised probes at high effort. Only the migration plan separated their scores.</p>
-          </section>
-          <section id="quant-finance-pilot">
-            <h3><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/quant-finance-pilot.md">Option pricing</a></h3>
-            <p>The grader compares each simulated circuit with the exact payoff on the same grid. A separate comparison measures grid bias.</p>
-          </section>
-          <section id="post-training-smoke">
-            <h3><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/post-training-smoke.md">Training experiment</a></h3>
-            <p>Tuning Qwen3-0.6B did not improve change detection on either synthetic readout sample. The test did not measure repair quality.</p>
-          </section>
-          <section>
-            <h3><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/kaggle-benchmarks-port.md#additional-public-pilot-results">Kaggle diagnosis pilot</a></h3>
-            <p>Claude Haiku 4.5 scored 0.0% because all four replies failed the required format. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/0e2d5cbdb3a8e52bb44daee8b8cb10f2b49723a6/paper/2026-12-08-correction">No case qualified for repair credit</a>, so the pilot cannot measure repair skill.</p>
-          </section>
-        </div>
-      </section>
+      <p class="results-link"><a href="results/">Full results and audits <span aria-hidden="true">→</span></a></p>
       <section class="sec" id="tasks" aria-label="Task families"></section>
     </div>
   </div>

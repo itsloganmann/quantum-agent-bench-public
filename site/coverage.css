@@ -22,7 +22,12 @@
 .coverage-core p, .coverage dd { margin: 0; color: var(--ink-2); font-size: 13.5px; line-height: 1.4 }
 .coverage dl { display: grid; gap: 8px; margin: 0 }
 .coverage dt { font-size: 13.5px; font-weight: 600 }
-.coverage-detail > div > a, .coverage-more { display: inline-block; margin-top: 9px; font-size: 13px }
+.coverage-detail > div > a { display: inline-block; margin-top: 9px; font-size: 13px }
+.coverage-more, .coverage summary, .results-link { font: 500 13px/1.5 var(--f-mono); color: var(--acc) }
+.coverage-more { float: right; padding: 6px 0 }
+.coverage summary { cursor: pointer; width: fit-content; padding: 6px 0; margin-bottom: 8px }
+.results-link { margin: 6px 0 0 }
+.results-link a { display: inline-block; padding: 6px 0 }
 @media (max-width: 840px) {
   .coverage-strip { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   .coverage-detail { grid-template-columns: repeat(2, minmax(0, 1fr)) }
@@ -34,11 +39,3 @@
   .coverage-core, .coverage-detail { grid-template-columns: 1fr }
   .coverage-detail .cov-probes { grid-row: auto }
 }
-
-.evidence { scroll-margin-top: 6rem }
-.evidence > p { max-width: 75ch; color: var(--ink-2); line-height: 1.55; margin: 0.6rem 0 }
-.evidence .resources { display: flex; flex-wrap: wrap; gap: 0.5rem 1.3rem; margin: 1.2rem 0 2rem }
-.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1.5rem 2.5rem }
-.findings section { scroll-margin-top: 6rem; border-top: 1px solid var(--rule); padding-top: 1rem }
-.findings h3 { margin: 0; font: 600 1.05rem/1.35 var(--f-ui) }
-.findings p { margin: 0.45rem 0 0; color: var(--ink-2); line-height: 1.55 }

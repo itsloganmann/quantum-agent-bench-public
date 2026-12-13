@@ -14,14 +14,6 @@ const PAGES = {
 // name -> [page, section]. Family slugs are added from the registry. The last line keeps
 // links from earlier versions of the site working.
 const ROUTES = {
-  'codex-score-matrix': ['home', 'codex-score-matrix'],
-  'operating-windows-results': ['home', 'operating-windows-results'],
-  'qec-baselines': ['home', 'qec-baselines'],
-  'physical-readout': ['home', 'physical-readout'],
-  'disclosed-readout': ['home', 'disclosed-readout'],
-  'showcase-results': ['home', 'showcase-results'],
-  'quant-finance-pilot': ['home', 'quant-finance-pilot'],
-  'post-training-smoke': ['home', 'post-training-smoke'],
   home: ['home'], leaderboard: ['home', 'leaderboard'], tasks: ['home', 'tasks'], device: ['home', 'device'],
   'task-coverage': ['home', 'task-coverage'],
   controls: ['hard-tier', 'controls'], time: ['hard-tier', 'time'], shortcuts: ['hard-tier', 'shortcuts'],
@@ -29,6 +21,11 @@ const ROUTES = {
   definitions: ['method', 'definitions'], limits: ['method', 'limits'], canary: ['method', 'canary'], rebuild: ['method', 'rebuild'], run: ['method', 'run'], changelog: ['cite', 'changelog'],
   data: ['readout', 'sees'], breakdown: ['hard-tier', 'families'], defs: ['method', 'definitions'], 'tasks-h': ['hard-tier'],
 }
+// Keep bookmarked sections working after moving the long reports off the homepage.
+const RESULT_SECTIONS = new Set([
+  'codex-score-matrix', 'disclosed-readout', 'physical-readout', 'quant-finance-pilot',
+  'showcase-results', 'qec-baselines', 'post-training-smoke', 'operating-windows-results',
+])
 const PER_PART = 4 // families listed beside the chip for one device part
 let chip = null
 let current = null
@@ -88,6 +85,10 @@ function resolve(name) {
 
 function route() {
   const name = decodeURIComponent(location.hash.slice(1))
+  if (RESULT_SECTIONS.has(name)) {
+    location.replace('results/#' + name)
+    return
+  }
   const [page, sec] = resolve(name)
   const home = page === 'home'
   if (current === 'home' && !home) homeY = scrollY
