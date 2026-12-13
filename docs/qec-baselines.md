@@ -302,6 +302,39 @@ A positive number means fewer logical errors than the reference. The first numer
 
 Astra Ultra won on five of the 11 tasks. It prevented 3,051 errors on Task 07 and added 624 on net across the other ten. Counting task wins and adding up errors answer different questions.
 
+### Does the choice of decoder change the conclusion?
+
+**Yes.** Leave out Task 07 and compare the same submissions on the remaining ten tasks. Fitted pairwise matching made 16,903 errors. The six settings made 15,211 to 16,087. Each saved **816 to 1,692 errors** against fitted matching, yet each made **205 to 1,081 more** than the strongest archived non-oracle references. Switching the comparator changes the margin by 1,897 errors for every setting.
+
+For example, on Task 10, Sol High made 2,225 errors. That is 55 fewer than fitted matching and 751 more than offline adaptive matching. A claim that this program improved the decoder needs to name the decoder it replaced.
+
+The same result holds when we compare two fixed methods on the eight remaining tasks that have both references (06 and 09–15). Offline adaptive matching made 9,232 errors. Each submission set fell between that count and the 11,129 errors from fitted matching, with totals from 9,816 to 10,692.
+
+<details>
+<summary>Logical errors per 300,000 simulated shots on each task</summary>
+
+| Task | Fitted | Strongest | Astra Low | Astra High | Astra Ultra | Sol Low | Sol High | Sol Ultra |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 04 | 3,631 | 3,631 | 3,462 | 3,462 | 3,462 | 3,462 | 3,462 | 3,462 |
+| 05 | 2,143 | 2,143 | 1,933 | 1,933 | 1,933 | 1,849 | 1,933 | 1,933 |
+| 06 | 1,871 | 1,717 | 1,670 | 1,670 | 1,670 | 1,670 | 1,671 | 1,670 |
+| 07 | 15,632 | 9,394 | 7,341 | 6,769 | 6,343 | 8,482 | 7,799 | 8,617 |
+| 09 | 3,557 | 3,394 | 3,826 | 3,750 | 3,805 | 3,815 | 3,796 | 3,742 |
+| 10 | 2,280 | 1,474 | 1,424 | 1,420 | 1,425 | 1,430 | 2,225 | 1,696 |
+| 11 | 538 | 366 | 313 | 596 | 369 | 528 | 253 | 581 |
+| 12 | 579 | 361 | 353 | 353 | 567 | 497 | 558 | 407 |
+| 13 | 1,428 | 1,313 | 1,501 | 1,505 | 1,482 | 1,461 | 1,502 | 1,515 |
+| 14 | 472 | 298 | 316 | 501 | 504 | 508 | 304 | 214 |
+| 15 | 404 | 309 | 413 | 413 | 413 | 263 | 383 | 405 |
+| All 11 | 32,535 | 24,400 | 22,552 | 22,372 | 21,973 | 23,965 | 23,886 | 24,242 |
+| Without 07 | 16,903 | 15,006 | 15,211 | 15,603 | 15,630 | 15,483 | 16,087 | 15,625 |
+
+Fitted means pairwise matching fitted to detector correlations. Strongest uses the same fitted counts on 04 and 05 and [offline adaptive matching](../data/audits/qec-reference-inputs-15fde47.csv) on the other rows. Lower is better. Subtract a model column from the reference column to recover net errors prevented. The ten-task totals cover three million shots per setting. All six settings reuse the same shots.
+
+</details>
+
+We chose this check after observing the large contribution of Task 07. It describes these archived simulations. It cannot establish which method to deploy on a new fault, how many individual errors changed in each direction, or whether a diagnosis was correct.
+
 ### Mean score and error count across all 15 tasks
 
 The picture changes when we include the three controls and Task 08. Five settings made fewer total errors than the references, and three still did after removing Task 07. The reference total across all 15 tasks was 27,341.

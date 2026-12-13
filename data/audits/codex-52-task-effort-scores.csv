@@ -1,6 +1,6 @@
 task,task_version,prompt_revision,environment,model,reasoning_effort,state,score_0_to_1
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,low,no_grade,
-Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,medium,no_grade,
+Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,medium,verified,0.7656917916807606
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,high,verified,0.2225693104462763
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,xhigh,no_grade,
 Control pulses 01,original three-environment evaluation,,control-pulses,gpt-6.3-astra,max,no_grade,
@@ -1664,7 +1664,7 @@ Readout 02,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7483825683
 Readout 02,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.748382568359375
 Readout 02,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.748382568359375
 Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,low,no_grade,
-Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,medium,verified,0.643098226551767
 Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,high,verified,0.6455710628200325
 Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,xhigh,no_grade,
 Readout 03,original three-environment evaluation,,readout,gpt-6.3-astra,max,no_grade,
