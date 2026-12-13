@@ -263,6 +263,24 @@ On Tasks 01, 09 and 13, none of the six decoders beat the stronger reference, ev
 
 This is a retrospective comparison. The models share a generation, each task reuses one sample, and the stronger reference was selected on that sample. The results describe the available submissions. They do not estimate how often a new run will improve or whether increasing effort causes an improvement.
 
+## Does higher effort reduce logical errors?
+
+For GPT-6.2 Astra and Sol, increasing effort from High to Ultra gave **10 reductions, 10 ties and 10 increases** in logical errors. Each comparison holds the model and task fixed. We paired the same 90 submissions from the preceding table, using the same 300,000 simulated shots within each task.
+
+| Effort change | Fewer errors | Equal count | More errors | Gained qualification | Lost qualification | Qualified at both | Qualified at neither |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Low to High | 8 | 10 | 12 | 5 | 4 | 8 | 13 |
+| High to Ultra | 10 | 10 | 10 | 2 | 8 | 5 | 15 |
+| Low to Ultra | 6 | 11 | 13 | 3 | 8 | 4 | 15 |
+
+Each row compares the two models on 15 tasks. Read the first three counts as changes in decoder errors and the last four as changes in qualification. A qualifying submission beat the strongest archived non-oracle reference, passed all five checks, gave a strictly correct report and had complete tool records within budget. Of 30 submissions at each effort, 12 qualified at Low, 13 at High and 7 at Ultra.
+
+The High to Ultra comparison includes six unchanged controls and 24 pairs with faults. Among the fault pairs, nine improved, six tied and nine worsened. Restricted-runtime Task 08 contributed one improvement and one regression. Across all tasks, 19 pairs had complete tool records within budget at both efforts. Within those 19, four improved, eight tied and seven worsened.
+
+[Task 07](qec-low.md#astra-at-ultra-effort-on-original-error-correction-07) illustrates why the two comparisons differ. Astra made 6,769 errors at High and 6,343 at Ultra. Both beat the adaptive reference at 9,394 errors. The Ultra log had 35 tool starts and 34 matching completions, so only High qualified under the additional record check. This leaves both published grades unchanged.
+
+There was one submission per setting. The rows reuse submissions and the two models share a generation. Equal counts can hide different predictions. These comparisons describe this archive and do not establish that changing effort caused a difference.
+
 ## How many improvements are distinguishable?
 
 ### Where the Task 06 submissions disagreed
