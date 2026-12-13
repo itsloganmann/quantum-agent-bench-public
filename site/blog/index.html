@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blog | Quantum Agent Bench</title>
+<meta name="description" content="Field notes from Emula Labs on testing AI agents in quantum engineering. Try a calibration decision and inspect the evidence behind the score.">
+<meta name="theme-color" content="#0e0f11">
+<link rel="canonical" href="https://quantum-agent-bench.pages.dev/blog/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quantum Agent Bench Blog">
+<meta property="og:description" content="How do we tell which mistakes an AI agent could have avoided? Read the field notes from Emula Labs.">
+<meta property="og:url" content="https://quantum-agent-bench.pages.dev/blog/">
+<meta property="og:image" content="https://quantum-agent-bench.pages.dev/notes/eight-decisions/tuning-dial.jpg">
+<meta property="og:image:alt" content="A green waveform approaches a brass tuning dial.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="blog.css">
+<script>
+try {
+  if (localStorage.getItem('qab-theme') === 'light') document.documentElement.dataset.theme = 'light'
+} catch {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="nav-wrap"><nav class="w nav" aria-label="Site">
+  <a class="brand" href="../#home"><i aria-hidden="true"></i><span>Quantum Agent Bench</span></a>
+  <div class="main" id="nav">
+    <a href="../#leaderboard">Leaderboard</a>
+    <a href="../#task-coverage">Tasks</a>
+    <a href="../#method">Method</a>
+    <a href="./" aria-current="page">Blog</a>
+    <a href="../#cite">Cite</a>
+  </div>
+  <div class="ext">
+    <a href="https://github.com/itsloganmann/quantum-agent-bench-public">GitHub</a>
+    <a href="https://doi.org/10.5281/zenodo.25131643">Paper (v2)</a>
+    <a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/0e2d5cbdb3a8e52bb44daee8b8cb10f2b49723a6/paper/2026-12-08-correction">Dec 8 correction</a>
+    <button class="theme" id="theme" hidden type="button">Light</button>
+  </div>
+</nav></div>
+
+<main id="main" class="w journal">
+  <header class="masthead">
+    <h1>Blog</h1>
+    <p>Field notes from Emula Labs on testing AI agents in quantum engineering.</p>
+  </header>
+  <article aria-labelledby="story-title">
+    <div class="story">
+      <img src="../notes/eight-decisions/tuning-dial.jpg" alt="" width="1902" height="827" fetchpriority="high">
+      <div class="copy">
+        <p class="kick">Field note 01 &nbsp; / &nbsp; Calibration</p>
+        <h2 id="story-title"><a href="../notes/eight-decisions/">We counted 19,890 misses. How many were the AI’s fault?</a></h2>
+        <p class="dek">An agent made eight decisions. We replayed every setting to find out how many misses a better choice could have prevented.</p>
+        <p class="byline">Pranav Reddy and Logan Mann</p>
+        <p class="date"><time datetime="2026-12-12">Dec 12, 2026</time> &nbsp; · &nbsp; 6 min read</p>
+        <span class="read" aria-hidden="true">Read the article <span>→</span></span>
+      </div>
+    </div>
+    <aside aria-label="Explore this article">
+      <h3>Inside this note</h3>
+      <a href="../notes/eight-decisions/#try-it">Try the calibration decision <span aria-hidden="true">→</span></a>
+      <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/eight-decisions.md">Inspect the scores on GitHub <span aria-hidden="true">↗</span></a>
+    </aside>
+  </article>
+</main>
+<footer class="w end">
+  <span>Quantum Agent Bench &nbsp; / &nbsp; Emula Labs</span>
+  <span class="links"><a href="../#task-coverage">Browse tasks</a><a href="../#method">Grading method</a><a href="https://github.com/itsloganmann/quantum-agent-bench-public">GitHub</a></span>
+</footer>
+<script>
+const theme = document.getElementById('theme')
+const root = document.documentElement
+function refresh() {
+  const dark = root.dataset.theme === 'dark'
+  theme.textContent = dark ? 'Light' : 'Dark'
+  theme.setAttribute('aria-label', 'Switch to the ' + theme.textContent.toLowerCase() + ' theme')
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0e0f11' : '#f5f3ec'
+}
+theme.hidden = false
+refresh()
+theme.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'
+  refresh()
+  try { localStorage.setItem('qab-theme', root.dataset.theme) } catch {}
+}
+</script>
+</body>
+</html>

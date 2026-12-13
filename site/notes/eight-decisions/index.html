@@ -34,6 +34,9 @@ nav,.end,.controls,figcaption{display:flex;justify-content:space-between;align-i
 nav{padding:18px 0;border-bottom:1px solid var(--rule)}
 nav a,.end a{font-size:15px;font-weight:600;text-decoration:none}
 nav a{color:var(--ink)}
+nav a:hover{text-decoration:underline}
+nav .blog-link{margin-left:auto;color:var(--acc)}
+@media(max-width:380px){nav{gap:8px}nav a{font-size:13px}nav button{padding:8px}}
 button{font:500 14px/1.36 'IBM Plex Sans',system-ui;color:var(--ink);background:var(--paper);border:1px solid var(--rule);padding:10px 15px;border-radius:6px;cursor:pointer}
 button:hover,button[aria-pressed=true]{color:var(--acc);border-color:var(--acc)}
 header{padding:clamp(36px,5vw,72px) 0 0}
@@ -101,7 +104,7 @@ pre{overflow:auto;font:13px/1.6 var(--mono);padding:16px;background:var(--paper)
 </style>
 </head>
 <body id="top">
-<nav aria-label="Site"><a href="../../">← Quantum Agent Bench</a><button id="theme" hidden>Light</button></nav>
+<nav aria-label="Site"><a href="../../">← Quantum Agent Bench</a><a class="blog-link" href="../../blog/">Blog</a><button id="theme" hidden>Light</button></nav>
 <main>
 <header>
 <div class="eyebrow">Emula Labs &nbsp; / &nbsp; Field notes &nbsp; 01</div>
@@ -130,7 +133,7 @@ pre{overflow:auto;font:13px/1.6 var(--mono);padding:16px;background:var(--paper)
 <p>We looked at all five results for each decision and took the highest count every time. Even with that unfair advantage, the total came to <strong>45,646</strong>. Each agent had reached the best score available on those trials.</p>
 <p>An engineer who wanted more successful operations might try a different pulse or recalibrate more often. Our agents had neither option. Telling them to choose more carefully would have bought us nothing on this test.</p>
 
-<h2>Can you beat the rehearsal?</h2>
+<h2 id="try-it">Can you beat the rehearsal?</h2>
 <p>Try one decision yourself. We generated a fresh example with the same simulator. It’s separate from the scored runs.</p>
 <p>You have two clues. The rehearsal tells you how often each setting worked in twelve tries. A separate set of 32 measurements gives you an estimate of the average drive error. An engineering rule uses that estimate to predict which setting produces the most accurate flip at the average error.</p>
 <p>The rehearsal favors C. The engineering rule says to leave the dial alone. Which would you trust for the next 8,192 operations?</p>
@@ -199,7 +202,7 @@ print(results["W01"])</code></pre>
 </footer>
 </article>
 </main>
-<div class="end"><a href="../../#task-coverage">Explore the benchmark →</a><a href="#top">Back to top ↑</a></div>
+<div class="end"><a href="../../blog/">← Back to the blog</a><a href="#top">Back to top ↑</a></div>
 <script>
 const theme = document.querySelector('#theme')
 const root = document.documentElement
