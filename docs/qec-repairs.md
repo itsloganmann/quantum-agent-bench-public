@@ -111,6 +111,26 @@ GPT-6.3 Astra Low correctly reported the change on the original prompt and misse
 
 **Equal totals can hide different mistakes.** In an isolated replay the Low submission used its fallback path. Forcing that path reproduced every prediction. Omitting the backward step in its state estimate raised its error count to 3,778. The analogous forward-only control for High made exactly as many errors as the intact Low submission, 3,769, but the two disagreed on 536 shots. Each was correct on 268 of those. The controls still use information from the full batch. Neither is an online test or an additional grade.
 
+### Which errors did the two tied submissions share?
+
+On the original Task 09, **GPT-6.2 Astra Medium and GPT-6.3 Astra Low each made 3,769 logical errors** on the same 300,000 simulated shots. Both correctly reported the change and missed both repair thresholds. Both scored 34.28% because each prevented 1,966 net errors relative to ordinary matching (5,735 errors).
+
+The submissions disagreed on **216 shots**. Each got 108 of them right. The offline adaptive reference got 170 right. Most of its 375-error advantage over either submission came from the shots where the submissions agreed.
+
+| Submission outcomes | Shots | Adaptive correct | Adaptive wrong |
+| --- | ---: | ---: | ---: |
+| Both correct | 296,123 | 294,969 | 1,154 |
+| Only GPT-6.2 Astra Medium correct | 108 | 93 | 15 |
+| Only GPT-6.3 Astra Low correct | 108 | 77 | 31 |
+| Both wrong | 3,661 | 1,467 | 2,194 |
+| **Total** | **300,000** | **296,606** | **3,394** |
+
+On the agreement rows, the adaptive decoder corrected 1,467 shared mistakes and introduced 1,154 errors, a net gain of 313. On disagreements, it got 62 more shots right than either submission. Together those differences account for all 375 errors.
+
+**How we checked.** We replayed the archived Medium decoder twice in isolation. Both runs reproduced its recorded total and agreed on every prediction. We compared the result with the saved Low and adaptive predictions in the original shot order. A second calculation read the packed bits and the frozen labels independently. The [eight joint counts](../data/audits/qec-task09-paired-errors-48c9178.csv) reproduce the table and the paired differences without disclosing shot records.
+
+This retrospective comparison changes both the model version and the effort level. It cannot isolate either effect. The [adaptive reference uses additional simulator information](qec-baselines.md#when-does-the-reference-change-the-answer). These are two existing grades from the [fixed matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/48c91784117fb1d2851f5b6e35ab73ba3f5c1dda/data/audits/codex-52-task-effort-scores.csv). The 536 disagreements above involve a separate forward-only control.
+
 ## What improved on Task 08?
 
 A decoder can improve by solving the original problem more accurately, by adapting to the changed noise, or both. We separated these effects in the GPT-6.3 Astra Low and High submissions on the restricted-runtime prompt. Both diagnosed the change correctly and passed all five checks. **A lower error count alone would not tell us whether they tracked the change.**

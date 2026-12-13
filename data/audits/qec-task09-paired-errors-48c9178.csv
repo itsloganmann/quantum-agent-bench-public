@@ -1,0 +1,9 @@
+task,gpt_6_2_astra_medium,gpt_6_3_astra_low,offline_adaptive,shots
+Error correction 09,correct,correct,correct,294969
+Error correction 09,correct,correct,wrong,1154
+Error correction 09,correct,wrong,correct,93
+Error correction 09,correct,wrong,wrong,15
+Error correction 09,wrong,correct,correct,77
+Error correction 09,wrong,correct,wrong,31
+Error correction 09,wrong,wrong,correct,1467
+Error correction 09,wrong,wrong,wrong,2194
