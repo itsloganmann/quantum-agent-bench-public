@@ -58,6 +58,29 @@ The last two rows are post hoc controls using the same state-specific matchers. 
 
 The stale fit made 2,217 errors and the true-model correlated reference made 1,423. The submission recovered 792 of the 794-error gap. It cleared the absolute threshold of 397 errors and the relative threshold of 558, which requires at least 75% of the adaptive decoder's 743-error reduction.
 
+### Which errors did the submission fix?
+
+On **913 shots**, all three reference decoders made the same mistake. The High submission corrected 52 of those mistakes. It also introduced 39 errors on the 296,399 shots that all three references got right. That leaves **13 fewer errors** where the references agreed.
+
+The other **36 fewer errors** came from the 2,688 shots where the references disagreed. Relative to adaptive correlated matching, the submission fixed 89 errors and introduced 53 there.
+
+We verified the hashes of the four archived prediction sequences and compared them in the original shot order. The two right columns split each group by the outcome of the High submission.
+
+| Ordinary nominal | Nominal correlated | Adaptive correlated | High correct | High wrong |
+| --- | --- | --- | ---: | ---: |
+| Correct | Correct | Correct | 296,360 | 39 |
+| Correct | Correct | Wrong | 56 | 155 |
+| Correct | Wrong | Correct | 372 | 21 |
+| Correct | Wrong | Wrong | 17 | 256 |
+| Wrong | Correct | Correct | 1,087 | 9 |
+| Wrong | Correct | Wrong | 16 | 61 |
+| Wrong | Wrong | Correct | 615 | 23 |
+| Wrong | Wrong | Wrong | 52 | 861 |
+
+To reproduce any comparison, sum the High correct column where the chosen reference was wrong, then subtract the High wrong column where it was correct. For adaptive matching this gives 141 − 92 = 49. On the 2,688 disagreements, High agreed with the ordinary decoder 538 times, the nominal correlated decoder 1,459 times and the adaptive decoder 2,546 times. These counts overlap because two of the three binary predictions match on each disagreement.
+
+We used only the reference predictions to identify disagreements, then used grading labels to count gains and losses. This retrospective check describes which errors changed on this batch and cannot identify why the decoder changed them or predict the result on a new batch.
+
 ## GPT-6.3 Astra at High effort on original error correction 09
 
 GPT-6.3 Astra correctly identified the persistent and intermittent faults. It scored **34.47%** by preventing 1,977 net logical errors relative to ordinary matching on 300,000 frozen simulated shots. It missed both repair thresholds. Adaptive correlated matching, the strongest archived non-oracle reference, made 3,394 errors, 364 fewer than the submission. That comparison uses totals on the same sample.
