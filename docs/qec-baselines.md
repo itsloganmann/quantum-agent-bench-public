@@ -226,6 +226,43 @@ We used the [299 QEC grades in this snapshot](https://github.com/itsloganmann/qu
 
 </details>
 
+## What if every task gets the same six attempts?
+
+With six submissions per task, 12 of 15 tasks had a qualifying improvement. On five tasks, both models qualified at a common effort level. We counted one submission from each of GPT-6.2 Astra and Sol at Low, High and Ultra on every task.
+
+In the full archive, a task with more attempts has more chances to show an improvement. We selected models using coverage alone. Only GPT-6.2 Astra and Sol had grades on all 15 tasks at more than one effort. Low, High and Ultra were the three efforts with complete coverage for both. We used the [fixed score matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/35ae4d7182cbe3733d7b6367c74d7f7cf41e4c9d/data/audits/codex-52-task-effort-scores.csv) and retained all 90 grades.
+
+All 90 submitted decoders made fewer logical errors than ordinary matching. Only 44 beat the strongest archived non-oracle reference on the same 300,000 simulated shots per task. None tied that reference. **32 of the 90 submissions qualified** after also requiring all five grading checks, a [strictly correct report and complete tool records within budget](qec-tool-budget.md#can-one-submission-both-diagnose-and-improve). This additional check leaves every original grade unchanged.
+
+| Task | Beat stronger reference | Complete tool records within budget | Qualified | Astra efforts that qualified | Sol efforts that qualified |
+| --- | ---: | ---: | ---: | --- | --- |
+| 01 | 0 | 6 | 0 | None | None |
+| 02 | 3 | 4 | 1 | None | Low |
+| 03 | 2 | 5 | 1 | None | Ultra |
+| 04 | 6 | 6 | 6 | Low, High, Ultra | Low, High, Ultra |
+| 05 | 6 | 5 | 5 | Low, High | Low, High, Ultra |
+| 06 | 6 | 3 | 3 | Low, High | High |
+| 07 | 6 | 4 | 4 | Low, High | Low, High |
+| 08 | 5 | 5 | 4 | Low, High, Ultra | High |
+| 09 | 0 | 5 | 0 | None | None |
+| 10 | 4 | 4 | 3 | High, Ultra | Low |
+| 11 | 2 | 5 | 2 | Low | High |
+| 12 | 2 | 4 | 1 | High | None |
+| 13 | 0 | 4 | 0 | None | None |
+| 14 | 1 | 4 | 1 | None | Ultra |
+| 15 | 1 | 6 | 1 | None | Low |
+| **All** | **44** | **70** | **32** | | |
+
+Each task row covers six submissions. The first two count columns overlap. We found 70 submissions with at most 40 tool starts and a matching completion for every start. Another 17 stayed within budget but lacked at least one matching completion. Three exceeded the budget. Of the 70 with complete records within budget, 47 met the five grading checks and the stricter report criteria. Of those, 32 beat the stronger reference.
+
+Tasks 01–03 test unchanged conditions. Two of those controls had a qualifying improvement. Among the twelve fault tasks, ten had one, including Task 08 under its restricted runtime. Both models qualified on seven fault tasks when allowed to use different efforts. Requiring a common effort left Tasks 04–08. On Task 10, for example, Astra qualified at High and Ultra while Sol qualified at Low.
+
+On Tasks 01, 09 and 13, none of the six decoders beat the stronger reference, even before we checked their reports. The [full archive](#does-one-model-account-for-the-improvements) includes qualifying submissions on all three. One example is GPT-6.2 Astra on Task 13 at Extra-high, outside the three common efforts. It prevented 138 net errors relative to the adaptive decoder. A missing win in this panel therefore does not establish a ceiling.
+
+**Recheck the counts.** Count a task once if either effort list contains an entry. For agreement at a common effort, check whether the two lists overlap. For the error comparison, all 90 matrix scores are positive. Multiply one minus each score by the task’s [ordinary error count](../data/audits/qec-headroom-by-condition-c5b0cf3.csv), round to the nearest integer and compare with the strongest reference count. The reference is fitted pairwise matching on Tasks 01–05 and offline adaptive matching on Tasks 06–15. The public scores alone cannot verify the report and tool checks.
+
+This is a retrospective comparison. The models share a generation, each task reuses one sample, and the stronger reference was selected on that sample. The results describe the available submissions. They do not estimate how often a new run will improve or whether increasing effort causes an improvement.
+
 ## How many improvements are distinguishable?
 
 ### Where the Task 06 submissions disagreed
