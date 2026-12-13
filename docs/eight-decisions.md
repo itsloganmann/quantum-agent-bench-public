@@ -70,12 +70,14 @@ To check the [underlying scores (CSV)](https://github.com/itsloganmann/quantum-a
 
 ## Medium effort
 
-We compared one Medium and one High submission from GPT-6.3 Astra on the same eight simulated windows of Task 10. Each submission was scored on 65,536 operations. The last column gives the best count obtainable by choosing among the five settings after seeing the outcomes.
+GPT-6.3 Astra made the same 24 choices at Medium and High effort. On each task, the two submissions faced the same eight simulated windows, with 8,192 operations per window and 65,536 per task. The last column gives the best count obtainable by choosing among the five settings after seeing the outcomes.
 
 | Task | Medium successes | Medium score | High successes | Matching choices | Engineering rule | Best in hindsight |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 10 | 45,421 | 69.31% | 45,421 | 8/8 | 45,665 | 45,665 |
+| 11 | 46,103 | 70.35% | 46,103 | 8/8 | 46,103 | 46,358 |
+| 12 | 45,646 | 69.65% | 45,646 | 8/8 | 45,646 | 45,646 |
 
-On Task 10 the engineering rule recovered 244 operations over either submission. The comparison describes these fixed windows. A single submission per effort cannot establish what a change in reasoning effort usually does.
+On Task 10 the engineering rule recovered 244 operations over either submission. On Tasks 11 and 12 it made the same choices as both submissions. The difference between those ties matters. On Task 11 another available choice could have recovered 255 operations in hindsight. On Task 12 no available choice could have improved the count. A single submission per effort cannot establish what a change in reasoning effort usually does.
 
 [Compare the full score matrix](../data/audits/codex-52-task-effort-scores.csv)
