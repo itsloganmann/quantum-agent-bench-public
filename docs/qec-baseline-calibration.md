@@ -7,6 +7,7 @@ A correct diagnosis alone does not guarantee a better decoder.
 ## Key comparisons
 
 - **Model selection.** On 11 simulations with changed noise, at least one of seven high-effort models beat the strongest archived non-oracle decoder on each task. No single model won more than seven. [Selection test](qec-baselines.md#choosing-a-model-without-using-the-target-score)
+- **Task 07.** GPT-6.3 Astra’s Medium decoder made 680 fewer errors than the strongest archived reference. When we removed neighboring shots from its choice of matching model, it made 310 more. [Compare the three windows](qec-baselines.md#what-changed-on-task-07-at-medium-effort)
 - **Task 06.** At Medium effort, GPT-6.3 Astra’s fallback decoder made 48 fewer errors than the strongest archived reference on 300,000 simulated shots. [Check which method ran](qec-baselines.md#which-decoder-ran-on-task-06-at-medium-effort)
 - **Joint success.** In the earlier snapshot of 296 grades, 248 met the tool and logging checks. Of those, 102 passed the required checks, matched the diagnosis fields and beat the strongest archived non-oracle reference. [Eligibility and results](qec-diagnosis.md#how-often-did-two-models-diagnose-and-improve)
 - **Passing repairs.** On Task 05, two High-effort submissions diagnosed the same change correctly and passed all five checks. One made 453 fewer errors than fitted pairwise matching and the other made 329 more. [Compare the repairs](qec-diagnosis.md#can-a-passing-decoder-lose-to-a-stronger-reference)
