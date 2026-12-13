@@ -3,7 +3,26 @@ from collections import Counter
 import hashlib
 import json
 
-from verify import HERE, LABELS, compare, data, load_predictions, require
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+LABELS = "ABC"
+RUN_SHA256 = "3e911f86316546ce8623aea9ffb4aef342d9c71102d5a7592f397e4950d8c055"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def checked_run():
+    raw = (HERE / "results" / "run.json").read_bytes()
+    require(hashlib.sha256(raw).hexdigest() == RUN_SHA256, "run record mismatch")
+    run = json.loads(raw)
+    for name, expected in run["source_files_sha256"].items():
+        actual = hashlib.sha256((HERE / name).read_bytes()).hexdigest()
+        require(actual == expected, f"source mismatch for {name}")
+    return run
 
 
 def shortcut(family, facts):
@@ -22,9 +41,12 @@ def shortcut(family, facts):
 
 
 def main():
+    # Check the pinned record and every source digest before importing the grader.
+    run = checked_run()
+    from verify import compare, data, load_predictions
+
     rows = data()
     path = HERE / "results"
-    run = json.loads((path / "run.json").read_bytes())
     require(hashlib.sha256((HERE / "train.jsonl").read_bytes()).hexdigest() == run["config"]["data"],
             "training manifest mismatch")
     predictions = []
