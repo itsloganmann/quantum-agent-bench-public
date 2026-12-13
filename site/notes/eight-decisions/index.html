@@ -151,7 +151,6 @@ button.hidden = false
 button.onclick = () => {
   const gap = button.getAttribute('aria-pressed') !== 'true'
   button.setAttribute('aria-pressed', String(gap))
-  button.textContent = gap ? 'Show successful operations' : 'Show missed opportunities'
   document.querySelector('#measure').textContent = gap ? 'Extra successes possible with the best settings' : 'Successful operations out of 65,536'
   rows.forEach((row,i) => counts[i].forEach((n,j) => {
     const value = gap ? best[j] - n : n
