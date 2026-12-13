@@ -28,8 +28,8 @@ The comparison tells us which misses a better decision could prevent.
 ## Current calibration
 
 The [score matrix](data/audits/codex-52-task-effort-scores.csv) covers 52 task versions and nine models.
-It contains 1,650 verified grades, 1,030 settings without a grade and 24 unscored attempts.
-We exclude blank scores from means.
+It contains 1,651 verified grades, 1,029 settings without a grade and 24 unscored attempts.
+We exclude blank scores from means. Thirteen model and effort combinations have grades on all 52 tasks.
 
 The original eight models share high-effort grades on 47 tasks. GPT-6.2 Sol led that subset with a mean of 62.79%.
 The [earlier 51-task study](docs/codex-51-task-high-effort.md) excluded pricing and compared 46 shared tasks.
