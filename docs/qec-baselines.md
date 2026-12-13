@@ -171,6 +171,61 @@ The strongest archived non-oracle reference made 1,717 errors. On those same sho
 
 The decoder included a compiled method and a matching fallback. In a separate copy, a diagnostic marker fired when the decoder caught a compilation or loading error inside the grader. Forcing the matching fallback in another copy reproduced all 300,000 predictions of the unmodified submission. The score therefore describes the fallback. Only the unmodified submission contributed a grade.
 
+## Does one model account for the improvements?
+
+No single model accounts for all the improvements on any of the 15 tasks. To check this, we removed one model ID at a time, including all its effort settings. For each of the nine exclusions, at least one remaining submission on every task still beat the strongest archived non-oracle reference on the same 300,000 simulated shots. Tasks 01–03 are stationary controls. The other twelve contain faults.
+
+Of 299 submissions with a grade, 163 passed all five checks, met the strict diagnosis requirement and had complete tool records within budget. Of those, 105 made fewer logical errors than the reference for their task. We count an improvement only when all these conditions hold. The High column counts such improvements among all graded High submissions. Restricting the comparison to High leaves two tasks without one, Tasks 02 and 13.
+
+| Task | Graded | Met checks | Improved | Model IDs with an improvement | High | Fewest net errors prevented after exclusion |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 01 | 20 | 17 | 2 | 2 | 2/9 | 160 |
+| 02 | 21 | 14 | 4 | 2 | 0/9 | 21 |
+| 03 | 21 | 15 | 2 | 2 | 1/9 | 16 |
+| 04 | 21 | 18 | 18 | 6 | 6/9 | 386 |
+| 05 | 21 | 16 | 15 | 6 | 6/9 | 439 |
+| 06 | 21 | 13 | 13 | 4 | 4/9 | 52 |
+| 07 | 18 | 9 | 9 | 5 | 5/8 | 2,629 |
+| 08 | 21 | 14 | 14 | 4 | 4/9 | 846 |
+| 09 | 19 | 5 | 3 | 3 | 2/8 | 188 |
+| 10 | 19 | 8 | 8 | 4 | 3/9 | 49 |
+| 11 | 20 | 10 | 2 | 2 | 1/9 | 53 |
+| 12 | 19 | 6 | 6 | 4 | 3/8 | 8 |
+| 13 | 20 | 2 | 2 | 2 | 0/9 | 137 |
+| 14 | 19 | 12 | 3 | 2 | 1/8 | 9 |
+| 15 | 19 | 4 | 4 | 3 | 1/8 | 4 |
+
+For the last column, take the largest qualifying decrease in errors among the remaining submissions after each exclusion, then take the smallest of those nine decreases. Equivalently, rank each model ID by its best qualifying result and take the second entry. The remaining margin can be as little as 8 errors on Task 12, 9 on Task 14 and 4 on Task 15.
+
+This retrospective check asks whether the recorded submissions demonstrate room to improve. Models can share ancestry, effort coverage differs and the same shots are reused. A small observed difference may reverse on a new sample. The reference methods also use different information and resources. This check does not establish independent replication or alter the grading baseline.
+
+<details>
+<summary>Recheck the exclusions by model ID</summary>
+
+The entries are the largest qualifying decreases in logical errors for each model on that task, across all its recorded efforts. We omit model IDs with no qualifying decrease on that task. Absence from a row does not establish a tie or a loss. For any task, discard a model and take the largest remaining decrease.
+
+| Task | Best qualifying decrease by model ID |
+| --- | --- |
+| 01 | `gpt-6-astra` (164), `gpt-6.1-sol` (160) |
+| 02 | `gpt-6.2-astra` (25), `gpt-6.2-sol` (21) |
+| 03 | `gpt-6.2-sol` (22), `gpt-6.1-sol` (16) |
+| 04 | `gpt-6-astra` (705), `gpt-6.2-sol` (386), `gpt-6.1-terra` (242), `gpt-6-sol` (169), `gpt-6.2-astra` (169), `gpt-6.3-astra` (169) |
+| 05 | `gpt-6-astra` (453), `gpt-6.1-sol` (439), `gpt-6.2-sol` (294), `gpt-6.2-astra` (211), `gpt-6.1-terra` (210), `gpt-6.3-astra` (210) |
+| 06 | `gpt-6.2-sol` (163), `gpt-6.1-terra` (52), `gpt-6.2-astra` (48), `gpt-6.3-astra` (48) |
+| 07 | `gpt-6.1-sol` (2,729), `gpt-6.3-astra` (2,629), `gpt-6.2-astra` (2,625), `gpt-6.2-sol` (1,595), `gpt-6-astra` (1,142) |
+| 08 | `gpt-6.3-astra` (847), `gpt-6.2-astra` (846), `gpt-6.2-sol` (788), `gpt-6-astra` (347) |
+| 09 | `gpt-6.1-sol` (211), `gpt-6.2-sol` (188), `gpt-6-astra` (75) |
+| 10 | `gpt-6.2-astra` (54), `gpt-6.3-astra` (49), `gpt-6.2-sol` (44), `gpt-6.1-terra` (24) |
+| 11 | `gpt-6.2-sol` (113), `gpt-6.2-astra` (53) |
+| 12 | `gpt-6.2-sol` (138), `gpt-6.1-terra` (8), `gpt-6.2-astra` (8), `gpt-6.3-astra` (8) |
+| 13 | `gpt-6.2-astra` (138), `gpt-6.3-astra` (137) |
+| 14 | `gpt-6.2-sol` (84), `gpt-6-astra` (9) |
+| 15 | `gpt-6.2-sol` (46), `gpt-6.2-astra` (4), `gpt-6.3-astra` (1) |
+
+We used the [299 QEC grades in this snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/94f1e09dae91190a672a9cf9e9cf24279c7fa26c/data/audits/codex-52-task-effort-scores.csv) and retained reports and tool logs. The [strict checks](qec-tool-budget.md#can-one-submission-both-diagnose-and-improve) require a submitted diagnosis and at most 40 recorded tool starts with corresponding completions. A refused request before execution on Task 08 Medium is excluded from the start count. The public score alone cannot reconstruct those checks.
+
+</details>
+
 ## How many improvements are distinguishable?
 
 ### Where the Task 06 submissions disagreed
