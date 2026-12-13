@@ -38,7 +38,7 @@ Both submissions produced valid circuits on every case. The High submission
 priced the options more accurately on average. With one submission per effort,
 we cannot tell how consistently that difference would recur.
 
-GPT-6.2 Astra scored 84.84% at Medium, High and Ultra. GPT-6.2 Sol scored 84.84% at High and Extra-high. All five programs produced valid circuits on all eight cases. For each model, simulated price error and two-qubit gate count matched across efforts in every case. Each program averaged $0.554 in absolute error and 7.5 two-qubit gates per circuit. Astra now covers all 52 tasks at Medium and Ultra, and Sol covers all 52 at Extra-high. Each model submitted one program per effort.
+GPT-6.2 Astra scored 84.84% at Medium, High and Ultra. GPT-6.2 Sol scored 84.84% at High, Extra-high and Ultra. All six programs produced valid circuits on all eight cases. For each model, simulated price error and two-qubit gate count matched across efforts in every case. Each program averaged $0.554 in absolute error and 7.5 two-qubit gates per circuit. Astra covers all 52 tasks at Medium and Ultra, and Sol covers all 52 at Extra-high and Ultra. Each model submitted one program per effort.
 
 The project encoding reference scored 84.31% and the incomplete starter scored 45.40%.
 Three outputs used the wrong qubit order for a multiplexed rotation. One called an API
