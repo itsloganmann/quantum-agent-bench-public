@@ -1872,7 +1872,7 @@ Readout 06,operating-windows-v2,,readout,gpt-5.6-luna,high,verified,0.7438049316
 Readout 06,operating-windows-v2,,readout,gpt-5.6-luna,xhigh,verified,0.743804931640625
 Readout 06,operating-windows-v2,,readout,gpt-5.6-luna,max,verified,0.743804931640625
 Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,low,no_grade,
-Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,medium,no_grade,
+Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,medium,verified,0.7950000000000004
 Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,high,verified,0.6374999999999994
 Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,xhigh,no_grade,
 Readout 07,original three-environment evaluation,,readout,gpt-6.3-astra,max,no_grade,
