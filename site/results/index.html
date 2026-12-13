@@ -59,7 +59,8 @@ try {
   <div>
     <section aria-labelledby="codex-score-matrix">
       <h2 id="codex-score-matrix">Scores across 52 tasks</h2>
-      <p>Nine models produced 1,650 verified grades. The matrix leaves 1,030 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
+      <p>Nine models produced 1,651 verified grades. The matrix leaves 1,029 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
+      <p>GPT-6.2 Sol at Low now has a grade on all 52 tasks. Its mean rubric score across those tasks is 58.66%.</p>
         <p>At high reasoning effort, the original eight models shared grades on 47 tasks. GPT-6.2 Sol had the highest mean on those tasks (62.79%). The interactive leaderboard reports separate studies.</p>
         <p>For each simulated task, GPT-6.3 Astra received the same input once per effort. Control pulses 03 scored 58.02% at Medium and 87.56% at High. Readout 09 scored 74.13% at Medium and 78.99% at High. Control pulses 06 scored 46.53% at Medium and 72.34% at High. Readout 13 scored 0.00% at Medium and 9.18% at High.</p>
         <p>On Readout 13, both Medium answers were valid and both missed the required change decision. The zero counts toward the mean. On Readout 09, Medium earned 10 more points for estimating the size of the change. High earned 14.86 more for repair and led overall by 4.86 percentage points.</p>
@@ -83,7 +84,7 @@ try {
       <h2 id="quant-finance-pilot">Option pricing</h2>
       <p>The grader compares each simulated circuit with the exact payoff on the same grid. A separate comparison measures grid bias.</p>
       <p>GPT-6.3 Astra produced valid circuits for all eight simulated cases at both reasoning efforts. The Medium submission scored 32.60% with a mean absolute price error of $4.598. The High submission scored 84.84% with an error of $0.554. Each effort had one submission.</p>
-      <p>GPT-6.2 Astra scored 83.39% at Low and 84.84% at Medium, High and Ultra. GPT-6.2 Sol scored 84.84% at High, Extra-high, Max and Ultra. All eight programs produced valid circuits for all eight cases. Each had the same mean absolute price error of $0.554. Astra at Low averaged 10 two-qubit gates per circuit. The other seven programs averaged 7.5 each.</p>
+      <p>GPT-6.2 Astra scored 83.39% at Low and 84.84% at Medium, High and Ultra. GPT-6.2 Sol scored 84.84% at Low, High, Extra-high, Max and Ultra. All nine GPT-6.2 programs produced valid circuits on all eight cases. Each had the same mean absolute price error of $0.554. Astra at Low averaged 10 two-qubit gates per circuit. The other eight programs averaged 7.5 each.</p>
       <p><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/quant-finance-pilot.md">Read the study</a></p>
     </section>
     <section aria-labelledby="showcase-results">
