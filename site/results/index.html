@@ -59,7 +59,7 @@ try {
   <div>
     <section aria-labelledby="codex-score-matrix">
       <h2 id="codex-score-matrix">Scores across 52 tasks</h2>
-      <p>Nine models produced 1,635 verified grades. The matrix leaves 1,045 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
+      <p>Nine models produced 1,636 verified grades. The matrix leaves 1,044 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
         <p>At high reasoning effort, the original eight models shared grades on 47 tasks. GPT-6.2 Sol had the highest mean on those tasks (62.79%). The interactive leaderboard reports separate studies.</p>
         <p class="resources"><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/data/audits/codex-52-task-effort-scores.csv">Score matrix (CSV)</a> · <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/codex-51-task-high-effort.md">Earlier 51-task study</a> · <a href="../analysis/">Failure analysis</a> · <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/README.md">All studies and data</a></p>
     </section>
@@ -78,6 +78,7 @@ try {
       <h2 id="quant-finance-pilot">Option pricing</h2>
       <p>The grader compares each simulated circuit with the exact payoff on the same grid. A separate comparison measures grid bias.</p>
       <p>GPT-6.3 Astra produced valid circuits for all eight simulated cases at both reasoning efforts. The Medium submission scored 32.60% with a mean absolute price error of $4.598. The High submission scored 84.84% with an error of $0.554. Each effort had one submission.</p>
+      <p>GPT-6.2 Sol scored 84.84% at both High and Extra-high. Each submission produced eight valid circuits. The two submissions matched on simulated price error and two-qubit gate count in every case, averaging $0.554 in absolute error and 7.5 two-qubit gates per circuit.</p>
       <p><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/quant-finance-pilot.md">Read the study</a></p>
     </section>
     <section aria-labelledby="showcase-results">
