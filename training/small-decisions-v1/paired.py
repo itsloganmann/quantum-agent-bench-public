@@ -31,8 +31,8 @@ def summary(rows, before, after):
 
 
 if __name__ == "__main__":
-    bank = data()
     if len(sys.argv) != 3:
         raise SystemExit("Usage: python3 paired.py before.jsonl after.jsonl")
+    bank = data()
     print(json.dumps(summary(bank, *(load_predictions(Path(p), bank) for p in sys.argv[1:])),
                      indent=2, sort_keys=True))

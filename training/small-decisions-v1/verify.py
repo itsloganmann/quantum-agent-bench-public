@@ -43,6 +43,14 @@ def independent(row):
     return LABELS[values.index(max(values))]
 
 
+def prompt_clean(row):
+    # Check every option's worked result separately, with or without its letter.
+    parts = row["work"].split(" | ")
+    return (row["prompt"].endswith("Answer:") and len(parts) == len(LABELS)
+            and all(part.startswith(label + ": ") and part[3:] and part[3:] not in row["prompt"]
+                    for label, part in zip(LABELS, parts)))
+
+
 def data():
     raw = (HERE / "train.jsonl").read_bytes()
     require(hashlib.sha256(raw).hexdigest() == MANIFEST, "training checksum")
@@ -51,7 +59,7 @@ def data():
             "duplicate or missing item")
     for row in rows:
         require(row["split"] == "train" and row["answer"] == independent(row), row["id"])
-        require(row["prompt"].endswith("Answer:") and row["work"] not in row["prompt"], "prompt")
+        require(prompt_clean(row), "prompt")
     for family in FAMILIES:
         pairs = collections.defaultdict(list)
         for r in rows:

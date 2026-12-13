@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from verify import HERE, LABELS, compare, data, load_predictions
+from verify import HERE, LABELS, compare, data, load_predictions, prompt_clean
 
 
 class Controls(unittest.TestCase):
@@ -54,6 +54,12 @@ class Controls(unittest.TestCase):
             self.assertEqual(result["all"]["pairs_right"], [0, 144])
             self.assertFalse(compare(rows, perfect, fixed)["training_target_met"])
             self.assertFalse(compare(rows, fixed, fixed)["training_target_met"])
+
+    def test_single_calculation_leak(self):
+        for row in data():
+            for part in row["work"].split(" | "):
+                leaked = part[3:] + "\n" + row["prompt"]
+                self.assertFalse(prompt_clean(row | {"prompt": leaked}))
 
     def test_bad_inputs(self):
         rows = data()

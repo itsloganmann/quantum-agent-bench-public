@@ -14,7 +14,7 @@ mkdir -p model
 get_weight() {
     local item="$1"
     [[ "$item" =~ ^model/[a-zA-Z0-9_.-]+$ ]] || return 1
-    if ! sha256sum -c --quiet <(grep -F "  $item" weights.sha256) 2>/dev/null; then
+    if [[ ! -f "$item" ]] || ! sha256sum -c --quiet <(grep -F "  $item" weights.sha256); then
         curl -qfsSL --proto '=https' --proto-redir '=https' --retry 4 --retry-all-errors \
             --connect-timeout 20 --max-time 900 \
             "https://huggingface.co/upstage/SOLAR-10.7B-v1.0/resolve/5a06298f374dae1fb918d73fba72c7722ce71d36/${item#model/}" \
@@ -23,12 +23,10 @@ get_weight() {
     fi
 }
 export -f get_weight
-awk '{print $2}' weights.sha256 | xargs -n 1 -P 5 bash -ec 'get_weight "$1"' _ &
-weights=$!
 python3.12 -m venv .venv
 .venv/bin/python -m pip --disable-pip-version-check install --no-cache-dir --quiet --require-hashes --only-binary=:all: -r requirements.txt
 .venv/bin/python -m pip check
-wait "$weights"
+awk '{print $2}' weights.sha256 | xargs -n 1 -P 5 bash -ec 'get_weight "$1"' _
 sha256sum -c weights.sha256
 .venv/bin/python -m pip freeze > runtime.txt
 echo 'Environment ready.'
