@@ -348,6 +348,38 @@ A positive number means fewer logical errors than the reference. The first numer
 
 Astra Ultra won on five of the 11 tasks. It prevented 3,051 errors on Task 07 and added 624 on net across the other ten. Counting task wins and adding up errors answer different questions.
 
+### What did the five checks catch?
+
+Across the ten original fault tasks other than Task 07, all six GPT-6.2 settings made more errors than the reference decoders in total. **Keeping the reference whenever a submission failed a check reversed the result for all six settings.** This is a retrospective calculation. Two checks use repair outcomes on the same grading shots, and we selected the strongest reference on those shots. A practitioner would need separate validation data to make this decision before deployment.
+
+The ten tasks are 04–06 and 09–15. The five checks cover report submission, the decision about whether the nominal model still fits, diagnosis and two repair thresholds. Each number is the reference error count minus the errors under the stated rule, summed over the ten tasks. Positive numbers mean fewer errors. Keeping the reference contributes zero on that task. The last column also requires an exact diagnosis, at most 40 tool starts and a completion record for each start.
+
+| GPT-6.2 setting | Use every submission | Require all five checks | Also require exact diagnosis and tool records |
+| --- | ---: | ---: | ---: |
+| Astra Low | −205 | +519 | +461 |
+| Astra High | −597 | +488 | +488 |
+| Astra Ultra | −624 | +472 | +215 |
+| Sol Low | −477 | +600 | +553 |
+| Sol High | −1,081 | +532 | +538 |
+| Sol Ultra | −619 | +464 | +463 |
+
+All 60 submissions earned positive scores against ordinary matching. Of the 32 that passed all five checks, 28 beat the strongest archived non-oracle reference. The other four added 3 errors on Task 11, 46 on Task 12 and 18 and 6 on Task 14. All 28 that failed a check made more errors than the reference.
+
+**The same pattern did not hold across the full archive.** We checked all 300 grades in the [frozen score matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/abe6fcd8212227b5b7b21e3983eddac34e1f9f30/data/audits/codex-52-task-effort-scores.csv) for the 15 error correction tasks, including the stationary controls and restricted Task 08. The matched group contains the same six GPT-6.2 settings per task. We then checked the 210 other graded submissions for exceptions. Both groups reuse the same shots within a task.
+
+| Group | All five checks passed? | Grades | Fewer errors | Equal | More errors |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Matched | Yes | 61 | 44 | 0 | 17 |
+| Matched | No | 29 | 0 | 0 | 29 |
+| Other | Yes | 136 | 90 | 1 | 45 |
+| Other | No | 74 | 4 | 0 | 70 |
+
+**Four decoders beat the reference despite failing a check.** Three lacked a submitted report. They prevented 2,041, 11 and 205 errors on Tasks 07, 09 and 13, respectively. A fourth prevented 741 on Task 07 but gave an incorrect diagnosis. Conversely, 62 of 197 passing submissions made more errors than the reference. A report can fail even when its decoder reduces errors. A pass certifies the stated thresholds and can still leave a stronger alternative ahead.
+
+[Counts by task and group](../data/audits/qec-five-checks-abe6fcd.csv) · [What each check measures](#when-a-correct-diagnosis-falls-short-of-repair)
+
+Sum the fewer, equal and more columns within each group to recover the second table. The CSV also sums reference errors minus submission errors separately for passes and failures. Each submission is one comparison. These sums can count the same shot several times. The four exceptions came from a follow-up search on archived outputs. They provide no independent estimate of future error rates.
+
 ### Does the choice of decoder change the conclusion?
 
 **Yes.** Leave out Task 07 and compare the same submissions on the remaining ten tasks. Fitted pairwise matching made 16,903 errors. The six settings made 15,211 to 16,087. Each saved **816 to 1,692 errors** against fitted matching, yet each made **205 to 1,081 more** than the strongest archived non-oracle references. Switching the comparator changes the margin by 1,897 errors for every setting.
