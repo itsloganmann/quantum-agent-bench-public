@@ -16,6 +16,29 @@ Each model counts once per task in the last two columns. The rows overlap. The s
 
 Task 13 illustrates why pooling efforts changes coverage. GPT-6.2 Astra at Extra-high and GPT-6.3 Astra at Low made 1,175 and 1,176 errors respectively against 1,313 for the reference. Both qualified. No submission qualified on Task 13 or Task 02 in the seven-model High comparison. Pooling efforts gives a model more opportunities to qualify. These are observed results on shared simulated shots with a retrospectively selected comparator. They do not establish independent replication or show that an accurate report caused a better repair.
 
+### How much does choosing the effort matter?
+
+**Four of 12 simulated fault tasks met the same repair target for every recorded combination of efforts.** Seven met it if we could pick each model’s effort after seeing the answers. We asked whether two distinct model IDs each qualified under the rules above and each cut the stronger reference’s logical error count by at least 5%. This is a relative reduction in errors on the same 300,000 simulated shots. The official grading rules and scores are unchanged.
+
+| Fault task | Effort combinations meeting the target | At least two at High? |
+| --- | ---: | :---: |
+| 04 | 108 / 108 | Yes |
+| 05 | 108 / 108 | Yes |
+| 07 | 72 / 72 | Yes |
+| 08 | 108 / 108 | Yes |
+| 09 | 18 / 108 | No |
+| 11 | 2 / 72 | No |
+| 13 | 6 / 72 | No |
+| 06, 10, 12, 14, 15 | None on any of the five tasks | No |
+
+On **Task 11**, the reference made 366 errors. GPT-6.2 Astra at Low made 313 and GPT-6.2 Sol at High made 253. Only those two submissions qualified. Each of those two models had six graded settings. Neither of GPT-6.3 Astra’s two settings qualified, and each of the other four models had just one setting. That leaves two successful combinations out of 6 × 6 × 2 = 72.
+
+We used the [301 verified error correction grades](https://github.com/itsloganmann/quantum-agent-bench-public/blob/12861b87590410e24352e87153ca43d70776b9d9/data/audits/codex-52-task-effort-scores.csv) and kept the seven models with a High grade on every task. This snapshot at `12861b8` adds GPT-6.3 Astra Medium on Tasks 06–10 to the 296 grades at `6ecabd8` used in the adjacent comparisons. The seven models contributed 276 grades. For each task, we chose one recorded effort per model and counted every possible combination once. A graded submission with missing tool evidence or too many tool starts still occupies a choice and cannot qualify. Ungraded settings are outside this comparison. Tasks 01–03 are stationary controls. Only 01 met the target for every combination.
+
+**How to check.** The [counts by model](../data/audits/qec-effort-margins-12861b8.csv) give each model’s graded settings and qualifying settings. Multiply the seven graded counts for the denominator. Subtract combinations with zero or exactly one qualifying model to get the numerator. The [task table](../data/audits/qec-effort-choices-12861b8.csv) also reports any positive reduction and repeats the calculation for the four models with complete, within-budget records at High on all tasks.
+
+The 5% cutoff is a retrospective sensitivity check. The combinations reuse the same submissions, shots and retrospectively selected references. They describe the recorded choices and cannot estimate the chance of success on a new fault. Some models have only one effort setting, so the comparison says little about how those models respond to a change in effort.
+
 ### Do two models qualify at the same effort?
 
 **Nine of 15 tasks had two qualifying models at a common effort level.** Pooling all efforts gives 15 of 15. For example, the two qualifying submissions on Task 13 used different effort levels. Each of the nine tasks with a common effort had two qualifiers at High. Searching the other five levels added no further tasks.
