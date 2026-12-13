@@ -12,6 +12,7 @@ Quantum Agent Bench tests how AI agents diagnose and repair faults in simulated 
 - [AI Commons disclosed readout replay](docs/ai-commons-readout.md) · Claude Opus 5.5 scored 53.75% on eight public synthetic cases.
 - [European call pricing pilot](docs/quant-finance-pilot.md) · nine Codex models evaluated in simulation and a separate IQM Garnet run with 4,096 terminal measurements.
 - [Physical readout on IQM Garnet](docs/garnet-replay.md) · all eight models with a graded High-effort submission matched the calibration lookup at 65.75% on the original acquisition. Two archived rules scored 67.02% on a fresh acquisition.
+- [Small decisions v1 training set](training/small-decisions-v1/) · 288 labeled practice decisions across readout, pulse control and decoder selection. Separate from all evaluation scores.
 - [Small-model post-training check](docs/post-training-smoke.md) · a Qwen3-0.6B adapter showed no gain on two synthetic readout slices or a separate quantum coding check.
 - [UCSB College IT evaluations](docs/ucsb-college-it-evaluation.md) · verified results for all five generation models and both retrieval endpoints. Each task version has its own score table.
 - [Cloudflare Workers AI evaluation](docs/cloudflare-workers-ai-evaluation.md) · GPT-OSS 120B averaged 31.31% across eight disclosed compact readout cases.

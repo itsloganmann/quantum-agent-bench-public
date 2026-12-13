@@ -1,0 +1,8 @@
+/model/
+/out/
+/.venv/
+/allow-one-fit
+/runtime.txt
+/__pycache__/
+/*.log
+/packet.tgz
