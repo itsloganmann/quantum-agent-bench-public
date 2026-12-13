@@ -29,9 +29,10 @@ One NVIDIA L40S rental lasted 17 minutes 53 seconds including setup, scoring and
 
 ### Check the result without renting a GPU
 
-The [run details](results/run.json) pin the model, training manifest, code, prediction files and adapter digest. Each record in [before](results/before.jsonl) and [after](results/after.jsonl) gives the question ID, prompt digest, three scores in A/B/C order and selected action. To regenerate the [summary](results/scores.json) from these records, use Python 3.12 and the standard library.
+The [run details](results/run.json) pin the model, training manifest, code, prediction files and adapter digest. Each record in [before](results/before.jsonl) and [after](results/after.jsonl) gives the question ID, prompt digest, three scores in A/B/C order and selected action. Use Python 3.12 and the standard library to verify the file digests, replay the three shortcut rules and recompute the [summary](results/scores.json) from these records.
 
 ```sh
+python3 audit_results.py
 python3 paired.py results/before.jsonl results/after.jsonl | cmp - results/scores.json
 ```
 
