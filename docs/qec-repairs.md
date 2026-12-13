@@ -148,10 +148,10 @@ GPT-6.3 Astra Low made 6,765 logical errors and High made 6,767 on the same 300,
 |---|---:|---:|---:|---:|
 | Ordinary matching | 16,187 | 12,071 | 2,649 | 9,422 |
 | Nominal correlated matching | 15,950 | 11,586 | 2,401 | 9,185 |
-| Fitted to unlabeled observations | 9,394 | 4,088 | 1,459 | 2,629 |
+| Offline adaptive matching | 9,394 | 4,088 | 1,459 | 2,629 |
 | GPT-6.3 Astra High | 6,767 | 4 | 2 | 2 |
 
-Low's **58.21%** reduction uses ordinary matching as the denominator. Among the 9,394 errors of the fitted decoder, both efforts fixed 4,088, High alone fixed two and both missed 5,304. On shots that the fitted decoder got right, High alone introduced four errors and both efforts introduced 1,459.
+Low's **58.21%** reduction uses ordinary matching as the denominator. Among the 9,394 errors of the adaptive decoder, both efforts fixed 4,088, High alone fixed two and both missed 5,304. On shots that the adaptive decoder got right, High alone introduced four errors and both efforts introduced 1,459.
 
 ### What did the grader execute?
 
@@ -169,7 +169,7 @@ GPT-6.3 Astra Low made 1,673 logical errors and High made 1,670 on the same 300,
 |---|---:|---:|---:|---:|
 | Ordinary matching | 3,129 | 2,059 | 603 | 1,456 |
 | Nominal correlated matching | 2,345 | 994 | 322 | 672 |
-| Fitted to unlabeled observations | 1,717 | 155 | 111 | 44 |
+| Offline adaptive matching | 1,717 | 155 | 111 | 44 |
 
 Low's **46.53%** reduction uses ordinary matching as its denominator. Its compiled search made 34 errors in development on 20,000 validation shots. The grader used the matching fallback, which made 47 errors on those validation shots. An isolated copy with a diagnostic stop in that path confirmed the fallback. The unchanged submission earned the grade.
 
