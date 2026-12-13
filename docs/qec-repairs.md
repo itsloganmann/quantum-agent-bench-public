@@ -85,17 +85,18 @@ The Low submission used a sequence of detector observations to infer the fault l
 
 ## Did tied decoders make the same mistakes on Task 10?
 
-We compared all five pairs with equal logical error counts among the 19 graded submissions on the original prompt. Seven submissions contributed to these ties. We checked their binary predictions on the same 300,000 frozen simulated shots.
+Eight of the 20 graded submissions on the original prompt formed eight pairs with equal logical error counts. We checked their binary predictions on the same 300,000 frozen simulated shots.
 
 | Submissions | Errors each | Shots with different predictions per pair | Errors shared per pair |
 |---|---:|---:|---:|
 | GPT-6.2 Astra Low and Max | 1,424 | 2 | 1,423 |
 | GPT-6.2 Astra Extra-high and Ultra, GPT-6.3 Astra High | 1,425 | 0 in all three pairs | 1,425 |
+| GPT-6.3 Astra Medium vs each of the three submissions above | 1,425 | 2 in each of three pairs | 1,424 |
 | GPT-6.2 Astra Medium and GPT-6.2 Sol Low | 1,430 | 40 | 1,410 |
 
-In the last row, each submission was right on 20 of the 40 disagreements. In the middle row, all three fixed the same 141 errors from adaptive correlated matching and introduced the same 92. Matching on this sample does not establish that the implementations are equivalent on new data.
+In the last row, each submission was right on 20 of the 40 disagreements. The three decoders in the second row agreed on every shot. They each fixed 141 adaptive matching errors and introduced 92. [GPT-6.3 Astra Medium](qec-baseline-calibration.md#where-did-the-tied-decoders-differ-on-task-10) fixed 140 and introduced 91. Its two disagreements with each of those three decoders split evenly, one error fixed and one introduced. Matching on this sample does not establish that the implementations are equivalent on new data.
 
-**Separate unscored attempt.** GPT-6.3 Astra Low reported the moving fault correctly. Its decoder tried to launch a C++ compiler during grading. The sandbox denied the request, and the decoder had no fallback. The original instructions omitted this restriction. Replaying the unmodified submission reproduced the failure before any logical predictions were returned. The matrix leaves this score blank and excludes the attempt from the 19 grades. The agent's separate development simulation cannot supply a held-out score.
+**Separate unscored attempt.** GPT-6.3 Astra Low reported the moving fault correctly. Its decoder tried to launch a C++ compiler during grading. The sandbox denied the request, and the decoder had no fallback. The original instructions omitted this restriction. Replaying the unmodified submission reproduced the failure before any logical predictions were returned. The matrix leaves this score blank and excludes the attempt from the 20 grades. The agent's separate development simulation cannot supply a held-out score.
 
 ## Where did Task 09 lose ground?
 
