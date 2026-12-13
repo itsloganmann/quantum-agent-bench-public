@@ -111,7 +111,7 @@ The decoder included a compiled method and a matching fallback. In a separate co
 
 ### Where the Task 06 submissions disagreed
 
-Three submissions scored **46.66%** on Task 06. Each made 1,669 errors, but they disagreed on six of 300,000 simulated shots. All three passed the five checks and reported the simulated change exactly. Each made 1,460 fewer errors than ordinary matching (3,129) and 48 fewer than the fitted reference (1,717), the strongest archived non-oracle decoder for this task.
+Three submissions scored **46.66%** on Task 06. Each made 1,669 errors. On six of the 300,000 simulated shots, one decoder disagreed with the other two. All three passed the five checks and reported the simulated change exactly. Each made 1,460 fewer errors than ordinary matching (3,129) and 48 fewer than the fitted reference (1,717), the strongest archived non-oracle decoder for this task.
 
 | Submission | Fixed vs. fitted reference | New errors vs. fitted reference | Net prevented |
 |---|---:|---:|---:|
