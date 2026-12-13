@@ -109,6 +109,36 @@ The decoder included a compiled method and a matching fallback. In a separate co
 
 ## How many improvements are distinguishable?
 
+### Where the Task 06 submissions disagreed
+
+Three submissions scored **46.66%** on Task 06. Each made 1,669 errors, but they disagreed on six of 300,000 simulated shots. All three passed the five checks and reported the simulated change exactly. Each made 1,460 fewer errors than ordinary matching (3,129) and 48 fewer than the fitted reference (1,717), the strongest archived non-oracle decoder for this task.
+
+| Submission | Fixed vs. fitted reference | New errors vs. fitted reference | Net prevented |
+|---|---:|---:|---:|
+| GPT-6.2 Astra, Extra-high | 155 | 107 | 48 |
+| GPT-6.2 Astra, Max | 156 | 108 | 48 |
+| GPT-6.3 Astra, Medium | 155 | 107 | 48 |
+
+Even the two rows with **155 fixes and 107 new errors** differed on two shots. Each decoder got one of those shots right. The Max submission differed on six shots from Extra-high and four from Medium. Across all three, 298,328 predictions were unanimously right and 1,666 unanimously wrong. These are small differences on one frozen sample. They establish distinct outputs without identifying a better effort level.
+
+### What the 298 grades establish
+
+Of [298 graded submissions](https://github.com/itsloganmann/quantum-agent-bench-public/blob/c73425e86ef798edb266e539dd4a4920ef69ee76/data/audits/codex-52-task-effort-scores.csv), 137 reduced errors relative to the strongest archived non-oracle decoder for their task. These wins include at least **91 distinct prediction patterns**, counted within tasks and summed. The reference was selected retrospectively. The sample includes three unchanged controls, eleven changed conditions with the original prompt and one changed condition with a restricted runtime prompt (08).
+
+| Criterion | Submissions | Distinct error totals | Minimum distinct patterns | Tasks with two models producing different qualifying patterns | At a common effort |
+|---|---:|---:|---:|---:|---:|
+| Fewer errors than the strongest archived reference | 137 | 89 | 91 | 15/15 | 11/15 |
+| Also passes all five checks, gives an exact diagnosis and has complete tool records within budget | 104 | 66 | 68 | 15/15 | 9/15 |
+| Also prevents at least ten net errors | 94 | 60 | 62 | 12/15 | 8/15 |
+
+**How to read the table.** A task can contribute several settings of the same model. The last two columns require different model IDs. The final column also requires a common effort within each task. The comparison pools six effort levels and nine model IDs with uneven coverage. On Tasks 12, 14 and 15, only GPT-6.2 Sol met the ten-error criterion. This ten-error margin tests sensitivity to small wins. It has no effect on grades and carries no significance claim.
+
+**Reproduction.** In the [per-task counts](../data/audits/qec-distinct-predictions-c73425e.csv), the three rows above correspond to `wins`, `joint` and `joint10`. Within each task, distinct error totals imply distinct prediction vectors. Count each winning total once, then add two on Task 06 because replay resolved the 1,669-error group into three patterns. Other ties stay grouped, so these totals are lower bounds. Patterns can differ by very few shots and do not establish independent algorithms or replications.
+
+The [reference table](../data/audits/qec-headroom-by-condition-c5b0cf3.csv) and pinned matrix allow a check of the first row’s distinct error totals. For positive scores, round ordinary errors × (1 − score) to the nearest integer. Keep counts strictly below the best archived non-oracle count. Use the pinned matrix for coverage. The [joint checks](qec-tool-budget.md#can-one-submission-both-diagnose-and-improve) and exact ties additionally depend on private reports, execution logs and predictions. Of 250 submissions within the tool and logging limits, 104 met all joint criteria. The ten unscored attempts and 472 open settings contribute no grades.
+
+### Earlier comparison on 284 grades
+
 At the [284-grade snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/7cd896ab21a1211fffdf08f3027a9ef021c1e4c3/data/audits/codex-52-task-effort-scores.csv), **130 submissions beat the strongest archived reference, with at least 85 distinct prediction patterns across tasks**. We counted different logical-error totals within each task, then summed those counts. Two different totals on the same shots require different predictions. Identical totals can conceal different errors, so this gives a lower bound. It does not count independent trials or distinct algorithms.
 
 | Criterion on the same submission | Settings | Distinct winning totals summed over tasks | Tasks with a win | Tasks with two models earning different winning totals |

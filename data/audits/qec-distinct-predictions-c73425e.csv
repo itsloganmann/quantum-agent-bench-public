@@ -1,0 +1,46 @@
+task,condition,prompt,criterion,submissions,distinct_error_totals,min_distinct_patterns,two_models_distinct,two_models_distinct_same_effort
+Error correction 01,stationary control,original,wins,2,2,2,1,1
+Error correction 01,stationary control,original,joint,2,2,2,1,1
+Error correction 01,stationary control,original,joint10,2,2,2,1,1
+Error correction 02,stationary control,original,wins,8,7,7,1,1
+Error correction 02,stationary control,original,joint,4,4,4,1,0
+Error correction 02,stationary control,original,joint10,3,3,3,1,0
+Error correction 03,stationary control,original,wins,5,4,4,1,0
+Error correction 03,stationary control,original,joint,2,2,2,1,0
+Error correction 03,stationary control,original,joint10,2,2,2,1,0
+Error correction 04,changed condition,original,wins,19,5,5,1,1
+Error correction 04,changed condition,original,joint,18,4,4,1,1
+Error correction 04,changed condition,original,joint10,18,4,4,1,1
+Error correction 05,changed condition,original,wins,18,5,5,1,1
+Error correction 05,changed condition,original,joint,15,5,5,1,1
+Error correction 05,changed condition,original,joint10,15,5,5,1,1
+Error correction 06,changed condition,original,wins,18,10,12,1,1
+Error correction 06,changed condition,original,joint,13,8,10,1,1
+Error correction 06,changed condition,original,joint10,13,8,10,1,1
+Error correction 07,changed condition,original,wins,17,17,17,1,1
+Error correction 07,changed condition,original,joint,9,9,9,1,1
+Error correction 07,changed condition,original,joint10,9,9,9,1,1
+Error correction 08,changed condition,accepted restricted runtime prompt,wins,15,13,13,1,1
+Error correction 08,changed condition,accepted restricted runtime prompt,joint,13,11,11,1,1
+Error correction 08,changed condition,accepted restricted runtime prompt,joint10,13,11,11,1,1
+Error correction 09,changed condition,original,wins,4,4,4,1,1
+Error correction 09,changed condition,original,joint,3,3,3,1,1
+Error correction 09,changed condition,original,joint10,3,3,3,1,1
+Error correction 10,changed condition,original,wins,10,6,6,1,1
+Error correction 10,changed condition,original,joint,8,5,5,1,1
+Error correction 10,changed condition,original,joint10,8,5,5,1,1
+Error correction 11,changed condition,original,wins,2,2,2,1,0
+Error correction 11,changed condition,original,joint,2,2,2,1,0
+Error correction 11,changed condition,original,joint10,2,2,2,1,0
+Error correction 12,changed condition,original,wins,8,3,3,1,1
+Error correction 12,changed condition,original,joint,6,2,2,1,1
+Error correction 12,changed condition,original,joint10,1,1,1,0,0
+Error correction 13,changed condition,original,wins,4,4,4,1,1
+Error correction 13,changed condition,original,joint,2,2,2,1,0
+Error correction 13,changed condition,original,joint10,2,2,2,1,0
+Error correction 14,changed condition,original,wins,3,3,3,1,0
+Error correction 14,changed condition,original,joint,3,3,3,1,0
+Error correction 14,changed condition,original,joint10,2,2,2,0,0
+Error correction 15,changed condition,original,wins,4,4,4,1,0
+Error correction 15,changed condition,original,joint,4,4,4,1,0
+Error correction 15,changed condition,original,joint10,1,1,1,0,0
