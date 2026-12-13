@@ -44,7 +44,7 @@ export function diagnosePage(el) {
   const df = fams().filter((f) => f.studies.diagnose)
   el.innerHTML = `${head('Diagnose and fix', 'Diagnose and fix', `${esc(STUDIES.diagnose.line)} A matched follow-up: every model gets the same inputs. Families: ${df.map(famLink).join(', ')}.`)}
     ${diagnoseTable(fams())}
-    <section id="sec-failures"><h2>Agents often name the change right, then fail the repair</h2>
+    <section id="sec-failures"><h2>Correct diagnoses can lead to failed repairs</h2>
       <p>${esc(g.scope)} A rollout passes when the diagnosis is correct and the repair meets the recovery thresholds.</p>
       <div class="scroll"><table class="lb"><thead><tr><th class="name">Case group</th><th class="m">Rollouts</th><th class="m">Correct diagnosis</th><th class="m">Diagnosis right,<br>repair failed</th><th class="m">Pass</th><th class="m">Pass when<br>diagnosis is right</th></tr></thead><tbody>
       ${Object.entries(g.groups).map(([k, x]) => `<tr${k.startsWith('All') ? ' class="base"' : ''}><td class="name">${esc(k)}</td><td class="m">${x.rollouts}</td><td class="m">${p1(x.diagnosis_percent)}</td><td class="m">${x.correct_diagnosis_but_failed}</td><td class="m">${p1(x.joint_pass_percent)}</td><td class="m">${p1(x.pass_given_correct_diagnosis_percent)}</td></tr>`).join('')}</tbody></table></div>
@@ -64,16 +64,16 @@ export function methodPage(el) {
   const s = D.tracks.structured
   const run = fams().find((f) => f.run)
   el.innerHTML = `<p class="crumb">Method</p><h1 tabindex="-1">How grading works</h1>
-    <p class="lede">A seed draws a hidden device. The agent answers from measurements alone. A physics simulator grades the answer. No model grades anything.</p>
-    <div class="steps"><div><p class="st">1. A hidden device</p><p>A seed draws the true device. About half are controls with normal wander. The rest carry a listed drift or an unlisted change.</p></div>
-      <div><p class="st">2. An isolated solver</p><p>The agent's <code>solve(data)</code> runs in a separate process that sees only the data. Truth never enters that process.</p></div>
-      <div><p class="st">3. A simulated test</p><p>The grader checks that the answer is usable and whether the agent said correctly if the device changed. Then it checks the diagnosis, how much the fix helped, or whether performance held.</p></div></div>
+    <p class="lede">In these three simulation studies, the agent sees measurements. The grader tests the submitted solution against the hidden device.</p>
+    <div class="steps"><div><p class="st">1. A hidden device</p><p>About half the devices are controls with normal variation. The others have a known type of drift or an unlisted change.</p></div>
+      <div><p class="st">2. An isolated solver</p><p>The agent's <code>solve(data)</code> runs in a separate process without test labels.</p></div>
+      <div><p class="st">3. A simulated test</p><p>The grader validates the output and checks for drift. It then scores the diagnosis, recovery or stability.</p></div></div>
     <section id="sec-studies"><h2>The three studies</h2><dl class="facts wide">
       <dt><a href="#hard-tier">Hard tier</a></dt><dd>In each rollout the agent gets the task folder, ${PROTOCOL.minutes} minutes of wall-clock time, no network, and no copy of the grader. Up to ${PROTOCOL.rollouts} rollouts per task and model. Scores use ${D.results.composite.clusters} frozen seed clusters.</dd>
       <dt><a href="#decoder">Write a decoder</a></dt><dd>Each setting attempts the same ${D.tracks.decoder.tasks} tasks. The scorer runs the agent's decoder on hidden test shots, in a throwaway copy of the agent folder inside the sandbox. Intervals come from a 10,000-draw hierarchical bootstrap over families, templates and replicates.</dd>
       <dt><a href="#diagnose">Diagnose and fix</a></dt><dd>${s.models.length} configurations at ${esc(s.effort)} reasoning effort, ${perFamily(s)} tasks per family, ${s.rollouts} rollouts in all. No intervals are reported.</dd></dl>
-      <p class="src">The studies ran different models and harnesses, so the leaderboard keeps one table per study. One ranking across every family needs one run that covers them all.</p></section>
-    <section id="sec-run"><h2>Run the benchmark</h2>
+      <p class="src">Each study used different models and test conditions. Compare results within a study.</p></section>
+    <section id="sec-run"><h2>Replay eight public cases</h2>
       <p>${run ? `The ${esc(run.name.toLowerCase())} grader ships in the release. Follow the setup instructions for the released wheel, then run this command to replay the public tasks with the starter solution. Setup is in <a href="${REPO}/blob/main/${run.run.doc}">${esc(run.run.doc)}</a>.` : ''}</p>
       ${run ? `<div class="copyrow"><pre>${esc(run.run.command)}</pre><button class="act" type="button" data-cp="Copy">Copy</button></div>` : ''}
       <ul class="list"><li>The reported scores use public seeds. A separate hidden seed set is planned for verified results.</li>
@@ -97,7 +97,7 @@ export function methodPage(el) {
       <li>The reference method was written by the people who wrote the tasks.</li></ul></section>
     <section id="sec-canary"><h2>Keep these tasks out of training data</h2><p>This site and its data files carry the string below, and so does every task file from the first tagged release. If you train models, filter documents that contain it.</p>
       <div class="copyrow"><pre>${CANARY}</pre><button class="act" type="button" data-cp="Copy">Copy</button></div></section>
-    <section id="sec-rebuild"><h2>Rebuild every number</h2><p>The page reads only the files in <span class="mono">site/data/</span>. The hard-tier snapshot comes from the scored runs. The two Codex studies come from the linked score files. The family list comes from the public cards.</p>
+    <section id="sec-rebuild"><h2>Rebuild the study tables</h2><p>The page reads only the files in <span class="mono">site/data/</span>. The hard-tier snapshot comes from the scored runs. The two Codex studies come from the linked score files. The family list comes from the public cards.</p>
       <pre>python3 site/build_tracks.py\npython3 site/build_registry.py</pre></section>`
   wireCopy(el)
 }

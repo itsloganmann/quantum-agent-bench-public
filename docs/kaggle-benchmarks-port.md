@@ -1,9 +1,8 @@
 # Quantum Agent Bench on Kaggle
 
-[Download the original November 26 source as cited](../references/kaggle-benchmarks-port-27917c9.md). This copy updates links for the public release.
+[Hosted results](#hosted-pilot-results-november-26-2026) · [Original source](../references/kaggle-benchmarks-port-27917c9.md) · [Benchmark](https://quantum-agent-bench.pages.dev/)
 
-
-The [three-environment walkthrough](https://quantum-agent-bench.pages.dev/) covers control pulses, error correction, and readout. The [structured tasks](https://github.com/pkarakala/qec-drift-bench/pull/1) grade pulse samples, detector error models, and Gaussian discriminators.
+The [structured tasks](https://github.com/pkarakala/qec-drift-bench/pull/1) grade pulse samples, detector error models and Gaussian discriminators. The November port plan records the original design constraints.
 
 ## Hosted pilot results (November 26, 2026)
 
@@ -76,6 +75,9 @@ For Gemini 4 Neon, all eight control-pulse responses and all four error-correcti
 The table covers 40 verified model and task pairs and 640 reviewed cases. Each percentage averages scores across 16 held-out cases in the relevant version 2 task. All models received the same inputs within each environment. Invalid submissions receive zero credit. The local Codex follow-up uses separate task versions.
 
 ## Original error-correction port plan (November 8, 2026)
+
+<details>
+<summary>Historical design, isolation requirements, exporter and sources</summary>
 
 **Status: scored deployment is blocked on isolation and run limits.** The API harness
 (`src/qec_drift/agent/decoder_run.py`) can supply the tool loop and score rules. Two points
@@ -262,3 +264,5 @@ directory of both bundles. Hosted deployment still requires the boundary tests a
 - Authoring skill: https://github.com/Kaggle/kaggle-skills/blob/main/write-kaggle-benchmarks/SKILL.md
 - Launch post: https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-community-benchmarks/
 - PyPI: https://pypi.org/project/kaggle_benchmarks/
+
+</details>

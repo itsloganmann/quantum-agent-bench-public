@@ -1,6 +1,6 @@
 # Quantum Agent Bench Harbor follow-up
 
-This cohort has four simulated quantum-engineering tasks and one fictional post-quantum cryptography readiness task. It has its own calibration and score table. The published 45-task study and its 495 rollouts have their original task versions and settings.
+Four simulations test calibration and decoding. A fifth task asks for a post-quantum migration plan for a fictional lab. This cohort is separate from the original 45 tasks and 495 rollouts. [Revised tasks](band/) · [Operating windows](operating_windows/) · [Pricing examples](quant_finance_v0/)
 
 ## Tasks and calibration
 

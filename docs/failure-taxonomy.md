@@ -1,6 +1,8 @@
 # Failure taxonomy
 
-A failure receives one primary label. The L1/L2/L3 hierarchy is mutually exclusive and collectively exhaustive (MECE) **after passes and external invalidations are separated**. Multiple defects can occur in one trajectory; the priority rule assigns a single primary leaf rather than double counting them.
+[Explore the results](https://quantum-agent-bench.pages.dev/analysis/) · [Read a failed check](failure-analysis/)
+
+First separate passes and external interruptions. For each failed rollout, use the first applicable rule below to assign one primary cause. The trace retains every failed check.
 
 ## Read the hierarchy
 
@@ -41,6 +43,9 @@ The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) contains the hie
 The [public report](failure-analysis/index.html) shows the scoring and review labels alongside two worked examples.
 
 ## Supplementary executable decoder audit
+
+<details>
+<summary>Case records by task and reasoning effort</summary>
 
 On original Task 15 at Low effort, Astra passed the report, diagnosis and adequacy checks. Its final verification kept the routed correlated matcher and optional native refinement. The paired controls show that this routing worsened the repair outcome and that neither routing choice reached the absolute threshold. Forcing nominal correlated matching made 401 errors. Switching to the submitted fault-state routing, before native refinement, made 413 errors. The routing corrected 16 predictions and introduced 28 new errors. Disabling the optional native refinement preserved all 300,000 predictions. On the same frozen shots, Sol passed all five checks with 263 errors, 46 fewer than adaptive correlated matching. On restricted-runtime Task 08, both Low submissions passed all five checks. [Scores and controls](qec-baseline-calibration.md#low-effort-on-original-error-correction-15)
 
@@ -219,3 +224,5 @@ On original task 13, Astra delivered its diagnosis and decoder and passed all fi
 On original task 14, Astra's last visible update described testing a second decoding pass. It reached the tool-call limit during decoder validation with the required report unwritten. Its default assessment failed the diagnosis and adequacy checks, and the diagnosis requirement blocked both repair checks. Its decoder made 305 logical errors. Sol delivered its decoder and report and passed all five frozen checks. Its final correction for ambiguous matching decisions prevented 40 net errors on the same shots in a separate control. [Scores and paired control](qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-14)
 
 On original task 15, Astra submitted its decoder and report and passed all five checks. Sol's last visible update described testing state tracking for recurring gate noise. The submitted decoder selected the highest-posterior state for each shot and ran the corresponding correlated matcher. Its report, diagnosis and adequacy checks passed. The terminal decoder made 415 logical errors, 14 more than nominal correlated matching and 106 more than adaptive correlated matching. It failed the absolute repair gate, which also prevented the relative repair check from passing. [Scores and baseline counts](qec-baseline-calibration.md#extra-high-effort-on-original-error-correction-15)
+
+</details>

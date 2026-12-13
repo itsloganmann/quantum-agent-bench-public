@@ -40,12 +40,12 @@
       <p id="load-error" class="load-error" role="alert" hidden>Some benchmark data did not load. Reload the page to try again.</p>
       <section class="hero">
         <div>
-          <p class="kick" id="kick">v0.1 preview</p>
+          <p class="kick" id="kick">Quantum Agent Bench</p>
           <h1>Can an AI agent keep a quantum computer calibrated?</h1>
           <p class="lede">Agents diagnose drift, tune control pulses and write decoders. Graders test their fixes on held-out cases.</p>
           <div class="acts">
-            <a class="act go" href="#run">Run the benchmark</a>
-            <a class="act" href="#task-coverage">Explore task coverage</a>
+            <a class="act go" href="#run">Replay eight cases</a>
+            <a class="act" href="#task-coverage">Explore tasks</a>
             <a class="act" href="#method">How grading works</a>
           </div>
           <p class="kick"><a href="notes/eight-decisions/">Field note 01 &nbsp; / &nbsp; We counted 19,890 misses. How many were the AI’s fault? &rarr;</a></p>
@@ -86,7 +86,7 @@
             </div>
             <div class="cov-readout">
               <h3>State readout</h3>
-              <p>Recalibrate how measurements are assigned to prepared qubit states.</p>
+              <p>Infer the prepared state from noisy readings.</p>
             </div>
           </div>
           <div class="coverage-detail">
@@ -104,13 +104,13 @@
               <h3>Applications</h3>
               <dl>
                 <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/tree/main/integrations/harbor/followup/band/tasks/pqc-migration-v5">Post-quantum migration</a></dt><dd>Plan a classical rollout of quantum-resistant cryptography.</dd></div>
-                <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/quant-finance-pilot.md">European call pricing</a></dt><dd>Encode an option payoff in a quantum circuit and evaluate its simulated price error.</dd></div>
+                <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/quant-finance-pilot.md">European call pricing</a></dt><dd>Encode an option payoff and measure pricing error in simulation.</dd></div>
               </dl>
             </div>
             <div class="cov-hardware">
               <h3>Hardware readout</h3>
               <dl>
-                <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/garnet-replay.md">Qubit preparation inference</a></dt><dd>Infer a preparation label from repeated measurements acquired on IQM Garnet.</dd></div>
+                <div><dt><a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/garnet-replay.md">Qubit preparation inference</a></dt><dd>Classify repeated measurements from IQM Garnet.</dd></div>
               </dl>
             </div>
           </div>

@@ -4,12 +4,12 @@
   {
    "id": "chip",
    "name": "Chip",
-   "line": "Calibration under drift: readout, control pulses, flux lines."
+   "line": "Calibrate readout, control pulses and flux lines."
   },
   {
    "id": "qec",
    "name": "QEC",
-   "line": "Error correction under drift: diagnose the change, then repair or write the decoder."
+   "line": "Diagnose changes in noise and adapt a decoder."
   }
  ],
  "parts": [
@@ -45,12 +45,12 @@
    "name": "Readout drift",
    "short": "Readout",
    "part": "readout",
-   "line": "Tell 0 from 1 again after the readout signal drifts. Refit only if something really moved.",
-   "question": "A qubit was read out and calibrated this morning. Has the IQ signal drifted since, and how? Refit the discriminator only if something really changed.",
+   "line": "Detect readout drift and refit the discriminator when needed.",
+   "question": "Has the IQ signal changed since calibration? If so, how should the discriminator change?",
    "gets": "4,000 labelled calibration shots, and a few hundred new unlabelled shots from 8 runs, as points in the IQ plane.",
-   "returns": "A discriminator for each run, a changed call, the drift families and their sizes.",
+   "returns": "A discriminator per run, a drift decision and estimates of drift type and size.",
    "changes": "Phase rotation, phase ramp, gain drop, resonator shift, noise growth, T1 drop, and a change the device model does not describe.",
-   "grader": "State assignment error on fresh shots the agent never saw",
+   "grader": "State assignment error on held-out shots",
    "tools": "NumPy and SciPy simulator of dispersive readout",
    "sources": [
     [
@@ -102,8 +102,8 @@
    "name": "Control pulse under a wrong model",
    "short": "Pulse",
    "part": "pulse",
-   "line": "Fix a 6 ns X gate when the drive line or the qubit no longer matches its design model.",
-   "question": "Ship a 6 ns X gate for a transmon. Is the design model still right, or has the drive line or the qubit moved since the pulse was designed?",
+   "line": "Correct a 6 ns X gate after a change in the drive line or qubit.",
+   "question": "Does the design model still fit the transmon and drive line? Which pulse restores the gate?",
    "gets": "The design model and its DRAG pulse, a Rabi sweep, a Ramsey trace and an amplified-error check.",
    "returns": "Twelve complex pulse samples and a diagnosis: drive scale, frequency shift, compression, or something else.",
    "changes": "Drive gain, qubit frequency by tens of kHz, a drive line that compresses at high amplitude, and a change outside the model.",
@@ -155,8 +155,8 @@
    "name": "Flux line distortion",
    "short": "Flux",
    "part": "flux",
-   "line": "Find which stage of a flux line drifted from one step response, and undo its slow tails.",
-   "question": "The flux line smears every pulse with slow tails. From one step-response measurement, has the line drifted, which part, and what predistortion fixes it?",
+   "line": "Locate drift in a flux line and correct the slow response.",
+   "question": "Which stage changed, and what predistortion restores the step response?",
    "gets": "The nominal four-stage line model and the measured step response, 1 ns to 20 us, with its noise.",
    "returns": "New predistortion stages, an optional FIR filter, and which stage changed or which new tail appeared.",
    "changes": "One stage changes, a new tail appears, both, or a change no stage can describe.",
@@ -197,12 +197,12 @@
    "name": "Error-correction drift",
    "short": "QEC",
    "part": "qec",
-   "line": "From syndromes alone, find which qubit or coupler got noisier and give the decoder the right model.",
-   "question": "A distance-3 surface code decodes with a nominal noise model. From syndromes alone: did the device change, what changed, and what is the right model now?",
+   "line": "Infer noise changes from syndromes and update the decoder model.",
+   "question": "Did the noise in a distance-3 surface code change? If so, which component changed and by how much?",
    "gets": "The Stim circuit, 50,000 labelled shots from before and 50,000 unlabelled shots from now.",
    "returns": "A detector error model that PyMatching decodes, and a diagnosis: kind, qubit, factor, onset.",
    "changes": "A hot qubit, a hot coupler, a decaying burst, a switching TLS, and a change outside the listed kinds.",
-   "grader": "Diagnosis, and logical errors avoided on held-out shots",
+   "grader": "Diagnosis and logical errors avoided on held-out shots",
    "tools": "Stim circuits and PyMatching",
    "sources": [
     [
@@ -242,11 +242,11 @@
    "name": "Write a decoder",
    "short": "Decoder",
    "part": "qec",
-   "line": "Diagnose a noise change in a surface code, then write the decoder that copes with it.",
-   "question": "The agent gets a baseline quantum circuit in Stim and sample measurements from before and after a possible noise change. It diagnoses the change and writes a decoder that predicts whether each new run has a logical error.",
+   "line": "Write a surface-code decoder that adapts to changes in noise.",
+   "question": "What changed between the two samples? Can a new decoder predict logical errors on unseen shots?",
    "gets": "A Stim circuit, labelled shots from before, unlabelled shots from after a possible change.",
    "returns": "decoder.py, plus a diagnosis of the change.",
-   "grader": "The scorer runs decoder.py on a separate hidden test set and measures how much it reduces logical errors",
+   "grader": "Reduction in logical errors on held-out shots",
    "pass_rule": "A task passes when the diagnosis is correct and the submitted decoder meets the recovery thresholds on held-out measurements.",
    "tools": "Stim, PyMatching, the frozen task scorer",
    "sources": [],

@@ -1,7 +1,6 @@
 # Benchmark spec, draft 0 (2026-11-01)
 
-Working name: shift-qec (Logan and Pranav to rename). Survey and gap ranking:
-`docs/benchmark-gap-survey-2026-11-01.md`.
+Historical proposal under the working name `shift-qec`. See the [study guide](README.md) for the released tasks and results.
 
 ## The claim in one sentence
 

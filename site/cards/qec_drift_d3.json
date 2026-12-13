@@ -7,12 +7,12 @@
   "name": "Error-correction drift",
   "short": "QEC",
   "part": "qec",
-  "line": "From syndromes alone, find which qubit or coupler got noisier and give the decoder the right model.",
-  "question": "A distance-3 surface code decodes with a nominal noise model. From syndromes alone: did the device change, what changed, and what is the right model now?",
+  "line": "Infer noise changes from syndromes and update the decoder model.",
+  "question": "Did the noise in a distance-3 surface code change? If so, which component changed and by how much?",
   "gets": "The Stim circuit, 50,000 labelled shots from before and 50,000 unlabelled shots from now.",
   "returns": "A detector error model that PyMatching decodes, and a diagnosis: kind, qubit, factor, onset.",
   "changes": "A hot qubit, a hot coupler, a decaying burst, a switching TLS, and a change outside the listed kinds.",
-  "grader": "Diagnosis, and logical errors avoided on held-out shots",
+  "grader": "Diagnosis and logical errors avoided on held-out shots",
   "tools": "Stim circuits and PyMatching",
   "sources": [
     [
