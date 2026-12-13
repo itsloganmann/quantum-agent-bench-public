@@ -568,6 +568,25 @@ Each model counts once per task in the last two columns. The rows overlap. The s
 
 Task 13 illustrates why pooling efforts changes coverage. GPT-6.2 Astra at Extra-high and GPT-6.3 Astra at Low made 1,175 and 1,176 errors respectively against 1,313 for the reference. Both qualified. No submission qualified on Task 13 or Task 02 in the seven-model High comparison. Pooling efforts gives a model more opportunities to qualify. These are observed results on shared simulated shots with a retrospectively selected comparator. They do not establish independent replication or show that an accurate report caused a better repair.
 
+### Do two models qualify at the same effort?
+
+**Nine of 15 tasks had two qualifying models at a common effort level.** Pooling all efforts gives 15 of 15. For example, the two qualifying submissions on Task 13 used different effort levels. Each of the nine tasks with a common effort had two qualifiers at High. Searching the other five levels added no further tasks.
+
+This follow-up uses the [same 296 frozen grades](https://github.com/itsloganmann/quantum-agent-bench-public/blob/6ecabd8ba18e4ef77e6c1efa36206f4bf90948a7/data/audits/codex-52-task-effort-scores.csv). For each task and effort we counted model IDs with complete records within the tool budget. To qualify, one submission had to pass the five checks, diagnose the simulated condition exactly and make fewer logical errors than the strongest archived reference without oracle access. Unlike the seven-model panel above, each row below includes every available model at that effort, even if other tasks have missing grades.
+
+| Effort | Grades | Eligible | Qualifying | Tasks with at least two eligible models | Of those, tasks with at least two qualifying models |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Low | 44 | 36 | 19 | 14 | 5 |
+| Medium | 34 | 27 | 13 | 10 | 4 |
+| High | 130 | 119 | 39 | 15 | 9 |
+| Extra-high | 29 | 20 | 15 | 6 | 4 |
+| Max | 29 | 25 | 9 | 11 | 3 |
+| Ultra | 30 | 21 | 7 | 8 | 1 |
+
+**How to check.** In the [90-row table](../data/audits/qec-same-effort-6ecabd8.csv), keep rows with at least two qualifying models and count distinct tasks. They are 01, 04–10 and 12. Requiring two different qualifying error counts gives the same nine. Requiring both models to prevent at least ten net errors each removes Task 12, leaving eight. Ten errors is a descriptive sensitivity check, not a statistical threshold.
+
+Task 01 is an unchanged control. Task 08 used the restricted prompt. Models shared 300,000 simulated grading shots within each task. Effort labels do not equalize compute or time across models. Coverage varies, and these comparisons cannot show that changing the effort caused a better repair.
+
 ## Which decoder ran on Task 03 at Medium effort?
 
 GPT-6.3 Astra correctly reported unchanged noise and passed all five checks. The **68.64%** score measures the reduction in logical errors relative to ordinary matching. This stationary control tests decoder choice without an injected change.
