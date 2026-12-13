@@ -8,6 +8,7 @@ A correct diagnosis alone does not guarantee a better decoder.
 
 - **Equal scores.** Three submissions each made 1,669 logical errors on Task 06. On six of 300,000 shots, one decoder disagreed with the other two. [Compare their predictions](qec-baselines.md#where-the-task-06-submissions-disagreed)
 - **Model selection.** On 11 simulations with changed noise, at least one of seven high-effort models beat the strongest archived non-oracle decoder on each task. No single model won more than seven. [Selection test](qec-baselines.md#choosing-a-model-without-using-the-target-score)
+- **Reference choice.** On ten simulated tasks, 44 of 195 submissions beat fitted matching and lost to offline adaptive matching on the same shots. [Compare the inputs and errors](qec-baselines.md#when-does-the-reference-change-the-answer)
 - **Task 08.** GPT-6.3 Astra Medium corrected 96 Low errors and introduced 92 on the same 300,000 simulated shots. [Compare the paired predictions and recovery checks](qec-baselines.md#which-predictions-changed-on-task-08)
 - **Task 07.** GPT-6.3 Astra’s Medium decoder made 680 fewer errors than the strongest archived reference. When we removed neighboring shots from its choice of matching model, it made 310 more. [Compare the three windows](qec-baselines.md#what-changed-on-task-07-at-medium-effort)
 - **Task 06.** At Medium effort, GPT-6.3 Astra’s fallback decoder made 48 fewer errors than the strongest archived reference on 300,000 simulated shots. [Check which method ran](qec-baselines.md#which-decoder-ran-on-task-06-at-medium-effort)

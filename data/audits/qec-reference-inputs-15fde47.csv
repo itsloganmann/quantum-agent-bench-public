@@ -1,0 +1,11 @@
+task,shots_per_submission,fitted_errors,adaptive_errors,graded,beat_fitted,beat_adaptive,beat_fitted_only,exact_pass_in_budget,exact_pass_beat_fitted,exact_pass_beat_adaptive,exact_pass_beat_fitted_only
+Error correction 06,300000,1871,1717,21,18,18,0,13,13,13,0
+Error correction 07,300000,15632,9394,18,17,17,0,9,9,9,0
+Error correction 08,300000,2489,2092,21,17,16,1,14,14,14,0
+Error correction 09,300000,3557,3394,19,6,4,2,5,5,3,2
+Error correction 10,300000,2280,1474,19,16,10,6,8,8,8,0
+Error correction 11,300000,538,366,20,13,2,11,10,10,2,8
+Error correction 12,300000,579,361,19,17,8,9,6,6,6,0
+Error correction 13,300000,1428,1313,20,4,4,0,2,2,2,0
+Error correction 14,300000,472,298,19,15,3,12,12,12,3,9
+Error correction 15,300000,404,309,19,7,4,3,4,4,4,0

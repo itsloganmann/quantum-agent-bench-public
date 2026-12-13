@@ -83,6 +83,32 @@ Each row uses a consistent reference across the task's model settings. The refer
 
 For the restricted-runtime Task 08, adaptive correlated matching made 2,092 errors. Earlier Max and Ultra margin comparisons used the 1,834-error windowed method, which was given the simulator's candidate noise circuits and inferred the active regime. The table uses the adaptive reference for all Task 08 settings. On that reference, Astra Max prevented 846 net errors, Sol Max prevented 363, Astra Ultra prevented 840, and Sol Ultra made 190 more errors. The windowed results remain available as a separate comparison with extra information.
 
+### When does the reference change the answer?
+
+On **Task 14**, GPT-6.2 Sol at Medium effort made **304 logical errors** in 300,000 simulated shots. It passed all five checks and reported the simulated condition exactly. It prevented 168 errors on net compared with fitted pairwise matching (472 errors), yet made six more errors than the adaptive decoder (298). The submission and shots stayed fixed.
+
+The two references use different information. Fitted pairwise matching estimates error rates from unlabeled deployment observations and updates the nominal error model. The benchmark's offline adaptive decoder gets the pre-change circuit and a simulator seed to generate fault hypotheses. It looks at earlier and later detector outcomes around each shot. Neither receives the true fault locations or held-out logical labels. The comparison cannot isolate the benefit of a particular algorithm or establish how either would perform in real time.
+
+We checked all **195 graded submissions** on the ten simulations with both references in the [fixed score matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/15fde470caa9da5b886010333ada467e6ccf2fc7/data/audits/codex-52-task-effort-scores.csv). Each submission used the same 300,000 simulated shots as its references within a task. A win requires strictly fewer errors. **44 submissions beat the fitted decoder and lost to the adaptive decoder.** None switched in the other direction or tied either reference. The references do not change the official score, which uses ordinary matching.
+
+| Task | Fitted errors | Adaptive errors | Grades | Beat fitted | Beat adaptive | Beat fitted only |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 06 | 1,871 | 1,717 | 21 | 18 | 18 | 0 |
+| 07 | 15,632 | 9,394 | 18 | 17 | 17 | 0 |
+| 08 | 2,489 | 2,092 | 21 | 17 | 16 | 1 |
+| 09 | 3,557 | 3,394 | 19 | 6 | 4 | 2 |
+| 10 | 2,280 | 1,474 | 19 | 16 | 10 | 6 |
+| 11 | 538 | 366 | 20 | 13 | 2 | 11 |
+| 12 | 579 | 361 | 19 | 17 | 8 | 9 |
+| 13 | 1,428 | 1,313 | 20 | 4 | 4 | 0 |
+| 14 | 472 | 298 | 19 | 15 | 3 | 12 |
+| 15 | 404 | 309 | 19 | 7 | 4 | 3 |
+| **Total** | | | **195** | **130** | **86** | **44** |
+
+**Does a correct diagnosis settle the comparison?** We restricted the same sample to the 83 submissions that passed all five checks, met the [exact diagnosis criteria](qec-tool-budget.md#can-one-submission-both-diagnose-and-improve) and had a completion record for every recorded tool start within the 40-call limit. All 83 beat fitted matching. Of those, 64 beat adaptive matching and 19 lost to it. The 19 losses came from Tasks 09 (two), 11 (eight) and 14 (nine). Several submissions can share a model or make identical predictions. These counts describe the archived sample.
+
+**Reproduction.** For each verified score on Tasks 06–15, multiply ordinary matching errors from the [reference table](../data/audits/qec-headroom-by-condition-c5b0cf3.csv) by one minus the score and round to the nearest integer. This recovers the error count for positive scores. A zero means at least as many errors as ordinary matching. Both alternatives have fewer errors than ordinary matching on these ten tasks, so zeros lose both comparisons. Compare with the [per-task reference counts and filtered totals](../data/audits/qec-reference-inputs-15fde47.csv). The score file alone cannot reproduce the diagnosis and tool-record filter. We checked that filter against retained reports and execution records. Task 08 uses its restricted runtime prompt. Tasks 01–05 do not have an archived adaptive reference.
+
 ### Which predictions changed on Task 08?
 
 GPT-6.3 Astra at Medium effort made **1,265 logical errors** on the 300,000 frozen simulated shots and passed all five checks. Its score of **64.77%** measures the reduction from ordinary matching. All three efforts below used the same restricted-runtime prompt. The table compares Medium with each alternative on the same shots.
