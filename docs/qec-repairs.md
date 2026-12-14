@@ -79,7 +79,9 @@ On the original prompt, GPT-6.3 Astra Low identified the moving fault and passed
 | GPT-6.3 Astra High | 369 | 0 | 1 | −1 |
 | Low with forward state selection only | 372 | 7 | 5 | 2 |
 
-Seven different decoder programs made 369 errors each. They were GPT-6.2 Astra at Medium, Extra-high, Max and Ultra, GPT-6.2 Sol at Medium and Max, and GPT-6.3 Astra at High. All 21 pairs agreed on every prediction. Compared with adaptive matching, each corrected 24 errors and introduced 27. Low agreed with this group on 299,999 shots and missed the remaining one. Across the 20 graded submissions, two beat adaptive matching. Agreement on these shots does not establish that the programs behave identically on new data.
+**GPT-6.3 Astra Medium and High returned identical predictions on all 300,000 shots.** Medium identified the moving fault and passed all five checks. Its 369 logical errors give a score of 58.12% against ordinary matching. Compared with adaptive matching, it corrected 24 errors and introduced 27.
+
+Eight distinct decoder programs made exactly those same predictions. They were GPT-6.2 Astra at Medium, Extra-high, Max and Ultra, GPT-6.2 Sol at Medium and Max, and GPT-6.3 Astra at Medium and High. All 28 pairs agreed on every shot. GPT-6.3 Astra Low agreed with this group on 299,999 shots and missed the remaining one. Across the 21 graded submissions, two beat adaptive matching. Agreement here does not establish that the programs behave identically on new data.
 
 The Low submission used a sequence of detector observations to infer the fault location before applying correlated matching. It selected cases for further search, but the optional compiled routine was unavailable in the grader. Forcing the matching fallback reproduced all 300,000 submitted predictions. Choosing the best state at each step without tracing back through later observations gave 372 errors. These retrospective controls add no grades. The separate simulation used by the agent during development did not supply the graded predictions.
 
