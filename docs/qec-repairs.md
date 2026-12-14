@@ -50,6 +50,20 @@ We replayed the Low decoder with the same matching step and changed how it used 
 
 Most of the reduction from 581 to 303 errors was already present when the decoder used only earlier and current shots. The optional compiled path was unavailable during grading. Forcing the portable fallback reproduced all 300,000 predictions. These offline controls add no grades and measure no hardware latency.
 
+## Which predictions changed at Medium effort on Task 13?
+
+**Medium corrected 12 mistakes from Low and introduced nine.** The two GPT-6.3 Astra decoders agreed on 299,979 of the same 300,000 simulated shots. Medium made 1,173 errors and Low made 1,176. Ordinary matching made 1,972, so Medium recovered 40.52% of its errors on net.
+
+| Comparison decoder | Errors | Errors Medium fixed | Errors Medium introduced | Net errors prevented |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary matching | 1,972 | 1,294 | 495 | 799 |
+| Correlated matching | 1,502 | 614 | 285 | 329 |
+| Offline adaptive matching | 1,313 | 319 | 179 | 140 |
+| Astra Low | 1,176 | 12 | 9 | 3 |
+| Astra High | 1,568 | 581 | 186 | 395 |
+
+Medium correctly reported the moving gate fault and passed both repair checks. It used 28 of 40 tool calls. Two clean replays reproduced every prediction. A separate check that stopped execution if the optional compiled method loaded also finished with identical predictions. The fallback uses later shots to interpret earlier ones, so this comparison measures offline decoding. A three-error difference on one batch gives little evidence for choosing between Low and Medium on a new fault.
+
 ## What changed the repair on Task 13?
 
 GPT-6.3 Astra correctly reported the moving fault, its mechanism and all affected sites at both Low and High effort. On the same 300,000 frozen simulated shots, Low passed both repair checks with **1,176 errors**. High missed both with **1,568**. The two submissions disagreed on 774 shots. Low fixed 583 errors and introduced 191 relative to High. This is one comparison between two submitted programs. It cannot establish a general effect of reasoning effort.
