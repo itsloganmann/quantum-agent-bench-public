@@ -151,6 +151,12 @@ GPT-6.3 Astra correctly reported no change and passed all five checks. Its Low-e
 
 On the same 300,000 simulated grading shots, Low, High and nominal correlated matching agreed on every prediction. Each made 749 errors. Against ordinary nominal matching (1,004 errors), Low corrected 480 and introduced 225, a **25.40%** reduction in errors. Against the stronger pairwise decoder fitted on the unlabeled deployment sample (734 errors), Low corrected 53 and introduced 68. The model avoided a false alarm, but the submitted decoder made 15 more errors than that reference.
 
+## Extra High effort on the unchanged Task 01
+
+GPT-6.3 Astra Extra High made 749 errors on 300,000 simulated trials, a **25.40%** reduction from ordinary nominal matching (1,004 errors). The independent replay reproduced the grade. All 300,000 predictions matched nominal correlated matching and the Low, Medium and High submissions in the original trial order. The fitted pairwise reference made 734 errors. Against it, Extra High fixed 53 errors and introduced 68.
+
+The submitted decoder falls back to correlated matching when the C++ compiler cannot launch. A separate probe confirmed that the grader blocks that compiler. The original development log reports 37 errors using compiled search and 47 using correlated matching on 20,000 validation trials. The graded comparison above uses the original grader and its frozen test trials.
+
 ## Low and High effort on Error Correction 12
 
 GPT-6.3 Astra at Low and High effort produced identical predictions on all 300,000 original simulated grading shots. Each made 353 logical errors and passed all five checks. The Low submission used 28 recorded tool calls with 28 completion records. The two programs earned the same 64.31% reduction against ordinary matching’s 989 errors.
