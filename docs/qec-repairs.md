@@ -34,6 +34,20 @@ An equal score can also hide different mistakes. [GPT-6.2 Sol Max](qec-moving.md
 
 Both Astra submissions contained an optional compiled refinement. It was unavailable in the replay sandbox. For each effort, forcing portable matching reproduced every prediction from the unmodified replay. The original High receipt recorded an error count without a prediction digest, so the paired counts describe the reconstructed outputs. The replay adds no model grades or hardware evidence.
 
+## Did Medium change any predictions on Task 14?
+
+**GPT-6.3 Astra Medium matched Low on all 300,000 simulated shots.** Each made 303 logical errors. High corrected one of those errors and introduced none. Medium scored **64.44%** because it prevented 549 of ordinary matching’s 852 errors on net.
+
+| Comparison decoder | Errors | Errors Medium fixed | Errors Medium introduced | Net errors prevented |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary matching | 852 | 682 | 133 | 549 |
+| Correlated matching | 458 | 217 | 62 | 155 |
+| Offline adaptive matching | 298 | 21 | 26 | -5 |
+| Astra Low | 303 | 0 | 0 | 0 |
+| Astra High | 302 | 0 | 1 | -1 |
+
+Medium correctly identified the moving gate fault and passed both repair checks. It still made five more errors than offline adaptive matching. Two clean replays reproduced every prediction. A separate copy that stopped if the optional compiled search loaded also finished with identical predictions. That check identifies the fallback in the instrumented copy only. These results describe one offline batch. They do not establish an advantage for a particular effort on new faults.
+
 ## How much did shot order matter on Task 14?
 
 On the same 300,000 simulated shots, GPT-6.3 Astra at Low and High effort correctly reported the moving gate fault and all affected sites. Both repairs passed. High made 302 logical errors. Low agreed on all but one prediction and made 303 errors. Their scores of 64.55% and 64.44% measure the reduction from 852 errors with ordinary matching.
