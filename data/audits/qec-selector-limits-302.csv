@@ -1,0 +1,11 @@
+task,ordinary,adaptive,true_regime,fixed,introduced,joint_errors,selector_max_score_pct,graded,beats_per_shot_selection,also_qualifying,qualifying_ids
+Error correction 06,3129,1717,1669,156,108,1561,50.11186,21,3,1,1
+Error correction 07,16187,9394,6758,4089,1453,5305,67.22679,18,0,0,0
+Error correction 08,3591,2092,1799,639,346,1453,59.53773,21,9,9,3
+Error correction 09,5735,3394,2539,1470,615,1924,66.45161,20,0,0,0
+Error correction 10,2724,1474,1423,142,91,1332,51.10132,20,1,0,0
+Error correction 11,881,366,368,25,27,341,61.29398,21,2,2,2
+Error correction 12,989,361,353,25,17,336,66.02629,19,1,1,1
+Error correction 13,1972,1313,1155,332,174,981,50.25355,20,0,0,0
+Error correction 14,852,298,302,22,26,276,67.60563,19,2,2,1
+Error correction 15,762,309,306,28,25,281,63.12336,19,1,1,1
