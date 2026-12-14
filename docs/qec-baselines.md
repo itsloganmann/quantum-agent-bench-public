@@ -52,7 +52,7 @@ Across the three efforts, all 15 original tasks had at least one submitted decod
 
 ## Baseline comparison on the current QEC versions
 
-The [December 14 score matrix](../data/audits/codex-52-task-effort-scores.csv) contains 306 verified QEC grades across 15 task versions. For each grade, we compared the submitted decoder with three references on the same 300,000 frozen simulated shots. Each row below describes the same 306 submissions.
+The [December 14 score matrix snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/7e7f60113f6901c4677e0045bbdcd347b81dbd3f/data/audits/codex-52-task-effort-scores.csv) contains 306 verified QEC grades across 15 task versions. This comparison predates the [Extra High result on Task 01](qec-diagnosis.md#extra-high-effort-on-the-unchanged-task-01), which brings the current QEC total to 307. For each grade, we compared the submitted decoder with three references on the same 300,000 frozen simulated shots. Each row below describes the same 306 submissions.
 
 | Comparison decoder | Submission made fewer errors | Same error count | Submission made more errors |
 | --- | ---: | ---: | ---: |
