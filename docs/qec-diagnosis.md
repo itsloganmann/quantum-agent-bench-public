@@ -122,6 +122,14 @@ Low, Medium and High agreed with nominal correlated matching on every replayed s
 
 **Validation and grading used different execution conditions.** The agent logged three errors on 20,000 validation shots in its own environment. Replaying that submission on the same validation shots inside the grader produced four errors, matching the correlated fallback. A temporary copy raised a distinct exception only when ambiguous shots were present and the compiled search was unavailable. Both validation and grading replays reached that branch. The unmodified replay reproduced the official grade. We have no separate grade for the compiled search. Only Medium adds a grade here.
 
+## Extra High effort on the unchanged Task 02
+
+GPT-6.3 Astra correctly reported that the simulated noise was unchanged and passed all five checks. Extra High made 64 logical errors in 300,000 trials. It fixed 133 errors and introduced 25 relative to ordinary matching (172 errors), a **62.79%** reduction. An independent replay reproduced the score.
+
+The submitted decoder uses nominal correlated matching when its optional compiled search is unavailable. To check which path ran, we made an isolated copy that raised a unique error on entry to the fallback. The grader returned that error. We used the unmodified decoder for the score and the following comparison.
+
+Every prediction matched nominal correlated matching and the Low, Medium and High submissions in the original trial order. The pairwise decoder fitted on unlabeled deployment data made 63 errors. Extra High corrected seven of those errors and introduced eight. The one-error difference describes this shared sample.
+
 ## Low effort on the unchanged Task 02
 
 GPT-6.3 Astra correctly reported no change and passed all five checks. Its Low-effort submission used a compiled likelihood search when available and nominal correlated matching otherwise. In development both methods made four errors on 20,000 simulated validation shots, but disagreed on four predictions. The model also generated a separate 300,000-shot simulation. Neither development sample determined the grade.

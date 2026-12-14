@@ -97,6 +97,7 @@ Choose a study or expand its list of individual checks. Earlier links point to t
 - <a id="which-decoder-ran-on-task-03-at-medium-effort"></a>[Which decoder ran on Task 03 at Medium effort?](qec-diagnosis.md#which-decoder-ran-on-task-03-at-medium-effort)
 - <a id="low-effort-on-the-unchanged-task-03"></a>[Low effort on the unchanged Task 03](qec-diagnosis.md#low-effort-on-the-unchanged-task-03)
 - <a id="which-decoder-ran-on-task-02-at-medium-effort"></a>[Which decoder ran on Task 02 at Medium effort?](qec-diagnosis.md#which-decoder-ran-on-task-02-at-medium-effort)
+- <a id="extra-high-effort-on-the-unchanged-task-02"></a>[Extra High effort on the unchanged Task 02](qec-diagnosis.md#extra-high-effort-on-the-unchanged-task-02)
 - <a id="low-effort-on-the-unchanged-task-02"></a>[Low effort on the unchanged Task 02](qec-diagnosis.md#low-effort-on-the-unchanged-task-02)
 - <a id="which-decoder-ran-on-task-01-at-medium-effort"></a>[Which decoder ran on Task 01 at Medium effort?](qec-diagnosis.md#which-decoder-ran-on-task-01-at-medium-effort)
 - <a id="low-effort-on-the-unchanged-task-01"></a>[Low effort on the unchanged Task 01](qec-diagnosis.md#low-effort-on-the-unchanged-task-01)
