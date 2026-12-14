@@ -1,4 +1,4 @@
-task,ordinary,adaptive,true_regime,fixed,introduced,joint_errors,selector_max_score_pct,graded,beats_per_shot_selection,also_qualifying,qualifying_ids
+task,ordinary,adaptive,true_regime,fixed,introduced,joint_errors,selector_max_score_pct,graded,beats_per_shot_selection,also_qualifying,qualifying_model_id_count
 Error correction 06,3129,1717,1669,156,108,1561,50.11186,21,3,1,1
 Error correction 07,16187,9394,6758,4089,1453,5305,67.22679,18,0,0,0
 Error correction 08,3591,2092,1799,639,346,1453,59.53773,21,9,9,3
