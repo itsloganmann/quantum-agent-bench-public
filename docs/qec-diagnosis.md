@@ -153,9 +153,9 @@ On the same 300,000 simulated grading shots, Low, High and nominal correlated ma
 
 ## Extra High effort on the unchanged Task 01
 
-GPT-6.3 Astra Extra High made 749 errors on 300,000 simulated trials, a **25.40%** reduction from ordinary nominal matching (1,004 errors). The independent replay reproduced the grade. All 300,000 predictions matched nominal correlated matching and the Low, Medium and High submissions in the original trial order. The fitted pairwise reference made 734 errors. Against it, Extra High fixed 53 errors and introduced 68.
+GPT-6.3 Astra Extra High made 749 errors on 300,000 simulated trials, a **25.40%** reduction from ordinary nominal matching (1,004 errors). The submission correctly reported unchanged noise and passed all five checks. The independent replay reproduced the grade. All 300,000 predictions matched nominal correlated matching and the Low, Medium and High submissions in the original trial order. The fitted pairwise reference made 734 errors. Against it, Extra High fixed 53 errors and introduced 68.
 
-The submitted decoder falls back to correlated matching when the C++ compiler cannot launch. A separate probe confirmed that the grader blocks that compiler. The original development log reports 37 errors using compiled search and 47 using correlated matching on 20,000 validation trials. The graded comparison above uses the original grader and its frozen test trials.
+The submitted decoder falls back to correlated matching when the C++ compiler cannot launch. A separate compiler version probe in the grader sandbox returned a permission error before the compiler started. The original development log reports 37 errors using compiled search and 47 using correlated matching on 20,000 validation trials. The graded comparison above uses the original grader and its frozen test trials.
 
 ## Low and High effort on Error Correction 12
 
