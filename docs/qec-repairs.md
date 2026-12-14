@@ -34,6 +34,20 @@ An equal score can also hide different mistakes. [GPT-6.2 Sol Max](qec-moving.md
 
 Both Astra submissions contained an optional compiled refinement. It was unavailable in the replay sandbox. For each effort, forcing portable matching reproduced every prediction from the unmodified replay. The original High receipt recorded an error count without a prediction digest, so the paired counts describe the reconstructed outputs. The replay adds no model grades or hardware evidence.
 
+## How did Medium compare on Task 15?
+
+**GPT-6.3 Astra Medium identified the simulated fault correctly but missed both repair targets.** Its decoder made 435 errors on 300,000 shots. That is a **42.91%** reduction from ordinary matching, which made 762 errors. Offline adaptive matching made 309.
+
+| Comparison decoder | Errors | Errors Medium fixed | Errors Medium introduced | Net errors prevented |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary matching | 762 | 513 | 186 | 327 |
+| Correlated matching | 401 | 44 | 78 | -34 |
+| Offline adaptive matching | 309 | 50 | 176 | -126 |
+| Astra Low | 414 | 26 | 47 | -21 |
+| Astra High | 308 | 49 | 176 | -127 |
+
+Each comparison uses the same shots in the same order. Medium fixed 50 errors from adaptive matching and introduced 176. Two clean replays reproduced every prediction. A separate instrumented copy used the fallback path and returned the same bits. The original grade does not identify which path ran. This comparison covers one offline simulation.
+
 ## Did Medium change any predictions on Task 14?
 
 **GPT-6.3 Astra Medium matched Low on all 300,000 simulated shots.** Each made 303 logical errors. High corrected one of those errors and introduced none. Medium scored **64.44%** because it prevented 549 of ordinary matching’s 852 errors on net.

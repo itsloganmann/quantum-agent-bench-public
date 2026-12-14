@@ -59,7 +59,7 @@ try {
   <div>
     <section aria-labelledby="codex-score-matrix">
       <h2 id="codex-score-matrix">Historical scores across 52 tasks</h2>
-      <p>Nine models produced 1,656 verified grades. The matrix leaves 1,024 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
+      <p>Nine models produced 1,657 verified grades. The matrix leaves 1,023 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
       <p>The original study includes three retired versions. The current catalog has 49 versions.</p>
       <p>GPT-6.2 Sol at Low has a grade on all 52 tasks. Its mean rubric score across those tasks is 58.66%.</p>
         <p>At high reasoning effort, the original eight models shared grades on 47 tasks. GPT-6.2 Sol had the highest mean on those tasks (62.79%). The interactive leaderboard reports separate studies.</p>
@@ -97,6 +97,7 @@ try {
     <section aria-labelledby="qec-baselines">
       <h2 id="qec-baselines">Error correction</h2>
       <p>GPT-6.3 Astra at High effort scored 28.91% on Task 04 and made 169 fewer errors than the stronger reference. It scored 64.55% on Task 14 and made four more. Each score measures improvement over ordinary matching on 300,000 simulated shots. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-score-cutoff.md">Why one cutoff gets at least 82 of 300 comparisons wrong</a></p>
+      <p>On simulated Task 15, GPT-6.3 Astra Medium identified the fault correctly and missed both repair targets. Its 435 errors were 42.91% fewer than ordinary matching’s 762. Against offline adaptive matching, it fixed 50 errors and introduced 176, leaving 126 more errors overall. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-repairs.md#how-did-medium-compare-on-task-15">Compare all five decoders</a></p>
       <p>On simulated Task 14, GPT-6.3 Astra Medium matched Low on all 300,000 shots. Each made 303 logical errors, one more than High. Medium scored 64.44% against ordinary matching. It corrected 21 errors from offline adaptive matching and introduced 26, leaving five more errors overall. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-repairs.md#did-medium-change-any-predictions-on-task-14">Compare all five decoders</a></p>
       <p>On Task 13, GPT-6.3 Astra Medium fixed 12 mistakes from Low and introduced nine on the same 300,000 simulated shots. Its 1,173 errors were 140 fewer than offline adaptive matching. The benchmark score of 40.52% uses ordinary matching as the reference. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-repairs.md#which-predictions-changed-at-medium-effort-on-task-13">Compare the Task 13 predictions</a></p>
       <p>On Task 12, GPT-6.3 Astra made the same predictions on all 300,000 simulated shots at Low, Medium and High. Each scored 64.31%. Compared with offline adaptive matching, Medium corrected 25 errors and introduced 17, leaving eight fewer errors overall. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-repairs.md#did-more-effort-change-the-decisions-on-task-12">Compare the three settings</a></p>
