@@ -67,6 +67,20 @@ Updating the list reduced errors by 329 with forward estimates and 323 with both
 
 The optional compiled search was unavailable in grading. Forcing the matching fallback reproduced every submitted prediction. These retrospective controls add no grades. The agent's separate development simulation is excluded.
 
+## Did more effort change the decisions on Task 12?
+
+**GPT-6.3 Astra made identical predictions on all 300,000 shots at Low, Medium and High.** All three submissions made 353 logical errors and scored 64.31% on the original simulation. The score measures the reduction from 989 errors with ordinary matching. We compared the predictions in shot order because equal totals alone can hide different mistakes.
+
+| Reference | Errors | Errors Medium fixed | Errors Medium introduced | Net errors prevented |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary matching | 989 | 770 | 134 | 636 |
+| Correlated matching | 560 | 267 | 60 | 207 |
+| Offline adaptive matching | 361 | 25 | 17 | 8 |
+
+Medium identified the moving fault and passed all five checks. It used 28 of 40 tool calls. Two clean replays reproduced every prediction. The submitted program included an optional compiled search. In a separate check, we made execution stop if that search loaded. The fallback completed and reproduced the same predictions. The original grade alone cannot tell us whether the compiled search ran.
+
+The three settings share a single simulation. Their agreement cannot establish how they would perform on a new fault or at a different effort level.
+
 ## How similar were the Task 11 decoders?
 
 On the original prompt, GPT-6.3 Astra Low identified the moving fault and passed all five checks. Its decoder made **370 logical errors on 300,000 frozen simulated shots**. The 58.00% grade measures the reduction of 511 errors relative to ordinary matching. Adaptive matching made four fewer errors than Low.

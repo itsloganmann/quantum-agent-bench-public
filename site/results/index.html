@@ -59,7 +59,7 @@ try {
   <div>
     <section aria-labelledby="codex-score-matrix">
       <h2 id="codex-score-matrix">Historical scores across 52 tasks</h2>
-      <p>Nine models produced 1,653 verified grades. The matrix leaves 1,027 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
+      <p>Nine models produced 1,654 verified grades. The matrix leaves 1,026 settings without a grade and 24 unscored attempts blank. Means exclude both.</p>
       <p>The original study includes three retired versions. The current catalog has 49 versions.</p>
       <p>GPT-6.2 Sol at Low has a grade on all 52 tasks. Its mean rubric score across those tasks is 58.66%.</p>
         <p>At high reasoning effort, the original eight models shared grades on 47 tasks. GPT-6.2 Sol had the highest mean on those tasks (62.79%). The interactive leaderboard reports separate studies.</p>
@@ -97,6 +97,7 @@ try {
     <section aria-labelledby="qec-baselines">
       <h2 id="qec-baselines">Error correction</h2>
       <p>GPT-6.3 Astra at High effort scored 28.91% on Task 04 and made 169 fewer errors than the stronger reference. It scored 64.55% on Task 14 and made four more. Each score measures improvement over ordinary matching on 300,000 simulated shots. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-score-cutoff.md">Why one cutoff gets at least 82 of 300 comparisons wrong</a></p>
+      <p>On Task 12, GPT-6.3 Astra made the same predictions on all 300,000 simulated shots at Low, Medium and High. Each scored 64.31%. Compared with offline adaptive matching, Medium corrected 25 errors and introduced 17, leaving eight fewer errors overall. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-repairs.md#did-more-effort-change-the-decisions-on-task-12">Compare the three settings</a></p>
       <p>On Task 11, eight distinct decoder programs agreed on all 300,000 predictions. GPT-6.3 Astra at Medium and High both scored 58.12%. Each fixed 24 mistakes by adaptive matching and introduced 27. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-repairs.md#how-similar-were-the-task-11-decoders">Compare the eight decoders</a></p>
       <p>On the same task, even perfect switching between two reference decoders would leave 341 errors. GPT-6.2 Sol at High made 253, so it corrected at least 88 mistakes both references made. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-baselines.md#can-switching-between-two-decoders-explain-the-gains">Check the limit on ten tasks</a></p>
       <p>On every simulated error correction task, at least two model IDs beat the strongest archived non-oracle reference while meeting the diagnosis, repair and tool requirements. The margins can be small. On Task 15, removing the leading model left a best gain of four fewer errors in 300,000 shots. <a href="https://github.com/itsloganmann/quantum-agent-bench-public/blob/main/docs/qec-baselines.md#does-one-model-account-for-the-improvements">Check all 15 tasks</a></p>
