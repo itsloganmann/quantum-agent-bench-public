@@ -52,7 +52,7 @@ Across the three efforts, all 15 original tasks had at least one submitted decod
 
 ## Baseline comparison on the current QEC versions
 
-The [December 14 score matrix snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/7e7f60113f6901c4677e0045bbdcd347b81dbd3f/data/audits/codex-52-task-effort-scores.csv) contains 306 verified QEC grades across 15 task versions. The later Extra High results on [Task 01](qec-diagnosis.md#extra-high-effort-on-the-unchanged-task-01) and [Task 02](qec-diagnosis.md#extra-high-effort-on-the-unchanged-task-02) bring the matrix to 308 QEC grades, with 462 settings without a grade and 10 unscored attempts. For each of the 306 grades in the snapshot, we compared the submitted decoder with three references on the same 300,000 frozen simulated shots. Each row below describes the same 306 submissions.
+The [December 14 score matrix snapshot](https://github.com/itsloganmann/quantum-agent-bench-public/blob/7e7f60113f6901c4677e0045bbdcd347b81dbd3f/data/audits/codex-52-task-effort-scores.csv) contains 306 verified QEC grades across 15 task versions. The later Extra High results on [Task 01](qec-diagnosis.md#extra-high-effort-on-the-unchanged-task-01), [Task 02](qec-diagnosis.md#extra-high-effort-on-the-unchanged-task-02) and [Task 03](qec-diagnosis.md#extra-high-effort-on-the-unchanged-task-03) bring the matrix to 309 QEC grades, with 461 settings without a grade and 10 unscored attempts. For each of the 306 grades in the snapshot, we compared the submitted decoder with three references on the same 300,000 frozen simulated shots. Each row below describes the same 306 submissions.
 
 | Comparison decoder | Submission made fewer errors | Same error count | Submission made more errors |
 | --- | ---: | ---: | ---: |
