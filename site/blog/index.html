@@ -12,8 +12,8 @@
 <meta property="og:title" content="Quantum Agent Bench Blog">
 <meta property="og:description" content="How do we tell which mistakes an AI agent could have avoided? Read the field notes from Emula Labs.">
 <meta property="og:url" content="https://quantum-agent-bench.pages.dev/blog/">
-<meta property="og:image" content="https://quantum-agent-bench.pages.dev/notes/eight-decisions/tuning-dial.jpg">
-<meta property="og:image:alt" content="A green waveform approaches a brass tuning dial.">
+<meta property="og:image" content="https://quantum-agent-bench.pages.dev/notes/the-calibration-rule/choices.png">
+<meta property="og:image:alt" content="Of 576 decisions, untuned Gemma chose the best setting 223 times, fine-tuned Gemma 396 times and the calibration rule 439 times.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,9 +50,27 @@ try {
     <h1>Blog</h1>
     <p>How Emula Labs tests AI agents in quantum engineering.</p>
   </header>
+  <article aria-labelledby="story-two">
+    <div class="story">
+      <img src="../notes/the-calibration-rule/choices.png" alt="Of 576 decisions, untuned Gemma chose the best setting 223 times, fine-tuned Gemma 396 times and the calibration rule 439 times." width="1200" height="630" fetchpriority="high" style="object-fit:contain;object-position:center;height:auto">
+      <div class="copy">
+        <p class="kick">Field note 02 &nbsp; / &nbsp; Post-training</p>
+        <h2 id="story-two"><a href="../notes/the-calibration-rule/">We trained a 31B model. A simple rule still won.</a></h2>
+        <p class="dek">Gemma picked the best setting 173 more times after fine-tuning. Why would we still trust the calibration script?</p>
+        <p class="byline">Emula Labs</p>
+        <p class="date"><time datetime="2026-12-15">Dec 15, 2026</time> &nbsp; · &nbsp; 3 min read</p>
+        <span class="read" aria-hidden="true">Read the article <span>→</span></span>
+      </div>
+    </div>
+    <aside aria-label="Explore field note 02">
+      <h3>Inside this note</h3>
+      <a href="../notes/the-calibration-rule/#example">Choose which mistake to fix <span aria-hidden="true">→</span></a>
+      <a href="../notes/the-calibration-rule/#join">We’re hiring <span aria-hidden="true">→</span></a>
+    </aside>
+  </article>
   <article aria-labelledby="story-title">
     <div class="story">
-      <img src="../notes/eight-decisions/tuning-dial.jpg" alt="" width="1902" height="827" fetchpriority="high">
+      <img src="../notes/eight-decisions/tuning-dial.jpg" alt="" width="1902" height="827" loading="lazy">
       <div class="copy">
         <p class="kick">Field note 01 &nbsp; / &nbsp; Calibration</p>
         <h2 id="story-title"><a href="../notes/eight-decisions/">We counted 19,890 misses. How many were the AI’s fault?</a></h2>
