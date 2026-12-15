@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/brand/emula-on-dark.svg">
+  <img src="site/brand/emula-on-light.svg" width="162" alt="Emula Labs">
+</picture>
+
 # Quantum Agent Bench
 
 Can an AI agent detect drift, choose a repair and show that it worked?
