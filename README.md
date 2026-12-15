@@ -13,7 +13,7 @@ Executable graders check submissions on held-out cases.
 
 ## Tasks
 
-[Find the prompt, grader, simulator and scores for a task](tasks/README.md). For a runnable example, open [European call pricing](integrations/harbor/followup/quant_finance_v0/). To build a new set of practice cases, see the [Harbor package guide](tasks/README.md#harbor-packages).
+[Browse task scores and available prompts, graders and simulators](tasks/README.md). For a runnable example, open [European call pricing](integrations/harbor/followup/quant_finance_v0/). To build a new set of practice cases, see the [Harbor package guide](tasks/README.md#harbor-packages).
 
 | Family | Tasks | What the agent does |
 |---|---:|---|
