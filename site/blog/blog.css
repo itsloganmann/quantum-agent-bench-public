@@ -29,3 +29,6 @@
   .journal { max-width: 660px; padding-bottom: 12px }
   .journal aside a { padding: 5px 0 }
 }
+
+.masthead .emula-signature { flex: 0 0 144px; background-size: contain; height: 36px; align-self: center; margin: 0 0 0 auto }
+@media(max-width:820px){ .masthead .emula-signature { order: -1; flex: none; width: 117px; height: 30px; margin: 0 0 8px; align-self: start } }
