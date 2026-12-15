@@ -4,7 +4,7 @@
 
 Each of the **49 active versions** appears once. The score links point to the model and effort records for that version. Blank scores indicate missing or unscored attempts.
 
-**22 versions have public source.** Open the instruction, grader and simulation or replay links in the same row. The 18 window tasks use two shared instructions with different observations. The remaining 27 have published results only in this catalog. A dash means the exact component is unavailable here. The older readout example and decoder studies use different cases.
+**22 versions have public source.** Open the instruction, grader and simulation or replay links in the same row. The 18 window tasks use two shared instructions with different observations. The other 27 lack complete public source here. Their rows link to results and any available analyses. A dash means the exact component is unavailable here. The older readout example and decoder studies use different cases.
 
 ## Control pulses
 
@@ -79,12 +79,12 @@ Each task asks for a decoder and diagnosis. The exact input and verification bun
 
 ## Harbor packages
 
-Start with the task ID, such as `control-pulses-04` or `readout-01`. IDs use the table name in lowercase with spaces replaced by hyphens. For new practice cases, use a fresh private seed and a new output directory. Keep verifier inputs separate from what the agent sees.
+For operating windows only, turn the task name into a lowercase ID with hyphens, such as `control-pulses-04` or `readout-01`. For the other packages, follow the links below. For new practice cases, use a fresh private seed and a new output directory. Keep verifier inputs separate from what the agent sees.
 
 | Family | Where to start | What you get |
 |---|---|---|
 | Operating windows v2 | [Export one or more IDs](../integrations/harbor/followup/operating_windows/README.md#try-a-new-set-of-windows-in-harbor) · [Config and Dockerfiles](../integrations/harbor/followup/operating_windows/export.py#L18) | Each folder contains the instruction, observations, environment, verifier and reference solution. |
-| Two v4 probes | [Exporter](../integrations/harbor/followup/band/export.py) · [Task definitions](../integrations/harbor/followup/band/tasks/) | Pass `--split development --seed-file FILE --output DIR`. The exporter builds both tasks under `DIR/tasks/`. |
+| Two v4 probes | [Exporter](../integrations/harbor/followup/band/export.py) · [Task definitions](../integrations/harbor/followup/band/tasks/) | Pass `--split development --seed-file FILE --output DIR`. The exporter builds `detector-transfer-v4` and `pulse-retune-v4` under `DIR/tasks/`. |
 | European call pricing | [Ready-to-run folder](../integrations/harbor/followup/quant_finance_v0/) · [Test entry point](../integrations/harbor/followup/quant_finance_v0/tests/test.sh) | Two public examples. The historical scores use a different contract set. |
 | Hardware readout | [Replay protocol](../docs/garnet-replay.md) · [Packager](../integrations/harbor/hardware_readout/weak_preparation/pack.py) | Archived measurements from IQM Garnet. Replaying the historical grade requires the original counts. |
 
