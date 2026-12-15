@@ -14,13 +14,19 @@ def unique(pairs):
 
 
 def grade(reference, raw):
+    failure = None
     try:
         answers = json.loads(raw, object_pairs_hook=unique)
     except (ValueError, RecursionError):
         answers = None
+        failure = "invalid JSON or duplicate key"
     expected = reference["cases"]
     rows = []
-    envelope = isinstance(answers, dict) and answers.keys() <= expected.keys()
+    if not isinstance(answers, dict):
+        failure = failure or "expected a JSON object"
+    elif not answers.keys() <= expected.keys():
+        failure = "unexpected top-level key"
+    envelope = failure is None
     for case, reference_row in expected.items():
         options = reference_row["rewards"]
         weight = reference_row["weight"]
@@ -40,6 +46,7 @@ def grade(reference, raw):
             }
         )
     return {
+        "submission_error": failure,
         "task": reference["task"],
         "score": math.fsum(row["score"] * row["weight_in_task"] for row in rows),
         "cases": rows,
@@ -57,15 +64,21 @@ def main():
     args = parser.parse_args()
     path = args.submission
     try:
-        raw = (
-            path.read_text()
-            if path.is_file() and not path.is_symlink() and path.stat().st_size <= 4096
-            else ""
-        )
+        if path.is_symlink() or not path.is_file():
+            failure = "missing or nonregular submission"
+        elif path.stat().st_size > 4096:
+            failure = "submission exceeds 4096 bytes"
+        else:
+            raw = path.read_text(encoding="utf-8")
+            failure = None
     except (OSError, UnicodeError):
+        failure = "unreadable submission"
+    if failure:
         raw = ""
     reference = json.loads(args.reference.read_bytes(), object_pairs_hook=unique)
     score = grade(reference, raw)
+    if failure:
+        score["submission_error"] = failure
     args.logs.mkdir(parents=True, exist_ok=True)
     (args.logs / "score.json").write_text(json.dumps(score, indent=2, allow_nan=False) + "\n")
     (args.logs / "reward.txt").write_text(f"{score['score']:.10f}\n")

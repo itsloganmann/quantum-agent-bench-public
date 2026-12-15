@@ -14,12 +14,18 @@ def unique(pairs):
 
 
 def grade(reference, raw):
+    failure = None
     try:
         answers = json.loads(raw, object_pairs_hook=unique)
     except (ValueError, RecursionError):
         answers = None
+        failure = "invalid JSON or duplicate key"
     rows = []
-    envelope = isinstance(answers, dict) and answers.keys() <= reference.keys()
+    if not isinstance(answers, dict):
+        failure = failure or "expected a JSON object"
+    elif not answers.keys() <= reference.keys():
+        failure = "unexpected top-level key"
+    envelope = failure is None
     for case, evidence in reference.items():
         outcomes, trials = evidence["successes"], evidence["trials"]
         decision = answers.get(case) if envelope else None
@@ -29,7 +35,7 @@ def grade(reference, raw):
         best = max(outcomes.values())
         score = correct / trials
         if not valid:
-            taxonomy = ["Submission", "Validation", "Missing or invalid option"]
+            taxonomy = ["Submission", "Validation", failure or "Missing or invalid option"]
         elif correct == best:
             taxonomy = [
                 "Held-out performance",
@@ -55,4 +61,8 @@ def grade(reference, raw):
                 "rubric": {check: {"v": score, "w": 1.0, "field": "/" + case}},
             }
         )
-    return {"score": math.fsum(row["score"] for row in rows) / len(rows), "cases": rows}
+    return {
+        "submission_error": failure,
+        "score": math.fsum(row["score"] for row in rows) / len(rows),
+        "cases": rows,
+    }

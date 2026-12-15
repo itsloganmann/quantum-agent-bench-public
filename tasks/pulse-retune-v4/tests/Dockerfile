@@ -1,5 +1,5 @@
 FROM python:3.12.13-slim-bookworm AS setup
-RUN python -m pip install --no-cache-dir numpy==2.2.6 stim==1.16.0
+RUN python -m pip install --no-cache-dir numpy==2.2.6
 WORKDIR /build
 ENV PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1
 COPY simulator.py /build/

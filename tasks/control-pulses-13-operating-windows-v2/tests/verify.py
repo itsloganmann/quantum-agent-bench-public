@@ -16,13 +16,24 @@ def main():
     parser.add_argument("logs", type=Path)
     args = parser.parse_args()
     path = args.submission
-    raw = ""
     try:
-        if not path.is_symlink() and path.is_file() and path.stat().st_size <= 8192:
-            raw = path.read_text()
+        if path.is_symlink() or not path.is_file():
+            failure = "missing or nonregular submission"
+        elif path.stat().st_size > 8192:
+            failure = "submission exceeds 8192 bytes"
+        else:
+            raw = path.read_text(encoding="utf-8")
+            failure = None
     except (OSError, UnicodeError):
-        pass
+        failure = "unreadable submission"
+    if failure:
+        raw = ""
     result = grade(json.loads(args.reference.read_bytes()), raw)
+    if failure:
+        result["submission_error"] = failure
+        for row in result["cases"]:
+            if "taxonomy" in row:
+                row["taxonomy"][-1] = failure
     args.logs.mkdir(parents=True, exist_ok=True)
     (args.logs / "score.json").write_text(json.dumps(result, indent=2) + "\n")
     (args.logs / "reward.txt").write_text(f"{result['score']:.10f}\n")

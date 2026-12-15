@@ -12,7 +12,7 @@ Executable graders check submissions on held-out cases.
 [tasks/](tasks/) contains 21 standalone Harbor packages. Each has a prompt in `instruction.md`, a build in `environment/`, a reference solution in `solution/` and a grader in `tests/`.
 
 ```sh
-harbor run -p tasks/readout-01-operating-windows-v2 -a oracle
+uvx harbor==0.8.0 run -p tasks/readout-01-operating-windows-v2 -a oracle
 ```
 
 These are practice cases and public examples. Of the 49 active versions in the [score archive](data/audits/codex-52-task-effort-scores.csv), 27 lack complete public source and one hardware replay requires unreleased measurements. The archive also retains three retired versions.

@@ -19,3 +19,10 @@ The verifier checks the index probabilities and individual conditional payoff pr
 prices the supplied evaluation cases through repeated finite-shot trials, and counts transpiled two-qubit gates.
 Computing the final expected value classically and encoding that value on an independent qubit
 would not satisfy the per-bin encoding requirement. Submit the Python implementation.
+
+The source file must be at most 128 KiB. Bind every parameter before returning the circuit.
+Use at most 256 instructions before transpilation and 256 gates after compilation to
+the rz, sx, x and cx basis (barriers excluded from the compiled count). The worker
+has 20 CPU seconds and 25 seconds of elapsed time per example.
+
+The score uses the discrete payoff on the supplied bins. The continuous price is a diagnostic.

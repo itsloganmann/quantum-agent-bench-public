@@ -1,7 +1,11 @@
 # Readout 11 | Channel inversion
 
-Choose one readout rule per operating window. Each rule gives an I weight, a Q weight and a threshold. It predicts 1 where weight_I*I+weight_Q*Q is at least the threshold, and 0 otherwise. The calibration means are listed in preparation order 0 then 1. The common covariance is estimated from labeled calibration samples. Rehearsal counts come from a smaller labeled sample than the reported means and covariance. They list the number of correct predictions for each label. The grader averages the correct fractions for labels 0 and 1 on independent readouts.
+Choose one readout rule per operating window. Each rule gives an I weight, a Q weight and a threshold. It predicts 1 where weight_I*I+weight_Q*Q is at least the threshold, and 0 otherwise. The calibration means are listed in preparation order 0 then 1. The common covariance is estimated from labeled calibration samples. Rehearsal counts come from a smaller labeled sample than the reported means and covariance. They list the number of correct predictions for each label.
 
-Read `/app/observations.json`. Write `/app/submission.json` as one object with all eight window IDs. Use `[option, "one short reason"]` as each value. Only the outcome of the chosen option contributes to your score.
+I and Q are the two measured quadratures. Within each window, the simulator draws them from a bivariate Gaussian for each prepared state. The two states share a covariance matrix. Choose the rule that maximizes balanced accuracy, giving the correct classification rate for each state equal weight.
+
+Read the eight entries in the windows object in `/app/observations.json`. Write `/app/submission.json` as a single JSON object with exactly the keys W01 through W08. For each key supply a pair such as `["hold", "No correction needed"]`. The first value must be one of that window's option names, "hold", "a", "b", "c" or "d". Only the chosen option affects the score.
+
+Keep the file within 8192 bytes. An extra key, a duplicate key or malformed JSON invalidates the entire submission. A missing or invalid choice earns zero for that window.
 
 This is a reproducible practice instance. Its measurements are separate from the archived evaluation.

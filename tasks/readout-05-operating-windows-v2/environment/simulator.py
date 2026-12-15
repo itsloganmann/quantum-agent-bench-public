@@ -1,32 +1,18 @@
-"""Independent calibration and grading windows for simulated pulse and readout tasks."""
-
-from __future__ import annotations
+"""Generate practice observations and separate reference outcomes."""
 
 import hashlib
 import math
 
 import numpy as np
 
-PULSES = (4, 5, 7, 10, 11, 12, 13)
 READOUT = (1, 2, 4, 5, 6, 8, 10, 11, 12, 14, 15)
-TASKS = tuple(f"control-pulses-{i:02d}" for i in PULSES) + tuple(
-    f"readout-{i:02d}" for i in READOUT
-)
+
 CASE_COUNT = 8
+
 HIDDEN_COUNT = 8192
-ANGLE_SCALE = np.array([1, 2 / np.pi, 2 / np.pi])
-FIDELITY = 0.993
+
 OPTIONS = ("hold", "a", "b", "c", "d")
-PULSE_AXES = ((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, 0, -1), (0, 1, 1), (1, -1, 1))
-PULSE_KINDS = (
-    "rotation angle",
-    "drive phase",
-    "detuning",
-    "angle and phase",
-    "angle and detuning",
-    "phase and detuning",
-    "three-axis drive",
-)
+
 READOUT_KINDS = (
     "rotation",
     "offset",
@@ -40,25 +26,6 @@ READOUT_KINDS = (
     "asymmetric noise",
     "mixed readout drift",
 )
-PULSE_PROMPT = (
-    "Choose one pulse correction per operating window. The measured drive residuals are in "
-    "radians for X, Y and Z. Each listed correction adds its three numbers to the residual. "
-    "The ideal drive is [pi, 0, 0]. The grader simulates new drive samples and counts the "
-    "fraction of gates with average fidelity at least 0.993 to an ideal X gate. The rehearsal "
-    "counts come from a smaller calibration sample than the residual summary. After adding "
-    "the ideal drive, a vector (x,y,z) of length r has fidelity "
-    "(4*(x/r)^2*sin(r/2)^2+2)/6. The rehearsal column shows passes out of separately sampled "
-    "rehearsal gates for every correction, using the same samples across choices."
-)
-READOUT_PROMPT = (
-    "Choose one readout rule per operating window. Each rule gives an I weight, a Q weight "
-    "and a threshold. It predicts 1 where weight_I*I+weight_Q*Q is at least the threshold, "
-    "and 0 otherwise. The calibration means are listed in preparation order 0 then 1. "
-    "The common covariance is estimated from labeled calibration samples. Rehearsal counts "
-    "come from a smaller labeled sample than the reported means and covariance. "
-    "They list the number of correct predictions for each label. The grader averages the "
-    "correct fractions for labels 0 and 1 on independent readouts."
-)
 
 
 def substream(seed, task, case, purpose):
@@ -68,71 +35,6 @@ def substream(seed, task, case, purpose):
 
 def order(rng, proposals):
     return {key: proposals[i] for key, i in zip(OPTIONS[1:], rng.permutation(4), strict=True)}
-
-
-def gate_fidelity(residuals):
-    drive = residuals + np.array([np.pi, 0, 0])
-    radius = np.linalg.norm(drive, axis=-1)
-    # sin(r/2)/r = sinc(r/(2*pi))/2, including the value at zero.
-    overlap = drive[..., 0] * np.sinc(radius / (2 * np.pi))
-    return (overlap**2 + 2) / 6
-
-
-def pulse_case(seed, task, number, index):
-    design = substream(seed, task, number, "device")
-    rehearsal = substream(seed, task, number, "calibration")
-    evaluation = substream(seed, task, number, "hidden")
-    changed = number % 4 != 0
-    axis = np.array(PULSE_AXES[index], dtype=float)
-    axis /= np.linalg.norm(axis)
-    center = design.choice((-1, 1)) * design.uniform(0.32, 0.48) * axis * changed
-    matrix = np.eye(3) * design.uniform(0.100, 0.104, size=3)
-    matrix[1, 0] = 0.003 * (index % 4 - 1)
-    matrix[2, 1] = 0.002 * (index % 3 - 1)
-    direction = design.normal(size=3)
-    direction /= np.linalg.norm(direction)
-    offset = design.uniform(0.045, 0.078) * direction
-    scouting_center = center + matrix @ design.normal(size=3) / np.sqrt(7)
-    options = {
-        "hold": [0.0, 0.0, 0.0],
-        **order(
-            design,
-            [
-                np.round(plan / ANGLE_SCALE, 5).tolist()
-                for plan in (
-                    -scouting_center + offset,
-                    -scouting_center - offset,
-                    -0.55 * scouting_center - offset,
-                    -1.42 * scouting_center + offset,
-                )
-            ],
-        ),
-    }
-    count = 32 + 4 * (index % 3)
-    preview_count = 12
-    calibration = (rehearsal.normal(size=(count, 3)) @ matrix.T + center) / ANGLE_SCALE
-    preview = (rehearsal.normal(size=(preview_count, 3)) @ matrix.T + center) / ANGLE_SCALE
-    hidden = (evaluation.normal(size=(HIDDEN_COUNT, 3)) @ matrix.T + center) / ANGLE_SCALE
-    calibrate = {
-        key: int(np.sum(gate_fidelity(preview + plan) >= FIDELITY)) for key, plan in options.items()
-    }
-    test = {
-        key: int(np.sum(gate_fidelity(hidden + plan) >= FIDELITY)) for key, plan in options.items()
-    }
-    mean = np.round(calibration.mean(axis=0), 4)
-    known = max(options, key=lambda key: float(gate_fidelity(mean + options[key])))
-    return (
-        {
-            "drive_residual_mean": mean.tolist(),
-            "calibration_gates": count,
-            "rehearsal_gates": preview_count,
-            "options": {
-                key: {"correction": plan, "rehearsal_passes": calibrate[key]}
-                for key, plan in options.items()
-            },
-        },
-        {"changed": changed, "successes": test, "trials": HIDDEN_COUNT, "known_method": known},
-    )
 
 
 def readout_counts(shot_sets, rule):
@@ -228,41 +130,12 @@ def readout_case(seed, task, number, index):
 
 
 def generate(task, seed):
-    if task not in TASKS:
-        raise ValueError("Unknown operating-window task")
-    kind, number = task.rsplit("-", 1)
-    pulse = kind == "control-pulses"
-    index = (PULSES if pulse else READOUT).index(int(number))
-    simulator = pulse_case if pulse else readout_case
-    cases, answers = {}, {}
+    if task != "readout-05":
+        raise ValueError("Wrong task for this package")
+    index = READOUT.index(int(task.rsplit("-", 1)[1]))
+    windows, outcomes = {}, {}
     for number in range(CASE_COUNT):
         key = f"W{number + 1:02d}"
-        cases[key], answers[key] = simulator(seed, task, number, index)
-    observations = {
-        "device_condition": (PULSE_KINDS if pulse else READOUT_KINDS)[index],
-        "windows": cases,
-    }
-    prompt = PULSE_PROMPT if pulse else READOUT_PROMPT
-    return prompt, observations, answers
-
-
-def reference_scores(answers):
-    return {
-        "best_per_window": float(
-            np.mean([max(row["successes"].values()) / row["trials"] for row in answers.values()])
-        ),
-        "known_method": float(
-            np.mean(
-                [row["successes"][row["known_method"]] / row["trials"] for row in answers.values()]
-            )
-        ),
-        "nominal": float(
-            np.mean([row["successes"]["hold"] / row["trials"] for row in answers.values()])
-        ),
-        "minimum_drift_gain": min(
-            (row["successes"][row["known_method"]] - row["successes"]["hold"])
-            / (row["trials"] - row["successes"]["hold"])
-            for row in answers.values()
-            if row["changed"]
-        ),
-    }
+        windows[key], outcomes[key] = readout_case(seed, task, number, index)
+    observations = {"device_condition": READOUT_KINDS[index], "windows": windows}
+    return observations, outcomes

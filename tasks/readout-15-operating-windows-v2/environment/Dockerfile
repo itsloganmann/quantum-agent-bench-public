@@ -3,7 +3,7 @@ RUN python -m pip install --no-cache-dir numpy==2.2.6
 WORKDIR /build
 ENV PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1
 COPY simulator.py /build/
-RUN python -c 'from simulator import generate; import json; print(json.dumps(generate("readout-15", "practice/harbor-v1")[1], allow_nan=False))' > /build/observations.json
+RUN python -c 'from simulator import generate; import json; print(json.dumps(generate("readout-15", "practice/harbor-v1")[0], allow_nan=False))' > /build/observations.json
 
 FROM python:3.12.13-slim-bookworm
 WORKDIR /app

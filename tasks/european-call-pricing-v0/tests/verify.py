@@ -1,7 +1,7 @@
 """Deterministic public example verifier for option-pricing circuits."""
 
 import argparse
-import importlib.util
+import signal
 import json
 import os
 import subprocess
@@ -11,7 +11,7 @@ from math import exp, isfinite
 from pathlib import Path
 
 import numpy as np
-from qiskit import QuantumCircuit, transpile
+from qiskit import QuantumCircuit
 from qiskit.quantum_info import Statevector
 
 from cases import PUBLIC, analytic_price_and_vega
@@ -21,11 +21,67 @@ TRIALS = 128
 VEGA_FLOOR = 2.0
 
 
-def load_builder(path):
-    spec = importlib.util.spec_from_file_location("agent_candidate", path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.build_circuit
+class WorkerFailure(Exception):
+    """Preserve a bounded diagnostic, never copy free-form candidate output."""
+
+    def __init__(self, code, diagnostic):
+        super().__init__("Candidate worker failed")
+        self.code = code
+        self.diagnostic = diagnostic
+
+
+def worker_result(worker, candidate_path, case):
+    with tempfile.TemporaryFile("w+b") as output, tempfile.TemporaryFile("w+b") as errors:
+        with subprocess.Popen(
+            [sys.executable, "-I", "-B", str(worker), str(candidate_path)],
+            stdin=subprocess.PIPE,
+            stdout=output,
+            stderr=errors,
+            cwd="/tmp",
+            env={
+                "OPENBLAS_NUM_THREADS": "1",
+                "OMP_NUM_THREADS": "1",
+                "RAYON_NUM_THREADS": "1",
+                "QISKIT_NUM_PROCS": "1",
+            },
+            user=65534,
+            group=65534,
+            extra_groups=[],
+            start_new_session=True,
+        ) as process:
+            try:
+                process.communicate(input=json.dumps(case).encode(), timeout=25)
+            finally:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+        if process.returncode:
+            errors.seek(max(0, errors.tell() - 2048))
+            tail = errors.read(2048).splitlines()
+            label = tail[-1].split(b":", 1)[0] if tail else b""
+            known = {
+                b"ValueError",
+                b"ImportError",
+                b"ModuleNotFoundError",
+                b"TypeError",
+                b"SyntaxError",
+                b"MemoryError",
+                b"AttributeError",
+                b"NameError",
+                b"KeyError",
+                b"RuntimeError",
+                b"IndexError",
+                b"AssertionError",
+            }
+            raise WorkerFailure(
+                process.returncode, label.decode() if label in known else "WorkerError"
+            )
+        output.seek(0)
+        data = output.read(64 * 1024 + 1)
+    if len(data) > 64 * 1024:
+        raise ValueError("Circuit response is too large")
+    return json.loads(data)
 
 
 def isolated_builder(path):
@@ -33,31 +89,16 @@ def isolated_builder(path):
         raise PermissionError("Isolated verification needs the root verifier entry point")
     worker = Path(__file__).with_name("isolated_candidate.py")
     candidate_path = path.resolve(strict=True)
-    if candidate_path != path or not candidate_path.is_file() or candidate_path.stat().st_size > 128 * 1024:
+    if (
+        candidate_path != path
+        or not candidate_path.is_file()
+        or candidate_path.stat().st_size > 128 * 1024
+    ):
         raise ValueError("Expected a regular, bounded candidate source file")
     candidate_path.chmod(0o644)
 
     def build(case):
-        with tempfile.TemporaryFile(mode="w+") as output:
-            subprocess.run(
-                [sys.executable, "-I", "-B", str(worker), str(candidate_path)],
-                input=json.dumps(case),
-                stdout=output,
-                stderr=subprocess.DEVNULL,
-                cwd="/tmp",
-                env={"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1"},
-                text=True,
-                user=65534,
-                group=65534,
-                extra_groups=[],
-                timeout=25,
-                check=True,
-            )
-            output.seek(0)
-            data = output.read(64 * 1024 + 1)
-        if len(data) > 64 * 1024:
-            raise ValueError("Circuit response is too large")
-        response = json.loads(data)
+        response = worker_result(worker, candidate_path, case)
         width = len(case["spot_grid"]).bit_length()
         if response["width"] != width or len(response["gates"]) > 256:
             raise ValueError("Circuit response is out of bounds")
@@ -78,7 +119,7 @@ def isolated_builder(path):
     return build
 
 
-def compare(build_circuit, case, seed, *, already_compiled=False):
+def compare(build_circuit, case, seed):
     bins = len(case["spot_grid"])
     width = bins.bit_length()
     circuit = build_circuit(json.loads(json.dumps(case)))
@@ -90,12 +131,7 @@ def compare(build_circuit, case, seed, *, already_compiled=False):
         or len(circuit.data) > 256
     ):
         raise ValueError("Expected a small numerical circuit of the prescribed width")
-    compiled = circuit if already_compiled else transpile(
-        circuit,
-        basis_gates=["rz", "sx", "x", "cx"],
-        seed_transpiler=20261209,
-        optimization_level=2,
-    )
+    compiled = circuit
     if any(inst.operation.name not in {"rz", "sx", "x", "cx", "barrier"} for inst in compiled.data):
         raise ValueError("Circuit contains nonunitary or unsupported operations")
     values = Statevector.from_instruction(circuit).probabilities()
@@ -118,7 +154,9 @@ def compare(build_circuit, case, seed, *, already_compiled=False):
     scaling = case["discount"] * case["payoff_scale"]
     discrete_price = float(expected_index @ expected_conditional) * scaling
     price_exact, vega = analytic_price_and_vega(case)
-    sampled = np.random.default_rng(seed).binomial(SHOTS, np.clip(logical_probability, 0, 1), TRIALS)
+    sampled = np.random.default_rng(seed).binomial(
+        SHOTS, np.clip(logical_probability, 0, 1), TRIALS
+    )
     shot_errors = np.abs(sampled * (scaling / SHOTS) - discrete_price)
     mean_abs_error = float(shot_errors.mean())
     accuracy = 1 / (1 + mean_abs_error / max(0.10, scaling * 0.02))
@@ -145,21 +183,23 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--isolated", action="store_true")
     args = parser.parse_args()
-    builder = isolated_builder(args.candidate) if args.isolated else load_builder(args.candidate)
+    builder = isolated_builder(args.candidate)
     results = []
     for i, case in enumerate(PUBLIC):
         try:
-            result = compare(builder, case, 20261209 + i, already_compiled=args.isolated)
+            result = compare(builder, case, 20261209 + i)
         except Exception as exc:
             result = {"case_id": case["case_id"], "score": 0.0, "error_type": type(exc).__name__}
+            if isinstance(exc, WorkerFailure):
+                result.update(worker_status=exc.code, diagnostic=exc.diagnostic)
         results.append(result)
     reward = sum(row["score"] for row in results) / len(PUBLIC)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "reward.txt").write_text(f"{reward:.12f}\n")
     (args.output / "measurement.json").write_text(
-        json.dumps({"reward": reward, "trial_source": "simulated", "cases": results}, indent=2) + "\n"
+        json.dumps({"reward": reward, "trial_source": "simulated", "cases": results}, indent=2)
+        + "\n"
     )
 
 
