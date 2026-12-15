@@ -17,7 +17,10 @@ def grade(reference, raw):
     failure = None
     try:
         answers = json.loads(raw, object_pairs_hook=unique)
-    except (ValueError, RecursionError):
+    except RecursionError:
+        answers = None
+        failure = "JSON nesting too deep"
+    except ValueError:
         answers = None
         failure = "invalid JSON or duplicate key"
     rows = []
