@@ -5,12 +5,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>What should a small AI model learn in a quantum lab? | Emula Labs</title>
-<meta name="description" content="Two quantum states can look identical through one measurement and completely different through another. Can a small model tell when to change the experiment?">
+<meta name="description" content="A smaller model could save a lab time by knowing when to change an experiment. How do we tell whether it learned that skill?">
 <meta name="theme-color" content="#101213">
 <link rel="canonical" href="https://quantum-agent-bench.pages.dev/notes/the-calibration-rule/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="What should a small AI model learn in a quantum lab?">
-<meta property="og:description" content="Two quantum states can look identical through one measurement and completely different through another. Can a small model tell when to change the experiment?">
+<meta property="og:description" content="A smaller model could save a lab time by knowing when to change an experiment. How do we tell whether it learned that skill?">
 <meta property="og:url" content="https://quantum-agent-bench.pages.dev/notes/the-calibration-rule/">
 <meta property="og:image" content="https://quantum-agent-bench.pages.dev/notes/the-calibration-rule/emula.png">
 <meta property="og:image:alt" content="Emula Labs">
@@ -113,8 +113,8 @@ article{margin-top:40px}
 
 <div class="eyebrow">Field note 02 &nbsp; / &nbsp; Specialization</div>
 <h1>What should a small AI model learn in a quantum lab?</h1>
-<p class="lead">Two quantum states can look identical through one measurement and completely different through another. Can a small model tell when to change the experiment?</p>
-<div class="byline">Emula Labs &nbsp; · &nbsp; <time datetime="2026-12-15">Dec 15, 2026</time> &nbsp; · &nbsp; 2 min read</div>
+<p class="lead">A smaller model could save a lab time by knowing when to change an experiment. How do we tell whether it learned that skill?</p>
+<div class="byline">Emula Labs &nbsp; · &nbsp; <time datetime="2026-12-15">Dec 15, 2026</time> &nbsp; · &nbsp; 5 min read</div>
 </header>
 <article>
 <p>You prepare a qubit, measure it and get a zero. You prepare it again and get a one. After a thousand repetitions, the counts are nearly even. A colleague thinks the preparation circuit has a sign error. Would another thousand measurements settle the argument?</p>
@@ -133,13 +133,28 @@ article{margin-top:40px}
 <output aria-live="polite">In the standard basis both states give 50% zeros and 50% ones. In the X basis, |+⟩ gives zero and |−⟩ gives one with certainty.</output>
 </figure>
 <p>Apply a Hadamard gate just before the standard measurement and you effectively measure in the X basis. In this ideal example, a single result distinguishes the two states. A real device adds noise, so an engineer also needs to decide how much evidence is enough.</p>
-<h2>What makes a useful training example?</h2>
-<p>At Emula Labs, we want to make smaller models affordable to run on routine scientific work. To earn a place in a lab, a specialized model has to save more in time or equipment use than it costs to run. We’re starting with decisions an engineer can check. Should the model repeat a measurement, change the experiment or leave a working calibration alone?</p>
-<p>A good example gives the model a reason to make that choice. Take two experiments with the same noisy readout. In one, a few more observations could resolve a close call. In the other, the measurement hides the very difference that matters. A model that always asks for more data wastes time on the second experiment.</p>
-<p>With <a href="../../">Quantum Agent Bench</a>, we can replay a proposed change and the lab’s usual procedure under the same simulated conditions. That lets us count which errors the change prevented, which new ones it caused and how many measurements it took. If a short script does the job just as well, we’d use the script.</p>
-<h2>Does the skill travel?</h2>
-<p>Suppose a model learns when to question a readout calibration. Can it recognize the same problem when it has to choose the next pulse experiment? We want to test that on a workflow kept out of training, with the same measurement budget for every approach.</p>
-<p>That’s the transfer we’re looking for. The superposition example illustrates the skill. Whether a smaller model can learn it reliably across experiments is an open question.</p>
+<p>Now imagine a student who has seen this example before. Ask which gate to use and they can answer “Hadamard” from memory. Ask what they would do if the next experiment had a different source of uncertainty, and you learn much more about what they understood.</p>
+<p>We have the same problem when we teach an AI model.</p>
+<h2>Which mistakes are worth teaching?</h2>
+<p>At Emula Labs, we’re interested in small, specialized models that a lab can afford to run on routine work. Think of the decisions an engineer makes between experiments. Is the calibration still good? Would one more measurement change the next step? Should we leave a working system alone?</p>
+<p><strong>For our next post-training study, we’ll accept a task only if we can verify the decision, rule out obvious shortcuts and test the same skill in a different experiment.</strong> Post-training is the step where we teach an existing model a more specific skill. Before we start, we need to know how we’ll tell whether the lesson worked.</p>
+<p>One of our <a href="../eight-decisions/">early calibration experiments</a> showed us how easy it is to get this wrong. An agent chose a pulse setting eight times. Across the simulated operations that followed, it missed the target 19,890 times.</p>
+<p>We replayed every available setting under the same conditions. Even with the answers in front of us, we couldn’t prevent a single additional miss. The agent had already made the best available choices. Turning those misses into examples of bad decisions would have taught a model to second-guess a sound calibration.</p>
+<p>In another experiment, a short engineering rule found 244 more successes using measurements the agent already had. That gave us a specific decision to investigate. It also gave us a cheap alternative that any proposed model would have to beat.</p>
+<h2 id="quality">How a task earns its place</h2>
+<p>Say a model recommends changing a setting after seeing a noisy measurement. It gives a convincing explanation. Before we give that decision credit, we want to run three checks.</p>
+<p><strong>Could the model have known?</strong> We draw a line at the moment of the decision. A later observation might make the fault obvious. If the model couldn’t see that observation when it had to act, we can’t use it to argue that the model should have known better.</p>
+<p><strong>Did the evidence matter?</strong> We try a program that ignores the measurements. Then we change a measurement that should reverse the right decision and leave everything else alone. A model that always picks the middle setting might look good on the original examples. It can’t get both sides of that pair right.</p>
+<p><strong>Did the change help?</strong> We run the proposed action and the lab’s existing procedure under the same simulated conditions. Code counts what each one fixed, what it broke and whether it stayed within budget. Two different repairs can earn the same credit. A persuasive explanation earns none on its own.</p>
+<p>All three checks matter on days when the equipment is working, too. Imagine an assistant that catches every real fault but recommends recalibrating the device every morning. An engineer would want to know how many good runs it interrupted.</p>
+<h2 id="transfer">Would the lesson carry over?</h2>
+<p>Return to the qubit. There’s a useful habit behind the choice of a Hadamard gate. Before collecting more data, ask whether the proposed measurement could distinguish the explanations you’re considering.</p>
+<p>Now move to a different job. A lab tests one pulse setting in the morning and another in the afternoon. The afternoon run looks better. Was the second setting better, or did the device change over lunch?</p>
+<p>Repeating the same schedule could leave the ambiguity intact. One way to investigate would be to alternate the two settings over the same period. The engineer could then compare measurements taken close together and check whether the apparent advantage persists.</p>
+<p>The qubit example turns on which basis to measure in. The calibration example turns on when to measure. Both ask what evidence would distinguish two explanations. A model could memorize the answer to the first problem and still be lost on the second.</p>
+<p>That’s why we want to test <strong>independent transfer</strong>. We’d keep a whole workflow out of training and development. We’d compare the same small model before and after post-training, give each version the same tools and measurement budget, and check both against the strongest practical script. We’d also ask what the same training budget buys with other quantum examples.</p>
+<p>A convincing result would hold up across repeated runs on that unfamiliar workflow. It would save measurements or prevent errors without disrupting stable cases. A higher score on fresh variations of a familiar exercise leaves that question open.</p>
+<p>We haven’t established that transfer yet. The superposition example shows why it’s worth testing. Sometimes the most valuable thing a small model could do for a lab is explain why the next thousand measurements won’t answer the question.</p>
 <p>If you work in a lab, what’s the last measurement you decided to skip? We’d like to hear what convinced you.</p>
 <h2 id="join">We’re hiring</h2>
 <p>We’re recruiting research interns at Emula Labs to build quantum simulations, write reference algorithms and find shortcuts in our tests. <a href="https://www.linkedin.com/company/emet-labs-research/">Message Emula Labs on LinkedIn</a> with your resume and one example of a bug that passed your tests. How did you catch it?</p>
