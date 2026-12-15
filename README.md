@@ -4,7 +4,7 @@ Can an AI agent detect drift, choose a repair and show that it worked?
 Quantum Agent Bench tests these decisions in simulation and on archived quantum hardware measurements.
 Executable graders check submissions on held-out cases.
 
-[Explore the benchmark](https://quantum-agent-bench.pages.dev/) · [Replay eight cases](docs/readout-release.md) · [Read the paper](paper/2026-12-12-preprint/Quantum_Agent_Bench_Preprint.pdf) · [Browse the evidence](docs/README.md)
+[Explore the benchmark](https://quantum-agent-bench.pages.dev/) · [Replay eight cases](docs/readout-release.md) · [Preprint (PDF)](site/preprint.pdf) · [Browse the evidence](docs/README.md)
 
 ## Tasks
 
@@ -56,7 +56,7 @@ The splits use different simulations of the same 18 pulse and readout designs. [
 ## Software and licensing
 
 Logan Mann and Pranav Reddy, UC Santa Barbara.
-[Citation and revisions](paper/2026-12-12-preprint/) · [Zenodo v2](https://doi.org/10.5281/zenodo.25131643) · [Run the site](site/README.md)
+[How to cite the preprint](paper/) · [Run the site](site/README.md)
 
 The [license](LICENSE) and [notice](NOTICE) cover the public software. The data and papers have separate terms.
 

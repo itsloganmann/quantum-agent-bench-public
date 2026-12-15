@@ -1,6 +1,6 @@
 # Quantum Agent Bench studies
 
-[Benchmark](../README.md) · [Task coverage](https://quantum-agent-bench.pages.dev/#task-coverage) · [Paper and citation](../paper/2026-12-12-preprint/)
+[Benchmark](../README.md) · [Task coverage](https://quantum-agent-bench.pages.dev/#task-coverage) · [Paper and citation](../paper/)
 
 ## Run a task
 
@@ -29,4 +29,4 @@ The inputs, response limits and grading rules vary by study. Compare results onl
 
 ## Earlier records
 
-[Original specification](benchmark-spec-2026-11-01.md) · [November preprint](https://doi.org/10.5281/zenodo.24766459) · [Pinned source](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch) · [December correction](../paper/2026-12-08-correction/)
+[Original specification](benchmark-spec-2026-11-01.md) · [Pinned source](https://github.com/pkarakala/qec-drift-bench/tree/7c3804ca5e02063c8e378926e0d2830d945e7161/mismatch) · [December correction](../paper/2026-12-08-correction/)

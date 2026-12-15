@@ -1,7 +1,11 @@
-# Quantum Agent Bench preprints
+# Quantum Agent Bench
 
-**Current preprint** · [Quantum Agent Bench: Diagnosis and Repair under Simulated Hardware Drift](2026-12-12-preprint/Quantum_Agent_Bench_Preprint.pdf)
+[Read the preprint (PDF)](../site/preprint.pdf)
 
-Logan Mann and Pranav Reddy · [Zenodo version 2](https://doi.org/10.5281/zenodo.25131643) · [Findings, citation and file checksum](2026-12-12-preprint/)
+Logan Mann and Pranav Reddy. *Quantum Agent Bench: Diagnosis and Repair under Simulated Hardware Drift*. December 9, 2026.
 
-The [December 8 correction](2026-12-08-correction/) and the [November 30 edition](https://doi.org/10.5281/zenodo.24766459) remain available for readers of earlier citations. Venue-specific manuscripts retain their original versions.
+The paper separates diagnosis from repair. Figure 1 shows what the agent sees and what the verifier checks. Figure 2 compares control pulses, error correction and readout.
+
+[Paired pilot data and correction notes](2026-12-08-correction/) · [Software licensing](../NOTICE)
+
+The authors retain copyright in the paper.

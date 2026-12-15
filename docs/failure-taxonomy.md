@@ -38,7 +38,7 @@ The failed-check view keeps each measured shortfall alongside the single primary
 
 The review is score-aware and model-assisted. Four development labels contradict a measured repair floor; they remain raw, and they do not change frozen success scores. The 47 historical environment exclusions also remain recorded as a policy dispute. Current review coverage is 760/760 score-selected decoder episodes. The old hourly publisher and recurring launchers are stopped.
 
-The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) contains the hierarchy, distribution, and an exact visible tool-action excerpt with its quoted review label.
+The [paper](../site/preprint.pdf) contains the hierarchy, distribution, and an exact visible tool-action excerpt with its quoted review label.
 
 The [public report](failure-analysis/index.html) shows the scoring and review labels alongside two worked examples.
 

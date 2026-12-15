@@ -12,7 +12,7 @@ The [structured tasks](https://github.com/pkarakala/qec-drift-bench/pull/1) grad
 | [Error correction](https://www.kaggle.com/benchmarks/tasks/loganmann24/quantum-bench-error-correction-pilot/2) | 4 | 4 | 0.575 |
 | [Readout](https://www.kaggle.com/benchmarks/tasks/loganmann24/quantum-bench-readout-pilot/2) | 8 | 6 | 0.601 |
 
-Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. [The fixed readout replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) scored 0.5000 on eight disclosed synthetic cases. The hosted scores shown here used separate model submissions. The [paper](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) describes the tasks, scores, and limitations.
+Each task uses its own rubric and synthetic case set. We verified the model-facing fields in all 20 exported prompts and kept model responses as data. [The fixed readout replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) scored 0.5000 on eight disclosed synthetic cases. The hosted scores shown here used separate model submissions. The [paper](../site/preprint.pdf) describes the tasks, scores, and limitations.
 
 ## Additional public pilot results
 
@@ -233,7 +233,7 @@ are consistent with the stored cache precision, whose original conversion path i
 The cache and historical scores were preserved. Oracle, stale, adaptive and window reference
 checks are now complete. Across all 197 rates, 140 matched at 1e-12 and all matched at five
 decimal places. Recomputed references changed none of the 533 historical absolute or
-relative verdicts. Strict reference parity still failed. See the [public workshop preprint](../paper/workshop-20261111/Quantum_Agent_Bench.pdf) for the study's scoring method.
+relative verdicts. Strict reference parity still failed. See the [preprint](../site/preprint.pdf) for the study's scoring method.
 
 Separate directories are a packaging rule, not an execution sandbox. Keep the scorer bundle
 and manifest out of any dataset or filesystem visible to model code. Do not attach the parent
