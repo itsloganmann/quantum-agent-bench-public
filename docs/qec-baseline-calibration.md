@@ -94,6 +94,7 @@ Choose a study or expand its list of individual checks. Earlier links point to t
 
 - <a id="how-often-did-two-models-diagnose-and-improve"></a>[How often did two models diagnose and improve?](qec-diagnosis.md#how-often-did-two-models-diagnose-and-improve)
 - <a id="do-two-models-qualify-at-the-same-effort"></a>[Do two models qualify at the same effort?](qec-diagnosis.md#do-two-models-qualify-at-the-same-effort)
+- <a id="extra-high-effort-on-the-unchanged-task-03"></a>[Extra High effort on the unchanged Task 03](qec-diagnosis.md#extra-high-effort-on-the-unchanged-task-03)
 - <a id="which-decoder-ran-on-task-03-at-medium-effort"></a>[Which decoder ran on Task 03 at Medium effort?](qec-diagnosis.md#which-decoder-ran-on-task-03-at-medium-effort)
 - <a id="low-effort-on-the-unchanged-task-03"></a>[Low effort on the unchanged Task 03](qec-diagnosis.md#low-effort-on-the-unchanged-task-03)
 - <a id="which-decoder-ran-on-task-02-at-medium-effort"></a>[Which decoder ran on Task 02 at Medium effort?](qec-diagnosis.md#which-decoder-ran-on-task-02-at-medium-effort)

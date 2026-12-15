@@ -86,6 +86,14 @@ We grouped submissions by task and effort and required at least two different mo
 
 The 47 groups cover 13 tasks. No single effort on Task 13 or 15 had two eligible submissions that both passed and diagnosed exactly. Models recur across groups, grading shots are shared within each task, and the reference was selected retrospectively. The counts describe these frozen simulations. They do not show which individual shots changed or predict the best decoder on a new acquisition.
 
+## Extra High effort on the unchanged Task 03
+
+GPT-6.3 Astra correctly identified the unchanged noise and passed all five checks. Extra High made 53 logical errors in 300,000 simulated trials. Compared with ordinary matching, it corrected 137 errors and introduced 21. That reduced the error count from 169 to 53, a **68.64%** reduction. An independent replay reproduced the score.
+
+The submission falls back to nominal correlated matching when its optional compiled search is unavailable. We put a unique error at the start of that fallback in a separate diagnostic copy. The grader returned that error. We kept the original submission for scoring and compared its predictions in the original trial order.
+
+Every prediction matched nominal correlated matching and the Low, Medium and High submissions. A pairwise decoder fitted to unlabeled deployment data made 52 errors. Extra High corrected six of those errors and introduced seven. The one-error difference describes this sample.
+
 ## Which decoder ran on Task 03 at Medium effort?
 
 GPT-6.3 Astra correctly reported unchanged noise and passed all five checks. The **68.64%** score measures the reduction in logical errors relative to ordinary matching. This stationary control tests decoder choice without an injected change.
