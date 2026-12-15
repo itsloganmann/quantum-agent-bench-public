@@ -1,7 +1,5 @@
 # Quantum Agent Bench studies
 
-[Task browser](../tasks/README.md) · [Benchmark](../README.md) · [Task coverage](https://quantum-agent-bench.pages.dev/#task-coverage) · [Paper and citation](../paper/)
-
 ## Run a task
 
 - [Replay eight readout cases](readout-release.md) with the [software release](https://doi.org/10.5281/zenodo.24754604) and [synthetic data](https://doi.org/10.5281/zenodo.24873733). The [fixed replay kit](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip) includes expected results.

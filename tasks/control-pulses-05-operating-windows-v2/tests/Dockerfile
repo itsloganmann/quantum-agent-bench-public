@@ -1,0 +1,12 @@
+FROM python:3.12.13-slim-bookworm AS setup
+RUN python -m pip install --no-cache-dir numpy==2.2.6
+WORKDIR /build
+ENV PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1
+COPY simulator.py /build/
+RUN python -c 'from simulator import generate; import json; print(json.dumps(generate("control-pulses-05", "practice/harbor-v1")[2], allow_nan=False))' > /build/reference.json
+
+FROM python:3.12.13-slim-bookworm
+WORKDIR /app
+COPY --from=setup /build/reference.json /tests/reference.json
+COPY verify.py score.py test.sh /tests/
+RUN chmod 755 /tests/test.sh
