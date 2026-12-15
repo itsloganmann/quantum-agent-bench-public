@@ -9,20 +9,18 @@ Can an AI agent detect drift, choose a repair and show that it worked?
 Quantum Agent Bench tests these decisions in simulation and on archived quantum hardware measurements.
 Executable graders check submissions on held-out cases.
 
-[Explore the benchmark](https://quantum-agent-bench.pages.dev/) · [Replay eight cases](docs/readout-release.md) · [Preprint (PDF)](site/preprint.pdf) · [Browse the evidence](docs/README.md)
+[**Browse all 49 tasks**](tasks/README.md) · [Explore the benchmark](https://quantum-agent-bench.pages.dev/) · [Replay eight cases](docs/readout-release.md) · [Preprint (PDF)](site/preprint.pdf) · [Browse the evidence](docs/README.md)
 
 ## Tasks
 
-The current catalog has 49 task versions. We retired [three probes](integrations/harbor/followup/band/) that allowed shortcuts.
+[Browse task scores and available prompts, graders and simulators](tasks/README.md). For a runnable example, open [European call pricing](integrations/harbor/followup/quant_finance_v0/). To build a new set of practice cases, see the [Harbor package guide](tasks/README.md#harbor-packages).
 
-| Task family | Count | Decision |
-| --- | ---: | --- |
-| [Control pulses](integrations/harbor/followup/operating_windows/) | 15 | Which pulse adjustment restores gate fidelity? |
-| [Error correction](docs/qec-baseline-calibration.md) | 15 | Which decoder reduces logical errors on new measurements? |
-| [Readout](envs/readout_drift/TASK.md) | 15 | How should the agent classify qubit states after drift? |
-| [Calibration and decoder probes](integrations/harbor/followup/band/) | 2 | Can the agent recover missing detector events or retune a pulse? |
-| [European call pricing](docs/quant-finance-pilot.md) | 1 | How accurately does a simulated circuit price an option? |
-| [Hardware readout](docs/garnet-replay.md) | 1 | Which state was prepared on IQM Garnet? |
+| Family | Tasks | What the agent does |
+|---|---:|---|
+| [Control pulses](tasks/README.md#control-pulses) | 15 | Choose a correction for a drifting gate. |
+| [Error correction](tasks/README.md#error-correction) | 15 | Diagnose the change and submit a decoder. |
+| [Readout](tasks/README.md#readout) | 15 | Classify qubit states after drift. |
+| [Other tasks](tasks/README.md#other-tasks) | 4 | Recover detector events, retune a pulse, price an option or infer a prepared state. |
 
 ## Reading a score
 
@@ -33,7 +31,7 @@ The comparison tells us which misses a better decision could prevent.
 
 ## Historical calibration
 
-The [score matrix](data/audits/codex-52-task-effort-scores.csv) covers 52 task versions and nine models.
+The [three retired probes](integrations/harbor/followup/band/) remain in the historical record. The [score matrix](data/audits/codex-52-task-effort-scores.csv) covers 52 task versions and nine models.
 It contains 1,659 verified grades, 1,021 settings without a grade and 24 unscored attempts.
 We exclude blank scores from means. Thirteen model and effort combinations have grades on all 52 tasks.
 

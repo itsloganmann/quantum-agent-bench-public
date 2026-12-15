@@ -1,6 +1,6 @@
 # Quantum Agent Bench studies
 
-[Benchmark](../README.md) · [Task coverage](https://quantum-agent-bench.pages.dev/#task-coverage) · [Paper and citation](../paper/)
+[Task browser](../tasks/README.md) · [Benchmark](../README.md) · [Task coverage](https://quantum-agent-bench.pages.dev/#task-coverage) · [Paper and citation](../paper/)
 
 ## Run a task
 
