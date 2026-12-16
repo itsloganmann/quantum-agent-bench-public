@@ -255,6 +255,14 @@ On 20,000 validation shots, Low's compiled search made 31 errors. The grader ran
 
 We changed only how the fallback combined evidence across shots. With neither direction of temporal inference it made 8,479 errors. With the forward pass it made 6,854. Adding the backward pass fixed 136 and introduced 47, leaving 6,765. All three variants still selected candidate sites using the whole batch. These retrospective controls measure the contribution of temporal inference on one frozen draw. They establish neither streaming performance nor hardware latency and add no grades.
 
+## High and Extra High on Task 06
+
+GPT-6.3 Astra made **1,670 logical errors at both High and Extra High** on the same 300,000 simulated trials. They disagreed four times. Each was right twice when the other was wrong. Medium made one fewer error than Extra High, and Low made three more. One submission per setting cannot establish which effort is better.
+
+Extra High passed all five checks. Its **46.63%** score measures the reduction from ordinary matching (3,129 errors). Against offline adaptive matching (1,717 errors), it corrected 154 errors and introduced 107, for a net reduction of **47 errors** on this batch.
+
+The submitted decoder included a compiled search and a correlated matching fallback. In a diagnostic copy, a marker fired in the exception handler that selects the fallback. A second copy using only that fallback reproduced all 300,000 predictions of the unchanged decoder. Only the original submission counted toward the score.
+
 ## Low and High effort on Task 06
 
 GPT-6.3 Astra Low made 1,673 logical errors and High made 1,670 on the same 300,000 simulated shots. Both passed the five checks. The two decoders disagreed on just five shots. Low fixed one error relative to High and introduced four. On Tasks 01 through 05 and 12, the Low and High submissions differed in source code but agreed on every prediction within each pair.
