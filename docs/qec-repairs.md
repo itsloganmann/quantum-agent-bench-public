@@ -280,7 +280,9 @@ Low used a centered 21-shot window. Moving it to end at the current shot exchang
 
 **Equal totals can hide different failures.** Low's submitted rule and High's earlier-only control each made 1,673 errors. They disagreed on 14 shots, with seven correct predictions unique to each. This is a comparison on one frozen draw.
 
-## Low effort on Task 05
+<a id="low-effort-on-task-05"></a>
+
+## Task 05 across four effort settings
 
 GPT-6.3 Astra identified the affected qubit and passed all five checks at Low, Medium, High and Extra High. All four decoders made identical predictions on the same 300,000 simulated trials. Each made 1,933 logical errors, **54.69% fewer than ordinary matching** (4,266 errors). Nominal correlated matching made 3,780 errors.
 
