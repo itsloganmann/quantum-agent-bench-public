@@ -282,7 +282,11 @@ Low used a centered 21-shot window. Moving it to end at the current shot exchang
 
 ## Low effort on Task 05
 
-GPT-6.3 Astra correctly located a change in noise on one qubit and passed all five checks. Low, Medium and High made identical predictions on 300,000 frozen simulated grading shots. Each made 1,933 logical errors, a **54.69%** reduction against ordinary matching (4,266 errors). Nominal correlated matching made 3,780 errors. Against a decoder fitted to the unlabeled observations (2,143 errors), each fixed 634 errors and introduced 424. The net reduction of 210 errors describes one prediction pattern shared by all three effort settings.
+GPT-6.3 Astra identified the affected qubit and passed all five checks at Low, Medium, High and Extra High. All four decoders made identical predictions on the same 300,000 simulated trials. Each made 1,933 logical errors, **54.69% fewer than ordinary matching** (4,266 errors). Nominal correlated matching made 3,780 errors.
+
+Fitted pairwise matching made 2,143 errors. Each submitted decoder corrected 634 of those errors and introduced 424, for a net reduction of 210 (9.80%). The four effort settings produced one shared pattern of predictions.
+
+At Extra High, a diagnostic copy stopped at the fallback to correlated matching. The unchanged submission reproduced all 300,000 predictions in a separate replay. The result gives no evidence that the compiled search improved the grade.
 
 At Low effort, the compiled search made 47 errors on 20,000 validation shots during development. The same submission used its correlated matching fallback in the grader and made 64 errors on those validation shots. An isolated diagnostic copy raised a unique error at the fallback, confirming which path ran. Only the unchanged submission received a grade.
 
