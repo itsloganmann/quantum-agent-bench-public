@@ -290,11 +290,13 @@ At Medium effort, the agent reported 1,309 errors on a separate simulation it ge
 
 ## Can one fitted rate match the Task 04 result?
 
-**Yes, by error count.** GPT-6.3 Astra at Medium effort correctly identified a global change in readout noise and passed all five checks. Low, Medium and High made identical predictions on the 300,000 frozen simulated shots. Each reduced 4,870 ordinary matching errors to 3,462, a **28.91%** reduction. Against the archived fitted pairwise decoder, each corrected 683 errors and introduced 514.
+**Yes, by error count.** GPT-6.3 Astra at Medium effort correctly identified a global change in readout noise and passed all five checks. The Extra High submission also passed all five checks. An independent replay reproduced its score. Low, Medium, High and Extra High made identical predictions on all 300,000 frozen simulated shots. Each reduced 4,870 ordinary matching errors to 3,462, a **28.91%** reduction. Against the archived fitted pairwise decoder, each corrected 683 errors and introduced 514.
 
 We checked a simpler explanation for the repeated score. We replaced the nominal circuit’s common bit-flip probability with a single value estimated from the unlabeled deployment observations. With this change alone, correlated matching also made 3,462 errors. The two methods were both right on 296,536 shots and both wrong on 3,460. On four shots they disagreed, with two errors in each direction. The score alone cannot distinguish these decisions.
 
-Of the 21 model settings graded on Task 04, four had fewer errors than the single-rate fit, 15 tied and two had more. The bitwise comparison above covers the three GPT-6.3 Astra submissions. Equal counts on other submissions do not establish identical decisions.
+Extra High corrected 2,171 of ordinary matching’s errors and introduced 763. Its submission included an optional compiled search. To check which path ran, we made a diagnostic copy that stopped only when the compiled library was unavailable. The copy stopped at that check, where the original uses correlated matching with the adjusted error rate. Only the original submission contributed to the score.
+
+Of the 22 model settings graded on Task 04, four had fewer errors than the single-rate fit, 16 tied and two had more. The bitwise comparison above covers the four GPT-6.3 Astra submissions. Equal counts on other submissions do not establish identical decisions.
 
 ### Does the same assumption work on other tasks?
 
