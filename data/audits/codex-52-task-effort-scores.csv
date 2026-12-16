@@ -1146,7 +1146,7 @@ Error correction 07,original three-environment evaluation,,error-correction,gpt-
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,low,verified,0.646616541
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,medium,verified,0.647730437
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,high,verified,0.653299916
-Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,xhigh,no_grade,
+Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,xhigh,verified,0.648008911
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,max,no_grade,
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.3-astra,ultra,no_grade,
 Error correction 08,original three-environment evaluation,accepted restricted runtime prompt,error-correction,gpt-6.2-astra,low,verified,0.6513505987190198
