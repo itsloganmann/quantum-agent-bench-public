@@ -234,6 +234,22 @@ Low scored **64.66%** and High **65.33%**, both relative to ordinary matching. B
 
 Low's development simulation also produced 1,269 errors. We reconstructed its labeled rows from the logged simulation settings and verified that the two datasets differ even after removing row order. Ordinary matching made 3,839 errors in development and 3,591 on the frozen test. Only the latter test determined the grade.
 
+## Extra High effort on Task 07
+
+GPT-6.3 Astra at Extra High made **6,776 logical errors in 300,000 simulated trials**. It passed all five checks. Its score of **58.14%** is the reduction from ordinary matching. Against offline adaptive matching, it prevented **2,618 errors** on the same batch.
+
+| Reference | Reference errors | Errors Extra High fixed | Errors Extra High introduced | Net prevented |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary matching | 16,187 | 12,071 | 2,660 | 9,411 |
+| Offline adaptive matching | 9,394 | 4,093 | 1,475 | 2,618 |
+| Astra Low | 6,765 | 6 | 17 | −11 |
+| Astra Medium | 8,714 | 3,340 | 1,402 | 1,938 |
+| Astra High | 6,767 | 4 | 13 | −9 |
+
+High and Extra High disagreed on just 17 trials. Extra High was right on four and High on 13. One submission per effort on one shared batch cannot establish a general advantage from changing the effort setting.
+
+The submission included a compiled search and a fallback that selects a location for each trial and applies correlated matching. During replay, a marker in a diagnostic copy showed that the decoder entered the fallback when initializing the compiled search. Forcing that fallback in a second copy reproduced every prediction of the unchanged decoder. Only the unchanged submission counted toward the grade.
+
 ## Low and High effort on Task 07
 
 GPT-6.3 Astra Low made 6,765 logical errors and High made 6,767 on the same 300,000 simulated shots. Both passed all five checks. The two decoders agreed on 299,994 shots, so the two-error gap gives little reason to prefer one effort level.
