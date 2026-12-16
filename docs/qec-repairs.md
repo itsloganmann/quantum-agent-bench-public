@@ -170,6 +170,23 @@ GPT-6.3 Astra Low correctly reported the change on the original prompt and misse
 
 **Equal totals can hide different mistakes.** In an isolated replay the Low submission used its fallback path. Forcing that path reproduced every prediction. Omitting the backward step in its state estimate raised its error count to 3,778. The analogous forward-only control for High made exactly as many errors as the intact Low submission, 3,769, but the two disagreed on 536 shots. Each was correct on 268 of those. The controls still use information from the full batch. Neither is an online test or an additional grade.
 
+### Extra High effort on Task 09
+
+On the original simulated Task 09, **GPT-6.3 Astra at Extra High made the same prediction as Medium on all 300,000 trials**. Both identified the change correctly and missed both repair thresholds. Each made 3,768 logical errors, a **34.30% reduction** from ordinary matching. Offline adaptive matching made 374 fewer errors.
+
+| Reference | Reference errors | Errors Extra High fixed | Errors Extra High introduced | Net prevented |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary matching | 5,735 | 3,575 | 1,608 | 1,967 |
+| Nominal correlated matching | 4,610 | 2,168 | 1,326 | 842 |
+| Offline adaptive matching | 3,394 | 1,185 | 1,559 | −374 |
+| Astra Low | 3,769 | 1 | 0 | 1 |
+| Astra Medium | 3,768 | 0 | 0 | 0 |
+| Astra High | 3,758 | 15 | 25 | −10 |
+
+Before the Extra High run, we identified 3,743 trials where Low, Medium and High were all wrong. Extra High fixed none of them. It kept all 296,217 unanimous correct predictions and missed 25 of the 40 trials where the other three disagreed. Offline adaptive matching got 1,537 of the 3,743 shared mistakes right.
+
+The comparison uses one submission per effort on a single ordered batch. Identical predictions here do not establish that the programs are interchangeable on new trials.
+
 ### Can three effort levels close the gap on Task 09?
 
 GPT-6.3 Astra at Medium effort scored **34.30%** on the original simulated Task 09. It diagnosed the change correctly and missed both repair thresholds. Its decoder made 3,768 logical errors on 300,000 shots. Against ordinary matching (5,735 errors), it fixed 3,575 errors and introduced 1,608. Against offline adaptive matching (3,394 errors), it fixed 1,185 and introduced 1,559.
