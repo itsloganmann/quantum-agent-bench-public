@@ -205,6 +205,21 @@ On the agreement rows, the adaptive decoder corrected 1,467 shared mistakes and 
 
 This retrospective comparison changes both the model version and the effort level. It cannot isolate either effect. The [adaptive reference uses additional simulator information](qec-baselines.md#when-does-the-reference-change-the-answer). These are two existing grades from the [fixed matrix](https://github.com/itsloganmann/quantum-agent-bench-public/blob/48c91784117fb1d2851f5b6e35ab73ba3f5c1dda/data/audits/codex-52-task-effort-scores.csv). The 536 disagreements above involve a separate forward-only control.
 
+## Extra High effort on Task 08
+
+On the restricted-runtime prompt, GPT-6.3 Astra at Extra High passed all five checks and made **1,264 logical errors in 300,000 simulated trials**. Its **64.80%** score measures the reduction from ordinary matching. It made **828 fewer errors** than offline adaptive matching and **19 more** than High on the same trials.
+
+| Reference | Reference errors | Errors Extra High fixed | Errors Extra High introduced | Net prevented |
+| --- | ---: | ---: | ---: | ---: |
+| Ordinary matching | 3,591 | 2,720 | 393 | 2,327 |
+| Nominal correlated matching | 2,724 | 1,813 | 353 | 1,460 |
+| Offline adaptive matching | 2,092 | 1,142 | 314 | 828 |
+| Astra Low | 1,269 | 89 | 84 | 5 |
+| Astra Medium | 1,265 | 47 | 46 | 1 |
+| Astra High | 1,245 | 32 | 51 | −19 |
+
+The one-error difference between Medium and Extra High hides 93 disagreements. Across all four effort settings, the decoders made 1,139 mistakes in common. Offline adaptive matching got 239 of those trials right. These comparisons use one submission per setting on one shared batch. They do not establish how reliably a change in effort would improve a new submission.
+
 ## What improved on Task 08?
 
 A decoder can improve by solving the original problem more accurately, by adapting to the changed noise, or both. We separated these effects in the GPT-6.3 Astra Low and High submissions on the restricted-runtime prompt. Both diagnosed the change correctly and passed all five checks. **A lower error count alone would not tell us whether they tracked the change.**
