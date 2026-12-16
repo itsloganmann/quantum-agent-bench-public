@@ -111,9 +111,9 @@ The optional compiled search was unavailable in grading. Forcing the matching fa
 
 ## Did more effort change the decisions on Task 12?
 
-**GPT-6.3 Astra made identical predictions on all 300,000 shots at Low, Medium and High.** All three submissions made 353 logical errors and scored 64.31% on the original simulation. The score measures the reduction from 989 errors with ordinary matching. We compared the predictions in shot order because equal totals alone can hide different mistakes.
+**GPT-6.3 Astra made identical predictions on all 300,000 simulated shots at Low, Medium, High and Extra High.** All four submissions made 353 logical errors and scored 64.31% on the original simulation. The score measures the reduction from 989 errors with ordinary matching. We compared the predictions in shot order because equal totals alone can hide different mistakes.
 
-| Reference | Errors | Errors Medium fixed | Errors Medium introduced | Net errors prevented |
+| Reference | Errors | Errors each effort fixed | Errors each effort introduced | Net errors prevented |
 | --- | ---: | ---: | ---: | ---: |
 | Ordinary matching | 989 | 770 | 134 | 636 |
 | Correlated matching | 560 | 267 | 60 | 207 |
@@ -121,7 +121,9 @@ The optional compiled search was unavailable in grading. Forcing the matching fa
 
 Medium identified the moving fault and passed all five checks. It used 28 of 40 tool calls. Two clean replays reproduced every prediction. The submitted program included an optional compiled search. In a separate check, we made execution stop if that search loaded. The fallback completed and reproduced the same predictions. The original grade alone cannot tell us whether the compiled search ran.
 
-The three settings share a single simulation. Their agreement cannot establish how they would perform on a new fault or at a different effort level.
+Extra High identified the moving fault and passed all five checks. An independent replay confirmed the grade. In a separate diagnostic replay the program took its matching fallback. Forcing that fallback in a copy reproduced all 300,000 predictions. Only the unmodified program received a grade.
+
+Each effort shared 336 errors with offline adaptive matching. On the 42 disagreements, each effort corrected 25 errors and introduced 17. That leaves eight fewer errors on this batch. The four settings share one simulation, so their agreement says little about performance on a new fault.
 
 ## How similar were the Task 11 decoders?
 
