@@ -8,7 +8,9 @@ This audit uses the [frozen scores at 33148b4](https://github.com/itsloganmann/q
 
 ## Check a finding without running code
 
-Open a CSV above and use its search field to find the same ID in each file. Each ID is the one-based data row in the frozen matrix. For example, Q2186 is row 2186 after the header. Match the task version, model and effort before comparing results.
+1. Find the task, version, model and effort in [attempts.csv](attempts.csv). Its ID gives the row in the frozen matrix, counting from one after the header. For example, Q2186 is data row 2186.
+2. Check the `link` column. Only IDs marked `matched` have entries in [events.csv](events.csv), [checks.csv](checks.csv) and [commitments.csv](commitments.csv). Search those files for the ID to follow the attempt. For other IDs, the public evidence stops at the matrix and the attempt row.
+3. For the 18 matched Readout 13 IDs only, [readout-13.csv](readout-13.csv) adds the two change checks and the stable case’s assignment errors.
 
 | Example | What to check | What follows |
 | --- | --- | --- |
