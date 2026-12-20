@@ -13,6 +13,7 @@
 | Which tasks have comparable grades? | [52-task matrix](../data/audits/codex-52-task-effort-scores.csv) · [51-task comparison](codex-51-task-high-effort.md) · [Version history](score-history.md) |
 | Could a different pulse have helped? | [Three worked examples](eight-decisions.md) · [All operating windows](../integrations/harbor/followup/operating_windows/) |
 | Did a decoder beat a known method? | [Baseline comparisons](qec-baseline-calibration.md) · [Tool limits](qec-tool-budget.md) |
+| What can I verify about one attempt? | [Trajectory audit and three worked examples](trajectory-review/) |
 | Which checks failed? | [Interactive report](https://quantum-agent-bench.pages.dev/analysis/) · [Classification rules](failure-taxonomy.md) · [Reading a trace](failure-analysis/) |
 | Do readout rules transfer to fresh shots? | [IQM Garnet results](garnet-replay.md) · [Hardware procedure](../integrations/harbor/hardware_readout/) |
 | How does pricing error depend on the grid? | [Simulation and hardware](quant-finance-pilot.md) · [Public examples](../integrations/harbor/followup/quant_finance_v0/) |

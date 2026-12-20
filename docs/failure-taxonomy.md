@@ -1,8 +1,10 @@
-# Failure taxonomy
+# Historical failure taxonomy
+
+For current work, use the [trajectory audit](trajectory-review/). The rules below document the earlier decoder study and are retained to reproduce it.
 
 [Explore the results](https://quantum-agent-bench.pages.dev/analysis/) · [Read a failed check](failure-analysis/)
 
-First separate passes and external interruptions. For each failed rollout, use the first applicable rule below to assign one primary cause. The trace retains every failed check.
+The earlier study separated passes and external interruptions. It assigned one primary cause to each failed rollout using the first applicable rule below. The trace retains every failed check.
 
 ## Read the hierarchy
 

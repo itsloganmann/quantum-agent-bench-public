@@ -1,4 +1,6 @@
-# Failure mode and trace analysis
+# Historical decoder analysis
+
+The [current trajectory audit](../trajectory-review/) covers the full score archive. This earlier decoder study used a single primary label. Its population and method differ.
 
 [Open the report](https://quantum-agent-bench.pages.dev/analysis/) or download the [offline copy](index.html).
 
