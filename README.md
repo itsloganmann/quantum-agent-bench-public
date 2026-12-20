@@ -17,6 +17,8 @@ uvx harbor==0.8.0 run -p tasks/readout-01-operating-windows-v2 -a oracle
 
 These are practice cases and public examples. Of the 49 active versions in the [score archive](data/audits/codex-52-task-effort-scores.csv), 27 lack complete public source and one hardware replay requires unreleased measurements. The archive also retains three retired versions.
 
+[Review a trajectory](docs/trajectory-review/) to trace a score back to recorded actions and grading checks. Start with the readout example or check any model and effort in the archive.
+
 [QAB Small](https://github.com/itsloganmann/qab-small) contains separate training and evaluation cases. The [preprint](site/preprint.pdf) describes the original benchmark.
 
 ## Software and licensing

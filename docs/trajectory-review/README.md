@@ -1,0 +1,81 @@
+# Review a Quantum Agent Bench trajectory
+
+**Can a model improve readout and still misdiagnose drift?** Yes. On the same unchanged simulation in Readout 13, 15 of 18 linked attempts reported a change. Of those 15, 14 lowered the state assignment error. One increased it. The model can improve on a poorly chosen starting rule even when the device is stable.
+
+[Check the 18 rows](readout-13.csv) · [Find a task or model](attempts.csv) · [Follow the events](events.csv) · [Inspect the checks](checks.csv)
+
+This audit uses the [frozen scores at 33148b4](https://github.com/itsloganmann/quantum-agent-bench-public/blob/33148b4c44c85a09de9a054e0374f0b07c14617f/data/audits/codex-52-task-effort-scores.csv). It changes no grade. These are repeated attempts on shared cases, so the fractions do not estimate rates across independent devices. The public files support a recount of these observations. The reason for each decision remains open. Independently assigning causes still requires the original evidence.
+
+## Check a finding without running code
+
+Open a CSV above and use its search field to find the same ID in each file. Each ID is the one-based data row in the frozen matrix. For example, Q2186 is row 2186 after the header. Match the task version, model and effort before comparing results.
+
+| Example | What to check | What follows |
+| --- | --- | --- |
+| **Q2186** · Readout 13 · GPT-6.3 Astra Medium | In [Readout 13](readout-13.csv), the stable case has a false alarm. The submitted error is 0.041125 instead of 0.041500. The separate shifted case was missed. | Error fell by **0.0375 percentage points** on the stable case. Both change checks failed. The archived score is zero. The single message record cannot explain the cause. |
+| **Q0158** · Control pulses 04 · GPT-6.3 Astra Medium | In [checks](checks.csv), divide 45,492 successes by 65,536 trials. The best option in each of eight windows would give 45,578 successes in total. | The score is **69.42%**. The difference is only 86 successes. One window was below its best available option. Hindsight uses grading outcomes the solver could not see. |
+| **Q1356** · Error correction 12 · GPT-6.3 Astra Extra High | In [events](events.csv), command records at lines 26, 30 and 32 failed. In [checks](checks.csv), all five flags are one. There were 353 logical errors in 300,000 simulated shots. | A failed command does not establish a failed repair. Against [989 errors with ordinary matching](../qec-repairs.md#did-more-effort-change-the-decisions-on-task-12), the reduction is (989 − 353) / 989 = **64.31%**. |
+
+Readout 13 has 26 graded settings. Eight lack verified log links and are outside this comparison. To reproduce the opening claim, count rows with `false_alarm = 1`. Within that subset count rows where `submitted_error < installed_error`. Q2206 is the exception. Then sum `missed_shift` independently to find the three misses on the shifted case. Both error columns refer only to the stable case. They measure assignment mistakes, not physical flip rates.
+
+### Does the reference change the conclusion?
+
+For Q1356, the [paired replay](../qec-repairs.md#did-more-effort-change-the-decisions-on-task-12) lets you check the comparison another way. Against ordinary matching the submission corrected 770 errors and introduced 134. That leaves 989 − 770 + 134 = 353. Against offline adaptive matching it corrected 25 and introduced 17, leaving 361 − 25 + 17 = 353. The same prediction record saved 636 errors against one reference and eight against the other. All four tested efforts made identical predictions on these shots.
+
+## Check the whole archive
+
+| Task versions | Linked grades | Grades without an exact log link | Unscored attempts | No grade |
+| --- | ---: | ---: | ---: | ---: |
+| 49 active | 1,350 | 235 | 24 | 939 |
+| 3 retired | 78 | 6 | 0 | 72 |
+| All 52 | 1,428 | 241 | 24 | 1,011 |
+
+A link requires the same task, version, model and effort, a grade matching within 0.00000001, a matching log digest and a closed sequence of recorded turns. Missing links may reflect incomplete provenance. A blank score is different from a verified zero. There are 2,704 matrix cells, including 1,669 graded cells. Only the 1,428 linked cells contribute to the event and check tables. The [earlier decoder study](../failure-analysis/) uses a different cohort. Do not add its counts to these.
+
+From the repository root, run with Python 3.10 or later. No dependencies or network access are needed.
+
+```sh
+python3 docs/trajectory-review/check.py
+python3 docs/trajectory-review/check.py Q1356
+```
+
+The first command checks file hashes, compares all matrix rows, reconciles 9,400 recorded events and 4,162 check rows, and recomputes the readout counts and 828 operating-window scores. The second prints all public evidence for a single ID. If the live matrix has changed, provide the pinned copy with `--matrix PATH`.
+
+## Interpret each file
+
+- [Attempts](attempts.csv) includes every matrix cell. A matched row counts turns, completed messages and tool calls, failed tool calls and other recorded item types. A zero tool count means no tool calls were recorded. An empty count means the log could not be linked.
+- [Events](events.csv) lists completed messages, commands and edits in order. Line numbers refer to the original event stream, including records omitted from this projection. A failed command has a reported failure or nonzero exit status. Activity groups recognize simple commands. Composite and ambiguous calls stay in `other`. The leading program is a limited syntax hint. A multi-line command starting with `cat` could also write or run code. These counts cannot certify compliance with a limit on [tool starts](../qec-tool-budget.md).
+- [Checks](checks.csv) stores a count and its denominator. In the decoder rows, `logical_errors` counts errors. A one for a named pass flag means the check passed. A missing diagnosis field is unknown. `correct` and `best_in_menu` count successful trials. `below_best_windows` counts windows. The other rows count failed change checks, positive losses relative to available choices, cases above the observed minimum or circuit exceptions. Multiple checks can concern the same attempt. Do not sum them as distinct failures.
+- [Source commitments](commitments.csv) identifies the original event log, receipt and separate grade file where available by SHA-256. A blank grade hash means the projection used the receipt directly. An authorized custodian can compare the bytes of the corresponding file. A matching digest binds a file to this snapshot. It cannot validate the physics.
+- The public projection omits raw prompts, private test cases, command contents, individual shots and submitted artifacts. Replaying the original run requires those restricted files. Two previously cleared excerpts show what a closer review looks like for a [moving fault](../failure-analysis/moving-fault-example.json) and a [validation shape error](../failure-analysis/validation-shape-example.json).
+
+## Review the physics
+
+Copy the following short form into a private note. A second reviewer should check the evidence independently. Keep restricted inputs and submissions out of public issues.
+
+```text
+Attempt ID, task version, model, effort
+Claim being checked
+Recorded lines, check name and denominator
+Observed result, baseline and units
+Independent calculation and strongest alternative explanation
+Evidence missing or needed to resolve disagreement
+Verdict for this claim (supported / contradicted / insufficient evidence)
+Proposed change to a future task or check, if warranted
+```
+
+For an expert review, separate what the solver could observe, what it decided and what the verifier measured. Check the sign, units, time ordering, state labels and reference budget. Look for a stable control, an identifiable alternative and evidence that the action changes the outcome. The next Readout 13 draft separates the two decisions. For example, compare two histories with identical present measurements but different earlier calibrations. Ask separately whether drift occurred and whether the boundary should move.
+
+For future scientific submissions we adapt the [Artificial Analysis FrontierPhysics scoring method](https://artificialanalysis.ai/methodology/intelligence-benchmarking). Verify the submitted artifact first. Three reviewers check the observable work and results against a task-specific rubric. Each required criterion needs two votes. A failed verifier or required criterion yields zero. Otherwise the quality score averages the three reviews. Report verifier success and overall pass rate separately across all three attempts. None of the historical attempts here has been rescored that way.
+
+For failure attribution we use the [FrontierPhysics authors’ review categories in Appendix E](https://arxiv.org/html/2611.06910v1#S3.SS4). Record every supported finding and cite the event or artifact. Review passing attempts too. Keep disagreement unresolved until checked. No expert verdicts have been assigned in this export.
+
+| Codes | Questions for the reviewer |
+| --- | --- |
+| RIG, INT, PHY | Is the check independent? Was a material physical mechanism missed? Is the model or equation wrong? |
+| REAL, LIT, INS | Was a real constraint violated, a required source misused or an instruction missed? |
+| EXE, COH, SP | Did an implementation error persist, did the argument contradict itself or did the report obscure the result? |
+| HAL, HACK | Is there direct evidence of an unsupported claim or prohibited attempt to manipulate the evaluation? |
+| FALSE, RRMIS, MIS | Did task design reject a valid solution, was a rubric applied incorrectly or was a grading error immaterial to the outcome? |
+
+Count each supported cause at most once per failed attempt. Several may apply. Compare like versions and settings only after all attempts have been reviewed. Use discrepancies to revise tasks under new versions. Never force category frequencies to match a paper.
