@@ -15,6 +15,7 @@ import signal
 import subprocess
 import sys
 import sysconfig
+import tempfile
 import time
 from collections.abc import Sequence
 from pathlib import Path
@@ -83,7 +84,7 @@ def _hidden() -> list[Path]:
     ]
 
 
-def _linux_config(work, read, write, fork, writable_work):
+def _linux_config(work, read, write, fork, writable_work, tools=()):
     # Landlock grants are additive. Never grant the whole venv or site-packages.
     # The import finder needs to list their entries but need not open hidden files.
     roots = {Path(sysconfig.get_path(k)).resolve() for k in ("purelib", "platlib", "stdlib")}
@@ -110,6 +111,7 @@ def _linux_config(work, read, write, fork, writable_work):
     return json.dumps(
         {
             "python": sys.executable,
+            "tools": [str(p.resolve(strict=True)) for p in tools],
             "list": sorted(map(str, roots)),
             "runtime": sorted(map(str, runtime)),
             "read": [str(work), *(str(Path(p).resolve(strict=True)) for p in read)],
@@ -122,19 +124,27 @@ def _linux_config(work, read, write, fork, writable_work):
     )
 
 
-def _start(args, work, read, write, fork, writable_work, options):
+def _start(args, work, read, write, fork, writable_work, options, tools=()):
+    writable_roots = [p.resolve(strict=True) for p in (*write, work)] if tools else []
+    for tool in tools:
+        program = tool.resolve(strict=True)
+        if not program.is_file() or any(program.is_relative_to(root) for root in writable_roots):
+            raise ValueError("Compiler tools must be outside the submission and scratch areas")
     if sys.prefix == sys.base_prefix:
         raise RuntimeError("Run the scorer in a dedicated virtual environment")
     if sys.platform == "darwin":
         if not os.access(SANDBOX, os.X_OK):
             raise RuntimeError("The macOS sandbox-exec executable is unavailable")
         policy = profile(work, read, write, writable_work=writable_work)
+        for tool in tools:
+            path = json.dumps(str(tool.resolve(strict=True)), ensure_ascii=False)
+            policy += f"\n(allow process-exec* (literal {path}))"
         if not fork:
             policy += "\n(deny process-fork)"
         return subprocess.Popen([str(SANDBOX), "-p", policy, sys.executable, *args], **options)
     if sys.platform != "linux":
         raise RuntimeError(f"No supported sandbox on {sys.platform}")
-    config = _linux_config(work, read, write, fork, writable_work)
+    config = _linux_config(work, read, write, fork, writable_work, tools)
     reader, writer = os.pipe()
     try:
         bootstrap = Path(__file__).resolve().with_name("_linux.py")
@@ -180,6 +190,7 @@ def run(
     fork: bool = True,
     quiet: bool = False,
     writable_work: bool = True,
+    _tools: Sequence[Path] = (),
 ) -> tuple[int, str]:
     """Run Python with a clean environment. Return status and the end of its output."""
     work = Path(workdir).resolve(strict=True)
@@ -203,7 +214,7 @@ def run(
         start_new_session=True,
     )
     tail = bytearray()
-    with _start(args, work, read, write, fork, writable_work, options) as proc:
+    with _start(args, work, read, write, fork, writable_work, options, _tools) as proc:
         try:
             code = _exchange(proc, stdin, timeout, tail)
         except subprocess.TimeoutExpired:
@@ -254,3 +265,38 @@ def _kill_session(pid: int) -> None:
         os.killpg(pid, signal.SIGKILL)
     except ProcessLookupError:
         pass
+
+
+def isolated_stream(args, workdir, drive):
+    """Drive a single non-forking child. The caller controls when each input is released."""
+    work = Path(workdir).resolve(strict=True)
+    options = dict(
+        cwd=work,
+        start_new_session=True,
+        bufsize=0,
+        env=dict(
+            HOME=str(work),
+            TMPDIR=str(work),
+            PATH="/usr/bin:/bin",
+            OPENBLAS_NUM_THREADS="1",
+            OMP_NUM_THREADS="1",
+            MKL_NUM_THREADS="1",
+            VECLIB_MAXIMUM_THREADS="1",
+        ),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    )
+    # Native plotting dependencies imported by pymatching need a disposable cache.
+    # Never grant writes to the solver source, input tree or a shared temp directory.
+    with tempfile.TemporaryDirectory(prefix="decoder-cache-") as tmp:
+        cache = Path(tmp).resolve()
+        options["env"].update(TMPDIR=str(cache), MPLCONFIGDIR=str(cache))
+        with _start(args, work, [cache], [cache], False, False, options) as proc:
+            try:
+                return drive(proc)
+            finally:
+                # This profile disallows fork. Reap an exited child before signalling it.
+                if proc.poll() is None:
+                    proc.kill()
+                proc.wait()

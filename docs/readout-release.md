@@ -66,3 +66,31 @@ under CC BY 4.0. The
 pins its own source and documents the expected case-level results.
 
 See [LICENSE](../LICENSE) and [NOTICE](../NOTICE) for the software license and scope.
+
+### Compiled decoder extensions
+
+The grading host calls `qec_drift.agent.native.build(work)` on a fresh submission directory.
+A single optional `decoder.cpp` (C++17, at most 1 MiB) produces `decoder_native.so`.
+A Python decoder may load its own exports with `ctypes.CDLL("./decoder_native.so")`.
+Only the build stage can launch the listed compiler helpers. It uses a separate scratch
+directory with no network, submitted build scripts or user flags. The build limits are
+30 seconds of wall time, 25 seconds of soft CPU time per process, 32 MiB per file and
+1 GiB of address space per process on Linux. macOS needs the Command Line Tools.
+The preflight tests both loading a valid extension and rejecting a private header.
+
+For a local causal decoder replay, run the following in the dedicated environment.
+
+```sh
+uv run --locked python -m qec_drift.agent.score submission/ /path/to/reference.npz
+```
+
+This standalone runner accepts only `decoder.py` and an optional `decoder.cpp`.
+Freeze any fitted parameters as constants in the submitted code. Keep the trusted
+batch outside the submission directory. It contains a boolean matrix `det` and three
+aligned binary columns for logical truth `obs`, ordinary matching `ordinary` and
+a named comparison method `reference`. The operator must verify their common
+source and shot order. Only the current detector row is sent to `decode(det)`
+with shape (1, detectors). Commit one binary prediction before the next row.
+Two isolated processes must give identical predictions within 300 seconds each.
+An error aborts scoring. The output includes counts, error rate and paired
+differences. This is a new replay protocol and leaves the original batch results intact.

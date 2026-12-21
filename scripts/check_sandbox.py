@@ -49,7 +49,43 @@ pathlib.Path('result').write_text('ok')
         )
         if code or not (work / "result").is_file() or (root / "other").exists():
             raise SystemExit(f"Sandbox preflight failed ({code}) {out}")
-        print("Sandbox preflight passed on this host.")
+        from qec_drift.agent import native
+
+        (work / "decoder.cpp").write_text(
+            '#include <cmath>\nextern "C" double twice(double x){return 2*std::abs(x);}'
+        )
+        native.build(work)
+        code, out = sandbox.run(
+            [
+                "-I",
+                "-B",
+                "-c",
+                """import ctypes as c
+f=c.CDLL('./decoder_native.so').twice
+f.argtypes=[c.c_double]
+f.restype=c.c_double
+if f(-2.5)!=5: raise ValueError('bad native result')
+""",
+            ],
+            work,
+            10,
+            fork=False,
+            writable_work=False,
+        )
+        if code:
+            raise SystemExit(f"Native preflight failed ({code}) {out}")
+        (work / "decoder_native.so").unlink()
+        header = root / "grader.hpp"
+        header.write_text("int outside = 1;")
+        (work / "decoder.cpp").write_text(f'#include "{header}"')
+        try:
+            native.build(work)
+        except ValueError as exc:
+            if "Isolated compilation failed" not in str(exc):
+                raise
+        else:
+            raise SystemExit("Compiler read a forbidden header")
+        print("Sandbox and C++17 preflight passed on this host.")
 
 
 if __name__ == "__main__":
