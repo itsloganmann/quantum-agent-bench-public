@@ -3,6 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from qec_drift.agent import sandbox
 from qec_drift.agent.sandbox import _hidden, run
 
 
@@ -17,6 +18,10 @@ def main():
         hidden = sorted(p for p in hidden if Path(p).is_file())
         if not hidden:
             raise RuntimeError("Cannot verify the benchmark installation is hidden")
+        hidden.append(str(Path(sandbox.__file__).resolve()))
+        for entry in _hidden():
+            if entry.is_dir() and entry.name == "qec_drift":
+                hidden += [str(f) for f in entry.rglob("*.py")]
         code, out = run(
             ["-"],
             work,
