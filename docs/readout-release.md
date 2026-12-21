@@ -66,3 +66,14 @@ under CC BY 4.0. The
 pins its own source and documents the expected case-level results.
 
 See [LICENSE](../LICENSE) and [NOTICE](../NOTICE) for the software license and scope.
+
+### Compiled decoder extensions
+
+The grading host calls `qec_drift.agent.native.build(work)` on a fresh submission directory.
+A single optional `decoder.cpp` (C++17, at most 1 MiB) produces `decoder_native.so`.
+A Python decoder may load its own exports with `ctypes.CDLL("./decoder_native.so")`.
+Only the build stage can launch the listed compiler helpers. It uses a separate scratch
+directory with no network, submitted build scripts or user flags. The build limits are
+30 seconds of wall time, 25 seconds of soft CPU time per process, 32 MiB per file and
+1 GiB of address space per process on Linux. macOS needs the Command Line Tools.
+The preflight tests both loading a valid extension and rejecting a private header.

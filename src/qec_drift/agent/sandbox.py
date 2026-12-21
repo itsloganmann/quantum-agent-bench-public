@@ -136,9 +136,8 @@ def _start(args, work, read, write, fork, writable_work, options, tools=()):
             raise RuntimeError("The macOS sandbox-exec executable is unavailable")
         policy = profile(work, read, write, writable_work=writable_work)
         for tool in tools:
-            policy += (
-                f"\n(allow process-exec* (literal {json.dumps(str(tool.resolve(strict=True)), ensure_ascii=False)}))"
-            )
+            path = json.dumps(str(tool.resolve(strict=True)), ensure_ascii=False)
+            policy += f"\n(allow process-exec* (literal {path}))"
         if not fork:
             policy += "\n(deny process-fork)"
         return subprocess.Popen([str(SANDBOX), "-p", policy, sys.executable, *args], **options)

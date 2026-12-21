@@ -21,7 +21,7 @@ def toolchain():
     if sys.platform != "linux":
         raise RuntimeError("No isolated compiler on this platform")
     driver = Path("/usr/bin/g++")
-    tools = [driver, Path("/usr/bin/ld"), Path("/usr/bin/as")]
+    tools = [driver, Path("/usr/bin/ld"), Path("/usr/bin/as"), Path("/usr/bin/nm")]
     for name in ("cc1plus", "collect2"):
         path = subprocess.check_output(
             [driver, "-print-prog-name=" + name], cwd="/", env={"PATH": "/usr/bin:/bin"}, text=True
