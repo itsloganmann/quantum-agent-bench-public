@@ -14,10 +14,10 @@ MATRIX = ROOT.parents[1] / "data/audits/codex-52-task-effort-scores.csv"
 RETIRED = {"pulse-budget-v4", "readout-window-v3", "pqc-migration-v5"}
 PINS = {
     "matrix": "92ff13a1ab0031beb472c9d17522b22802f93977f045cb595b70df101d7de161",
-    "attempts.csv": "757bfc2aef69b66d67d83249ad0b0d1c0d6b03cf0a8cfdf870a7a7977659245a",
-    "checks.csv": "ac53a008a91801432f66475c903753fafded21d1a8c0213b9943782fbfaf556e",
-    "commitments.csv": "f6ada51047cb4a9cf1cd50bf9e19e55f1af0b647fdb05dd43adecf3089af1f39",
-    "events.csv": "7e1c79652d160a9c811b211e9772d175ae8bc427bc727ce3ee28657b3e106366",
+    "attempts.csv": "143afdd824083da24764e57689e02023f27c10f2bba0c0e48e327ba8e198ee54",
+    "checks.csv": "8773139883a48fe913c4e332bf34a345735142816b8edbbcaf816729f793d988",
+    "commitments.csv": "ad4e24dde093d7b31d15c4cdaeb26d5b047ebdfb4d20cbb3e046949da292e08d",
+    "events.csv": "610aab2ee29578842f53fa38b96b9e90717609bf46521da6f0591f28d5c68bbb",
     "readout-13.csv": "9e8fb1553af35cb94d6d227aa9b33f7fbc1c2eff13fa47c5790018c953da94a3",
 }
 
@@ -96,7 +96,7 @@ def verify(matrix, attempts, events, checks, readout, commitments):
                 k + " unsupported counts",
             )
     require(
-        len(linked) == 1604 and totals["active", "matched"] == 1520, "Trace coverage"
+        len(linked) == 1616 and totals["active", "matched"] == 1532, "Trace coverage"
     )
     steps = grouped(events)
     signals = grouped(checks)
@@ -115,6 +115,15 @@ def verify(matrix, attempts, events, checks, readout, commitments):
             if col == "separate_grade_sha256" and not r[col]:
                 continue
             require(re.fullmatch("[0-9a-f]{64}", r[col]), r["id"] + " invalid digest")
+    for version, expected in (
+        ("hardware-readout-weak-preparation-v3", 25),
+        ("European call pricing v0", 17),
+    ):
+        graded = [a for a in attempts if a["version"] == version and a["state"] == "verified"]
+        require(
+            len(graded) == expected and all(a["id"] in linked for a in graded),
+            version + " coverage",
+        )
     decoder = Counter()
     evidence = {}
     for k, a in linked.items():
@@ -154,6 +163,20 @@ def verify(matrix, attempts, events, checks, readout, commitments):
             k + " invalid check",
         )
         evidence[k] = counts
+        if a["version"] == "hardware-readout-weak-preparation-v3":
+            require(
+                set(counts) == {"above_empirical_minimum"}
+                and counts["above_empirical_minimum"][1] == 16,
+                k + " preparation patterns",
+            )
+        if a["version"] == "European call pricing v0":
+            require(
+                set(counts) == {"circuit_exception"}
+                and counts["circuit_exception"][1] == 8,
+                k + " pricing cases",
+            )
+            if counts["circuit_exception"][0] == 8:
+                require(Decimal(a["score"]) == 0, k + " full exception score")
         if a["version"] == "operating-windows-v2":
             n, d = counts["correct"]
             best, m = counts["best_in_menu"]
