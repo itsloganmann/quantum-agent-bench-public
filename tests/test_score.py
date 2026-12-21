@@ -42,3 +42,13 @@ def test_reject_untrusted_files(tmp_path):
     (tmp_path / "decoder.cpp").symlink_to("decoder.py")
     with pytest.raises((OSError, ValueError)):
         score.snapshot(tmp_path)
+
+
+@pytest.mark.parametrize("extra", ["deploy.npz", "test.npz", "train.npz", "val.npz"])
+def test_batch_files_are_never_admitted(tmp_path, extra):
+    (tmp_path / "decoder.py").write_text("pass")
+    (tmp_path / extra).write_bytes(b"not code")
+    with pytest.raises(ValueError, match="Unexpected file"):
+        score.snapshot(tmp_path)
+    with pytest.raises(ValueError, match="Missing causal evidence"):
+        score.causal.compare_runs({}, {})

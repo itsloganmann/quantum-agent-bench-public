@@ -154,11 +154,26 @@ def paired(prediction, truth, references, *, detections=None):
     )
 
 
-def compare_runs(left, right):
-    for record in (left, right):
-        if record["protocol"] != PROTOCOL or not record["paired"].get("batch_sha256"):
+def compare_runs(candidate, reference):
+    """Positive savings mean fewer candidate errors than reference errors."""
+    for record in (candidate, reference):
+        if (
+            not isinstance(record, dict)
+            or record.get("protocol") != PROTOCOL
+            or not isinstance(record.get("paired"), dict)
+        ):
             raise ValueError("Missing causal evidence")
-    a, b = left["paired"], right["paired"]
+        item = record["paired"]
+        if (
+            not item.get("batch_sha256")
+            or not item.get("prediction_sha256")
+            or type(item.get("shots")) is not int
+            or item["shots"] <= 0
+            or type(item.get("errors")) is not int
+            or not 0 <= item["errors"] <= item["shots"]
+        ):
+            raise ValueError("Missing causal evidence")
+    a, b = candidate["paired"], reference["paired"]
     if a["batch_sha256"] != b["batch_sha256"] or a["shots"] != b["shots"]:
         raise ValueError("Different ordered shots")
     return {

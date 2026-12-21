@@ -15,31 +15,21 @@ from qec_drift.agent import causal, native
 
 
 def snapshot(submission: Path) -> dict[str, bytes]:
-    """Accept one decoder, one optional translation unit and optional calibration files."""
+    """Accept one decoder, one optional translation unit and no auxiliary data files."""
     files = {}
-    total = 0
     for path in sorted(submission.iterdir()):
-        if path.name not in {
-            "decoder.py",
-            "decoder.cpp",
-            "nominal.stim",
-            "train.npz",
-            "val.npz",
-            "deploy.npz",
-        }:
+        if path.name not in {"decoder.py", "decoder.cpp"}:
             raise ValueError("Unexpected file in frozen submission")
         with os.fdopen(os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK), "rb") as f:
             info = os.fstat(f.fileno())
             if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
                 raise ValueError("Expected a regular standalone file")
-            limit = 1048576 if path.suffix in {".py", ".cpp"} else 500_000_000
-            if not 0 < info.st_size <= limit or total + info.st_size > 750_000_000:
+            if not 0 < info.st_size <= 1_048_576:
                 raise ValueError("File size out of range")
             data = f.read(info.st_size + 1)
             if len(data) != info.st_size:
                 raise ValueError("Submission changed while being read")
             files[path.name] = data
-            total += len(data)
     if "decoder.py" not in files:
         raise ValueError("Missing decoder.py")
     return files

@@ -84,9 +84,9 @@ For a local causal decoder replay, run the following in the dedicated environmen
 uv run --locked python -m qec_drift.agent.score submission/ /path/to/reference.npz
 ```
 
-The frozen submission contains `decoder.py`, optional `decoder.cpp`, and optional
-host-provided `nominal.stim`, `train.npz`, `val.npz` and unlabeled `deploy.npz`.
-Keep the trusted batch separate. It contains a boolean matrix `det` and three
+This standalone runner accepts only `decoder.py` and an optional `decoder.cpp`.
+Freeze any fitted parameters as constants in the submitted code. Keep the trusted
+batch outside the submission directory. It contains a boolean matrix `det` and three
 aligned binary columns for logical truth `obs`, ordinary matching `ordinary` and
 a named comparison method `reference`. The operator must verify their common
 source and shot order. Only the current detector row is sent to `decode(det)`
