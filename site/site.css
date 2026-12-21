@@ -207,3 +207,15 @@ footer.end a { color: var(--ink-2) } footer.end .links { display: flex; flex-wra
   .nav .main { gap: 0 6px }
   .nav .brand { margin-right: 0 }
 }
+
+/* Keep the full navigation visible when the replay demo is linked. */
+.nav .olympics { color: var(--acc) }
+@media (min-width: 1081px) and (max-width: 1200px) {
+  .nav, .nav .main, .nav .ext { gap: 14px }
+  .nav { font-size: 12px }
+}
+@media (max-width: 520px) {
+  :root { --nav-h: 106px }
+  .nav { height: auto; min-height: var(--nav-h) }
+  .nav .main { display: grid; grid-template-columns: auto auto auto; justify-content: space-between }
+}
