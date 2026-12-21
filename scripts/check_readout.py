@@ -36,7 +36,7 @@ def check(dest):
             str(dest),
         ],
         check=True,
-        capture_output=True,
+        stdout=subprocess.PIPE,
         text=True,
         env=env,
         timeout=180,
