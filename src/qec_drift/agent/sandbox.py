@@ -124,6 +124,11 @@ def _linux_config(work, read, write, fork, writable_work, tools=()):
 
 
 def _start(args, work, read, write, fork, writable_work, options, tools=()):
+    writable_roots = [p.resolve(strict=True) for p in (*write, work)]
+    for tool in tools:
+        program = tool.resolve(strict=True)
+        if not program.is_file() or any(program.is_relative_to(root) for root in writable_roots):
+            raise ValueError("Compiler tools must be outside the submission and scratch areas")
     if sys.prefix == sys.base_prefix:
         raise RuntimeError("Run the scorer in a dedicated virtual environment")
     if sys.platform == "darwin":
@@ -132,7 +137,7 @@ def _start(args, work, read, write, fork, writable_work, options, tools=()):
         policy = profile(work, read, write, writable_work=writable_work)
         for tool in tools:
             policy += (
-                f"\n(allow process-exec* (literal {json.dumps(str(tool.resolve(strict=True)))}))"
+                f"\n(allow process-exec* (literal {json.dumps(str(tool.resolve(strict=True)), ensure_ascii=False)}))"
             )
         if not fork:
             policy += "\n(deny process-fork)"

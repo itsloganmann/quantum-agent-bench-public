@@ -33,3 +33,15 @@ def test_source_does_not_get_access_to_other_files(tmp_path):
     with pytest.raises(ValueError, match="compilation failed"):
         native.build(work)
     assert not (work / "decoder_native.so").exists()
+
+
+@pytest.mark.parametrize("use_work", [True, False])
+def test_do_not_allow_scratch_executables(tmp_path, use_work):
+    work = tmp_path / "work"
+    work.mkdir()
+    other = tmp_path / "scratch"
+    other.mkdir()
+    program = (work if use_work else other) / "tool"
+    program.touch()
+    with pytest.raises(ValueError, match="Compiler tools"):
+        sandbox.run(["-c", "pass"], work, 5, write=[other], _tools=[program])

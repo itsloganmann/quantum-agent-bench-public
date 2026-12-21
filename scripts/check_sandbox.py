@@ -74,6 +74,17 @@ if f(-2.5)!=5: raise ValueError('bad native result')
         )
         if code:
             raise SystemExit(f"Native preflight failed ({code}) {out}")
+        (work / "decoder_native.so").unlink()
+        header = root / "grader.hpp"
+        header.write_text("int outside = 1;")
+        (work / "decoder.cpp").write_text(f'#include "{header}"')
+        try:
+            native.build(work)
+        except ValueError as exc:
+            if "Isolated compilation failed" not in str(exc):
+                raise
+        else:
+            raise SystemExit("Compiler read a forbidden header")
         print("Sandbox and C++17 preflight passed on this host.")
 
 

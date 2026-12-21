@@ -68,6 +68,9 @@ def build(work: Path, *, timeout: float = 30) -> bool:
             "module.so",
         ]
         body = "import os,resource\nresource.setrlimit(resource.RLIMIT_FSIZE,(33554432,33554432))\n"
+        body += "resource.setrlimit(resource.RLIMIT_CPU, (25, 26))\n"
+        if sys.platform == "linux":
+            body += "resource.setrlimit(resource.RLIMIT_AS, (1073741824, 1073741824))\n"
         body += f"os.execv({args[0]!r},{args!r})"
         code, msg = sandbox.run(
             ["-I", "-B", "-c", body], scratch, timeout, read=reads, _tools=programs
@@ -78,6 +81,13 @@ def build(work: Path, *, timeout: float = 30) -> bool:
         info = product.lstat()
         if not stat.S_ISREG(info.st_mode) or not (0 < info.st_size <= 33554432):
             raise ValueError("Invalid compiler output")
-        with target.open("xb") as out:
-            out.write(product.read_bytes())
+        payload = product.read_bytes()
+        out = target.open("xb")
+        try:
+            with out:
+                if out.write(payload) != len(payload):
+                    raise OSError("Short write of decoder library")
+        except BaseException:
+            target.unlink(missing_ok=True)
+            raise
     return True
