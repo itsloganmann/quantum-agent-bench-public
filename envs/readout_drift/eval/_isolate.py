@@ -28,6 +28,15 @@ import importlib.util, json, pickle, resource, sys
 sol, tmp = sys.argv[1], sys.argv[2]
 limit = int(sys.argv[3])
 resource.setrlimit(resource.RLIMIT_FSIZE, (limit, limit))
+if sys.platform == "linux":
+    cap = 3 * 1024**3
+    hard = resource.getrlimit(resource.RLIMIT_AS)[1]
+    if hard != resource.RLIM_INFINITY:
+        cap = min(cap, hard)
+    soft = resource.getrlimit(resource.RLIMIT_AS)[0]
+    if soft != resource.RLIM_INFINITY:
+        cap = min(cap, soft)
+    resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
 sys.path.insert(0, tmp)
 import numpy as np
 def plain(o):
@@ -49,6 +58,11 @@ with open(tmp + "/out.json", "w") as f:
 
 
 _PREV = []
+
+
+def reset_ablation():
+    """Do not carry the last instance into a second evaluation in this process."""
+    _PREV.clear()
 
 
 def _bounded_file(path):
@@ -78,19 +92,23 @@ def run_solver(solution_path, data, timeout_s):
             return False, "invalid solution file", time.monotonic() - start
         with (work / "data.pkl").open("wb") as file:
             pickle.dump(data, file)
+        result = work / "out.json"
+        result.touch(mode=0o600)
         code, _ = sandbox.run(
             ["-I", "-c", _CHILD, str(solution), str(work), str(FILE_LIMIT)],
             work,
             timeout_s,
             fork=False,
             quiet=True,
+            writable_work=False,
+            write=[result],
         )
         if code == 124:
             return False, "timeout", time.monotonic() - start
         if code:
             return False, f"solver exit {code}", time.monotonic() - start
         try:
-            output = json.loads(_bounded_file(work / "out.json"))
+            output = json.loads(_bounded_file(result))
         except (OSError, ValueError, TypeError, RecursionError):
             return False, "malformed output", time.monotonic() - start
         return True, output, time.monotonic() - start

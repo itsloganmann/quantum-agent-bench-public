@@ -84,8 +84,13 @@ for path in {sorted(hidden)!r}:
 
 
 def test_cleanup_and_timeout(tmp_path):
-    code, out = sandbox.run(["-"], tmp_path, 0.5, stdin="import time; time.sleep(30)")
+    program = "import time; time.sleep(1.5); open('survived', 'w').close()"
+    code, out = sandbox.run(["-"], tmp_path, 0.5, stdin=program)
     assert code == 124 and "timed out" in out
+    import time
+
+    time.sleep(1.2)
+    assert not (tmp_path / "survived").exists()
 
 
 def test_unknown_platform_does_not_execute(tmp_path, monkeypatch):
@@ -112,3 +117,43 @@ print('ready')
 """)
     code, out = sandbox.run(["worker.py"], tmp_path, 60)
     assert code == 0 and "ready" in out, out
+
+
+def test_bound_output_while_feeding_stdin(tmp_path):
+    program = "import sys; print('A' * 2000000); print(len(sys.stdin.read()))"
+    code, out = sandbox.run(["-c", program], tmp_path, 10, stdin="B" * 2000000)
+    assert code == 0 and len(out) == sandbox.OUTPUT_LIMIT and out.endswith("2000000\n")
+
+
+def test_write_only_designated_output(tmp_path):
+    output = tmp_path / "out.json"
+    output.touch()
+    program = """from pathlib import Path
+Path('out.json').write_text('ok')
+try: Path('extra').write_text('bad')
+except PermissionError: pass
+else: raise AssertionError("unexpected spare write")
+"""
+    code, out = sandbox.run(["-"], tmp_path, 10, stdin=program, writable_work=False, write=[output])
+    assert code == 0 and output.read_text() == "ok", out
+
+
+def test_two_workers_on_private_pipes(tmp_path):
+    program = """import multiprocessing as mp
+ctx = mp.get_context('fork')
+def worker(channel, number):
+    channel.send(abs(number))
+jobs = []
+for value in (-1, -2):
+    parent, child = ctx.Pipe(duplex=False)
+    job = ctx.Process(target=worker, args=(child, value))
+    job.start()
+    child.close()
+    jobs.append((job, parent))
+assert [pipe.recv() for job, pipe in jobs] == [1, 2]
+for job, pipe in jobs:
+    job.join()
+    assert job.exitcode == 0
+"""
+    code, out = sandbox.run(["-"], tmp_path, 10, stdin=program)
+    assert code == 0, out

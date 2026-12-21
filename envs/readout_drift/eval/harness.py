@@ -13,7 +13,7 @@ import json
 import numpy as np
 
 import rubric
-from _isolate import run_solver
+from _isolate import reset_ablation, run_solver
 
 KINDS = ("phase_rotation", "phase_ramp", "gain_drop", "resonator_shift", "noise_growth",
          "t1_drop")
@@ -410,6 +410,7 @@ def instance_list(seed=None, quick=False, tier="standard"):
 
 
 def evaluate(solution_path, quick=False, seed=None, tier="standard"):
+    reset_ablation()
     recs = [run_instance(solution_path, s, k, quick, tier)
             for s, k in instance_list(seed, quick, tier)]
     ctrl = [r for r in recs if r["rule"] == "control"]

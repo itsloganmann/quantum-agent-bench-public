@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=qab-scorer-check
 #SBATCH --cpus-per-task=2
-#SBATCH --time=00:05:00
+#SBATCH --time=00:10:00
 #SBATCH --mem=4G
 set -eu
 cd "${SLURM_SUBMIT_DIR:-$PWD}"

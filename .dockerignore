@@ -1,11 +1,14 @@
 **
 !pyproject.toml
+!uv.lock
 !README.md
 !NOTICE
 !LICENSE
 !src/
+!src/qec_drift/
 !src/qec_drift/**
 !envs/
+!envs/readout_drift/
 !envs/readout_drift/**
 !scripts/
 !scripts/check_sandbox.py

@@ -11,7 +11,7 @@ stop before it runs a solution. Use a different worker if isolation fails.
 uv sync --locked --python 3.12 --link-mode copy
 uv run --locked python scripts/check_sandbox.py
 uv run --locked python scripts/check_readout.py
-uv run --locked python -Im qec_drift.readout_drift.evaluate --quick --tier hard --report report.json
+env -u MISMATCH_SEED -u MISMATCH_ABLATE uv run --locked python -Im qec_drift.readout_drift.evaluate --quick --tier hard --report report.json
 ```
 
 For Docker, build the wheel into an isolated virtual environment and run as the included
@@ -29,7 +29,11 @@ site's approved job process. This tests the assigned compute node. A login-node
 check alone cannot verify the compute node. The script requests no GPUs, starts
 no training and submits no jobs itself. Keep provider credentials and hidden data
 out of this environment. Apply the site's CPU, memory, time and process limits.
-These checks cover the offline scorer only.
+These checks cover the offline scorer only. Use a dedicated worker with quotas for
+untrusted input. The readout solver can write only its bounded output file. On Linux
+it has a 3 GiB address space ceiling and respects stricter node limits. The general
+decoder runner supports child workers over private pipes. Shared semaphore pools
+that require writing to the host's /dev/shm are outside its Linux permissions.
 
 ## Archived macOS release
 

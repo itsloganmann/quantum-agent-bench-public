@@ -10,10 +10,12 @@ from __future__ import annotations
 
 import json
 import os
+import selectors
 import signal
 import subprocess
 import sys
 import sysconfig
+import time
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -28,7 +30,9 @@ SYSTEM_READ = (
     "/private/var/db/dyld",
     "/private/etc/localtime",
     "/private/var/db/timezone",
-    "/dev",
+    "/dev/null",
+    "/dev/urandom",
+    "/dev/random",
 )
 
 
@@ -36,11 +40,19 @@ def _sub(path: Path | str) -> str:
     return f"(subpath {json.dumps(str(Path(path).resolve()), ensure_ascii=False)})"
 
 
-def profile(workdir: Path, read: Sequence[Path] = (), write: Sequence[Path] = ()) -> str:
+def profile(
+    workdir: Path,
+    read: Sequence[Path] = (),
+    write: Sequence[Path] = (),
+    *,
+    writable_work: bool = True,
+) -> str:
     base = Path(sys.base_prefix).resolve()
     venv = Path(sys.prefix).resolve()
     reads = [workdir, base, venv, *read, *SYSTEM_READ]
-    writes = [workdir, "/dev", *write]
+    writes = ["/dev/null", *write]
+    if writable_work:
+        writes.append(workdir)
     return "\n".join(
         [
             "(version 1)",
@@ -71,7 +83,7 @@ def _hidden() -> list[Path]:
     ]
 
 
-def _linux_config(work, read, write, fork):
+def _linux_config(work, read, write, fork, writable_work):
     # Landlock grants are additive. Never grant the whole venv or site-packages.
     # The import finder needs to list their entries but need not open hidden files.
     roots = {Path(sysconfig.get_path(k)).resolve() for k in ("purelib", "platlib", "stdlib")}
@@ -101,25 +113,28 @@ def _linux_config(work, read, write, fork):
             "list": sorted(map(str, roots)),
             "runtime": sorted(map(str, runtime)),
             "read": [str(work), *(str(Path(p).resolve(strict=True)) for p in read)],
-            "write": [str(work), *(str(Path(p).resolve(strict=True)) for p in write)],
+            "write": [
+                str(Path(p).resolve(strict=True))
+                for p in ((*write, work) if writable_work else write)
+            ],
             "fork": fork,
         }
     )
 
 
-def _start(args, work, read, write, fork, options):
+def _start(args, work, read, write, fork, writable_work, options):
     if sys.prefix == sys.base_prefix:
         raise RuntimeError("Run the scorer in a dedicated virtual environment")
     if sys.platform == "darwin":
         if not os.access(SANDBOX, os.X_OK):
             raise RuntimeError("The macOS sandbox-exec executable is unavailable")
-        policy = profile(work, read, write)
+        policy = profile(work, read, write, writable_work=writable_work)
         if not fork:
             policy += "\n(deny process-fork)"
         return subprocess.Popen([str(SANDBOX), "-p", policy, sys.executable, *args], **options)
     if sys.platform != "linux":
         raise RuntimeError(f"No supported sandbox on {sys.platform}")
-    config = _linux_config(work, read, write, fork)
+    config = _linux_config(work, read, write, fork, writable_work)
     reader, writer = os.pipe()
     try:
         bootstrap = Path(__file__).resolve().with_name("_linux.py")
@@ -147,7 +162,7 @@ def _start(args, work, read, write, fork, options):
                 )
         except BaseException:
             _kill_session(proc.pid)
-            proc.wait()
+            proc.communicate()
             raise
         return proc
     finally:
@@ -164,6 +179,7 @@ def run(
     write: Sequence[Path] = (),
     fork: bool = True,
     quiet: bool = False,
+    writable_work: bool = True,
 ) -> tuple[int, str]:
     """Run Python with a clean environment. Return status and the end of its output."""
     work = Path(workdir).resolve(strict=True)
@@ -183,21 +199,54 @@ def run(
         stdin=subprocess.PIPE if stdin is not None else subprocess.DEVNULL,
         stdout=subprocess.DEVNULL if quiet else subprocess.PIPE,
         stderr=subprocess.STDOUT,
-        text=True,
-        errors="replace",
+        bufsize=0,
         start_new_session=True,
     )
-    with _start(args, work, read, write, fork, options) as proc:
+    tail = bytearray()
+    with _start(args, work, read, write, fork, writable_work, options) as proc:
         try:
-            out, _ = proc.communicate(stdin, timeout=timeout)
-            code = proc.returncode
+            code = _exchange(proc, stdin, timeout, tail)
         except subprocess.TimeoutExpired:
-            _kill_session(proc.pid)
-            out, _ = proc.communicate()
-            out, code = (out or "") + f"\n[timed out after {timeout} s]", 124
+            tail.extend(f"\n[timed out after {timeout} s]".encode())
+            code = 124
         finally:
             _kill_session(proc.pid)
-    return code, (out or "")[-OUTPUT_LIMIT:]
+    return code, tail.decode(errors="replace")[-OUTPUT_LIMIT:]
+
+
+def _exchange(proc, stdin, timeout, tail):
+    """Pump input and output together, bounding memory even when a solver floods stdout."""
+    end = time.monotonic() + timeout
+    data = memoryview((stdin or "").encode())
+    with selectors.DefaultSelector() as pipes:
+        if proc.stdout:
+            pipes.register(proc.stdout, selectors.EVENT_READ)
+        if proc.stdin:
+            if data:
+                pipes.register(proc.stdin, selectors.EVENT_WRITE)
+            else:
+                proc.stdin.close()
+        while pipes.get_map():
+            remaining = end - time.monotonic()
+            if remaining <= 0:
+                raise subprocess.TimeoutExpired(proc.args, timeout)
+            for key, event in pipes.select(remaining):
+                if event & selectors.EVENT_READ:
+                    part = os.read(key.fd, 65536)
+                    if part:
+                        tail.extend(part)
+                        del tail[: -4 * OUTPUT_LIMIT]  # UTF-8 can use four bytes per character.
+                        continue
+                else:
+                    try:
+                        data = data[os.write(key.fd, data[:4096]) :]
+                        if data:
+                            continue
+                    except BrokenPipeError:
+                        pass
+                pipes.unregister(key.fileobj)
+                key.fileobj.close()
+    return proc.wait(timeout=max(0, end - time.monotonic()))
 
 
 def _kill_session(pid: int) -> None:
