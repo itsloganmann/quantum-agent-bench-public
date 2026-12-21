@@ -14,11 +14,11 @@ MATRIX = ROOT.parents[1] / "data/audits/codex-52-task-effort-scores.csv"
 RETIRED = {"pulse-budget-v4", "readout-window-v3", "pqc-migration-v5"}
 PINS = {
     "matrix": "92ff13a1ab0031beb472c9d17522b22802f93977f045cb595b70df101d7de161",
-    "attempts.csv": "b40290befe18f1671d26bcaddea43eb63d7c0266bb026df3d3119abf4cca8bc3",
-    "checks.csv": "aadc89669ee5f77b09a744adc64bef0ec9674534191f040f29a3d695f403c7d5",
-    "commitments.csv": "d3ae174756593f1c29ad793a1207ff9c67b3d56a4fcc7bca920e9b38392a4cbb",
-    "events.csv": "3bf23448e4c62c33a8088c5d6ea6fb5f9a05d3597d292a2adf604aabfe68a299",
-    "readout-13.csv": "b6bfa57c54f4a2709401801a52913101abc8157196d0f2c2e7c3cbe7345aeae3",
+    "attempts.csv": "31cce1145b3f8226b2965e1b2c1cc66b4a9f2233266895535562e41f61760ebf",
+    "checks.csv": "83c7fc4c75c6a7eead75efc83eec19a009543962612294a29f5a05769c0b5431",
+    "commitments.csv": "e0891359b9e6606f60ddcb076472b158c385f4083ce995794c68f0cbaf5ce65c",
+    "events.csv": "d872a81ff319baf542003ca5639713d6502e1d71635ec514c9122a7287bc353d",
+    "readout-13.csv": "9e8fb1553af35cb94d6d227aa9b33f7fbc1c2eff13fa47c5790018c953da94a3",
 }
 
 
@@ -96,7 +96,7 @@ def verify(matrix, attempts, events, checks, readout, commitments):
                 k + " unsupported counts",
             )
     require(
-        len(linked) == 1428 and totals["active", "matched"] == 1350, "Trace coverage"
+        len(linked) == 1570 and totals["active", "matched"] == 1486, "Trace coverage"
     )
     steps = grouped(events)
     signals = grouped(checks)
@@ -122,8 +122,16 @@ def verify(matrix, attempts, events, checks, readout, commitments):
         require(lines == sorted(set(lines)) and min(lines) > 0, k + " event order")
         require(
             all(
-                s["kind"] in {"command", "edit", "message"}
+                s["kind"] in {"command", "edit", "message", "mcp"}
                 and s["status"] in {"completed", "failed"}
+                and (
+                    s["kind"] != "mcp"
+                    or (
+                        s["activity"] == "other"
+                        and not s["leading_program"]
+                        and not s["lines"]
+                    )
+                )
                 for s in seq
             ),
             k + " event type",
@@ -173,9 +181,10 @@ def verify(matrix, attempts, events, checks, readout, commitments):
             )
     ids = {k for k, a in linked.items() if a["task"] == "Readout 13"}
     require(
-        ids == {r["id"] for r in readout} and len(ids) == len(readout) == 18,
+        ids == {r["id"] for r in readout} and len(ids) == len(readout) == 26,
         "Readout cohort",
     )
+    pairs = Counter()
     alarms = lower = misses = 0
     for r in readout:
         k = r["id"]
@@ -189,9 +198,18 @@ def verify(matrix, attempts, events, checks, readout, commitments):
             evidence[k]["change_check_failed"] == (alarm + miss, 2),
             k + " change checks",
         )
+        pairs[alarm, miss] += 1
         alarms += alarm
         lower += int(alarm and after < before)
         misses += miss
+    require(
+        pairs == {(0, 0): 6, (0, 1): 2, (1, 0): 15, (1, 1): 3} and lower == 17,
+        "Readout decision pairs",
+    )
+    require(
+        sum("below_best_windows" in row for row in evidence.values()) == 864,
+        "Window count",
+    )
     print("Series     Linked   Unlinked   Unscored   No grade")
     for label in ["active", "retired"]:
         print(
@@ -203,6 +221,10 @@ def verify(matrix, attempts, events, checks, readout, commitments):
         )
     print(
         f"{len(events):,} events, {len(checks):,} check rows. Readout 13: {alarms}/{len(ids)} false alarms, {lower} of those lowered error. {misses} misses on the other case."
+    )
+    print(
+        f"Readout 13 pairs by (false_alarm, missed_shift): {dict(sorted(pairs.items()))}. "
+        f"Both correct: {pairs[0, 0]}/{len(ids)}."
     )
     print(
         "Verified public consistency only. Raw submissions, event content and private grades were not replayed."
