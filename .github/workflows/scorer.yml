@@ -29,9 +29,22 @@ jobs:
           enable-cache: false
       - run: uv sync --locked --python 3.12 --link-mode copy
       - run: uv run --locked python scripts/check_sandbox.py
-      - run: uv run --locked python -m pytest -q
       - run: uv run --locked python scripts/check_readout.py
       - run: uv build --wheel
+      - run: uv run --locked python -m pytest -q
+      - name: Report denied syscall names on a failing fixture
+        if: failure()
+        run: |
+          if ! command -v strace; then sudo apt-get install -y strace; fi
+          strace -f -qq -o "$RUNNER_TEMP/probe" .venv/bin/python -m pytest -q tests/test_portable_sandbox.py -k python_child || true
+          grep -E 'EPERM|EACCES' "$RUNNER_TEMP/probe" | grep -oE '^[0-9]+ +[a-z_0-9]+' | sort | uniq -c | tail -30
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
       - run: docker build -t qab-check .
       - run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges qab-check
       - run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges qab-check python check_readout.py
