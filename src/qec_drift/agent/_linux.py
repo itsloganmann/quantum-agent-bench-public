@@ -56,6 +56,8 @@ def filesystem(libc, cfg):
 
     try:
         allow(cfg["python"], READ | EXEC)
+        for exe in cfg.get("tools", []):
+            allow(exe, READ | EXEC)
         # execve also opens the ELF interpreter for execution. Grant exactly
         # the dynamic loader already in use, never an entire library directory.
         for line in Path("/proc/self/maps").read_text().splitlines():

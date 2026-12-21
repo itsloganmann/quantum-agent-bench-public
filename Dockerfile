@@ -10,7 +10,7 @@ RUN python -m pip install --no-cache-dir uv==0.10.12 \
     && uv sync --locked --no-dev --no-editable --no-python-downloads --python /usr/local/bin/python
 
 FROM python:3.12-slim-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends libseccomp2 libstdc++6 \
+RUN apt-get update && apt-get install -y --no-install-recommends libseccomp2 g++ libstdc++6 \
     && rm -rf /var/lib/apt/lists/* && useradd -m scorer
 COPY --from=0 /opt/qab /opt/qab
 ENV PATH="/opt/qab/bin:$PATH"

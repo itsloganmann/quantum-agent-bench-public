@@ -83,7 +83,7 @@ def _hidden() -> list[Path]:
     ]
 
 
-def _linux_config(work, read, write, fork, writable_work):
+def _linux_config(work, read, write, fork, writable_work, tools=()):
     # Landlock grants are additive. Never grant the whole venv or site-packages.
     # The import finder needs to list their entries but need not open hidden files.
     roots = {Path(sysconfig.get_path(k)).resolve() for k in ("purelib", "platlib", "stdlib")}
@@ -110,6 +110,7 @@ def _linux_config(work, read, write, fork, writable_work):
     return json.dumps(
         {
             "python": sys.executable,
+            "tools": [str(p.resolve(strict=True)) for p in tools],
             "list": sorted(map(str, roots)),
             "runtime": sorted(map(str, runtime)),
             "read": [str(work), *(str(Path(p).resolve(strict=True)) for p in read)],
@@ -122,19 +123,23 @@ def _linux_config(work, read, write, fork, writable_work):
     )
 
 
-def _start(args, work, read, write, fork, writable_work, options):
+def _start(args, work, read, write, fork, writable_work, options, tools=()):
     if sys.prefix == sys.base_prefix:
         raise RuntimeError("Run the scorer in a dedicated virtual environment")
     if sys.platform == "darwin":
         if not os.access(SANDBOX, os.X_OK):
             raise RuntimeError("The macOS sandbox-exec executable is unavailable")
         policy = profile(work, read, write, writable_work=writable_work)
+        for tool in tools:
+            policy += (
+                f"\n(allow process-exec* (literal {json.dumps(str(tool.resolve(strict=True)))}))"
+            )
         if not fork:
             policy += "\n(deny process-fork)"
         return subprocess.Popen([str(SANDBOX), "-p", policy, sys.executable, *args], **options)
     if sys.platform != "linux":
         raise RuntimeError(f"No supported sandbox on {sys.platform}")
-    config = _linux_config(work, read, write, fork, writable_work)
+    config = _linux_config(work, read, write, fork, writable_work, tools)
     reader, writer = os.pipe()
     try:
         bootstrap = Path(__file__).resolve().with_name("_linux.py")
@@ -180,6 +185,7 @@ def run(
     fork: bool = True,
     quiet: bool = False,
     writable_work: bool = True,
+    _tools: Sequence[Path] = (),
 ) -> tuple[int, str]:
     """Run Python with a clean environment. Return status and the end of its output."""
     work = Path(workdir).resolve(strict=True)
@@ -203,7 +209,7 @@ def run(
         start_new_session=True,
     )
     tail = bytearray()
-    with _start(args, work, read, write, fork, writable_work, options) as proc:
+    with _start(args, work, read, write, fork, writable_work, options, _tools) as proc:
         try:
             code = _exchange(proc, stdin, timeout, tail)
         except subprocess.TimeoutExpired:
