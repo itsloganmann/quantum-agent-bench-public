@@ -14,10 +14,10 @@ MATRIX = ROOT.parents[1] / "data/audits/codex-52-task-effort-scores.csv"
 RETIRED = {"pulse-budget-v4", "readout-window-v3", "pqc-migration-v5"}
 PINS = {
     "matrix": "92ff13a1ab0031beb472c9d17522b22802f93977f045cb595b70df101d7de161",
-    "attempts.csv": "143afdd824083da24764e57689e02023f27c10f2bba0c0e48e327ba8e198ee54",
-    "checks.csv": "8773139883a48fe913c4e332bf34a345735142816b8edbbcaf816729f793d988",
-    "commitments.csv": "ad4e24dde093d7b31d15c4cdaeb26d5b047ebdfb4d20cbb3e046949da292e08d",
-    "events.csv": "610aab2ee29578842f53fa38b96b9e90717609bf46521da6f0591f28d5c68bbb",
+    "attempts.csv": "6bc75dd6eb918d02f3fda277f55cd85a91669959ce622718e482ccf49ecba015",
+    "checks.csv": "747af511c5759cf8b1ec90152689977f6fe321d066221d4dc0a542b64af7a422",
+    "commitments.csv": "517ddaff6d75041a5c385942acd493a741740a0f2b100d48e4c9fb29ebf30230",
+    "events.csv": "51db93accecbcc2b4f3aa1ad96f1358b2def15b71dd44c62b17da95b18a79a27",
     "readout-13.csv": "9e8fb1553af35cb94d6d227aa9b33f7fbc1c2eff13fa47c5790018c953da94a3",
 }
 
@@ -96,7 +96,7 @@ def verify(matrix, attempts, events, checks, readout, commitments):
                 k + " unsupported counts",
             )
     require(
-        len(linked) == 1616 and totals["active", "matched"] == 1532, "Trace coverage"
+        len(linked) == 1621 and totals["active", "matched"] == 1537, "Trace coverage"
     )
     steps = grouped(events)
     signals = grouped(checks)
@@ -124,6 +124,29 @@ def verify(matrix, attempts, events, checks, readout, commitments):
             len(graded) == expected and all(a["id"] in linked for a in graded),
             version + " coverage",
         )
+    # Each recovery has one recorded message per event, starting at line 3.
+    pulse_recoveries = {
+        "Q0080": (4, 1),
+        "Q0394": (5, 2),
+        "Q0704": (4, 1),
+        "Q0706": (5, 1),
+        "Q0756": (4, 1),
+    }
+    require(
+        {s["id"] for s in checks if s["check"] == "reported_fix_gap"}
+        == set(pulse_recoveries),
+        "Pulse recovery coverage",
+    )
+    require(
+        set(pulse_recoveries)
+        <= {c["id"] for c in commitments if c["separate_grade_sha256"]},
+        "Pulse review digest",
+    )
+    require(
+        {a["id"] for a in attempts if a["link"] == "unscored"}
+        >= {"Q0082", "Q0446"},
+        "Unscored pulse recoveries",
+    )
     decoder = Counter()
     evidence = {}
     for k, a in linked.items():
@@ -163,6 +186,21 @@ def verify(matrix, attempts, events, checks, readout, commitments):
             k + " invalid check",
         )
         evidence[k] = counts
+        if k in pulse_recoveries:
+            messages, submitted = pulse_recoveries[k]
+            require(
+                a["turns"] == "1"
+                and a["other_items"] == "0"
+                and lines == list(range(3, 3 + messages))
+                and all(
+                    s["kind"] == "message"
+                    and s["status"] == "completed"
+                    and not (s["activity"] or s["leading_program"] or s["lines"])
+                    for s in seq
+                )
+                and counts == {"reported_fix_gap": (submitted, submitted)},
+                k + " archived pulse review",
+            )
         if a["version"] == "hardware-readout-weak-preparation-v3":
             require(
                 set(counts) == {"above_empirical_minimum"}
