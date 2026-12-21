@@ -157,3 +157,13 @@ for job, pipe in jobs:
 """
     code, out = sandbox.run(["-"], tmp_path, 10, stdin=program)
     assert code == 0, out
+
+
+def test_resolve_installed_paths_before_hiding(tmp_path, monkeypatch):
+    installed = tmp_path / "install"
+    installed.mkdir()
+    (installed / "qec_drift").mkdir()
+    alias = tmp_path / "venv"
+    alias.symlink_to(installed, target_is_directory=True)
+    monkeypatch.setattr(sandbox.sysconfig, "get_path", lambda key: str(alias))
+    assert installed.resolve() / "qec_drift" in sandbox._hidden()

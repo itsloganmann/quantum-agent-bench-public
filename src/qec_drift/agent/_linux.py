@@ -8,6 +8,7 @@ import ctypes as c
 import errno
 import json
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -61,7 +62,9 @@ def filesystem(libc, cfg):
             fields = line.split(maxsplit=5)
             if len(fields) == 6 and "x" in fields[1] and fields[5].startswith("/"):
                 loader = Path(fields[5])
-                if loader.name.startswith(("ld-linux-", "ld-musl-", "ld-")):
+                if loader.name.startswith(("ld-linux-", "ld-musl-")) or re.fullmatch(
+                    r"ld-[0-9]+(?:\.[0-9]+)+\.so", loader.name
+                ):
                     allow(loader, READ | EXEC)
         for root in cfg["list"]:
             allow(root, LIST)

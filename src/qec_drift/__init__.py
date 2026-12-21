@@ -2,7 +2,9 @@
 
 __version__ = "0.3.1.dev0"
 
-# Hatch installs readout_drift in site-packages alongside editable src installs.
-from pkgutil import extend_path
+# Editable builds must run the current source, never a stale wheel copy.
+from pathlib import Path
 
-__path__ = extend_path(__path__, __name__)
+_source = Path(__file__).resolve().parent.parent
+if _source.name == "src" and (_source.parent / "pyproject.toml").is_file():
+    __path__.append(str(_source.parent / "envs"))

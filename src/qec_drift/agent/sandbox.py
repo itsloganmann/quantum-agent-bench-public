@@ -79,7 +79,7 @@ def _hidden() -> list[Path]:
     return [
         entry
         for key in ("purelib", "platlib")
-        for entry in Path(sysconfig.get_path(key)).glob("*qec_drift*")
+        for entry in Path(sysconfig.get_path(key)).resolve().glob("*qec_drift*")
     ]
 
 
