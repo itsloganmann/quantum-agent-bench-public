@@ -35,17 +35,28 @@ A constant “changed” answer would get 26 of the 52 individual decisions righ
 
 For Q1356, the [paired replay](../qec-repairs.md#did-more-effort-change-the-decisions-on-task-12) lets you check the comparison another way. Against ordinary matching the submission corrected 770 errors and introduced 134. That leaves 989 − 770 + 134 = 353. Against offline adaptive matching it corrected 25 and introduced 17, leaving 361 − 25 + 17 = 353. The same prediction record saved 636 errors against one reference and eight against the other. All four tested efforts made identical predictions on these shots.
 
+### Did a failed tool call mean the repair failed?
+
+The [event records](events.csv) and [scientific checks](checks.csv) answer different questions. Among the 270 linked error correction attempts, 237 had at least one failed tool call. **162 of those 237 passed all five checks.** A tool can fail during exploration and the solver can still submit a working repair. Conversely, 12 attempts with no recorded tool failure missed a scientific check.
+
+| Recorded tool failure | All five passed | At least one check missed |
+| --- | ---: | ---: |
+| Yes | 162 | 75 |
+| No | 21 | 12 |
+
+To recount, select `matched` error correction IDs in [attempts.csv](attempts.csv). Group them by whether `failed_tools` exceeds zero. For each ID, check that `reported`, `adequate_correct`, `diagnosis_correct`, `passed_absolute` and `passed_relative` are all one. Keep `logical_errors` separate. The other 48 graded decoder attempts have incomplete records. In 30, a command lacked a completion record. In four, a turn lacked a completion record. The remaining 14 had both gaps. All 48 stay outside this comparison. This table describes the linked attempts only. It cannot establish whether a failed tool call caused a later outcome.
+
 ## Check the whole archive
 
 | Task versions | Linked grades | Grades without an exact log link | Unscored attempts | No grade |
 | --- | ---: | ---: | ---: | ---: |
-| 49 active | 1,486 | 99 | 24 | 939 |
+| 49 active | 1,520 | 65 | 24 | 939 |
 | 3 retired | 84 | 0 | 0 | 72 |
-| All 52 | 1,570 | 99 | 24 | 1,011 |
+| All 52 | 1,604 | 65 | 24 | 1,011 |
 
-The additional 142 links cover 96 original pulse and readout attempts, 36 operating-window attempts and 10 showcase attempts. They came from archived records. No new attempts were run.
+The first 142 recovered links cover 96 original pulse and readout attempts, 36 operating-window attempts and 10 showcase attempts. We also linked 34 decoder attempts and recovered the diagnosis flag from 102 already linked grade files. No new attempts were run.
 
-A link requires the same task, version, model and effort, a grade matching within 0.00000001, a matching log digest and a closed sequence of recorded turns. Missing links may reflect incomplete provenance. A blank score is different from a verified zero. There are 2,704 matrix cells, including 1,669 graded cells. Only the 1,570 linked cells contribute to the event and check tables. The [earlier decoder study](../failure-analysis/) uses a different cohort. Do not add its counts to these.
+A link requires the same task, version, model and effort, a grade matching within 0.00000001, a matching log digest and a closed sequence of recorded turns. Missing links may reflect incomplete provenance. A blank score is different from a verified zero. There are 2,704 matrix cells, including 1,669 graded cells. Only the 1,604 linked cells contribute to the event and check tables. The [earlier decoder study](../failure-analysis/) uses a different cohort. Do not add its counts to these.
 
 From the repository root, run with Python 3.10 or later. No dependencies or network access are needed.
 
@@ -54,14 +65,14 @@ python3 docs/trajectory-review/check.py
 python3 docs/trajectory-review/check.py Q1356
 ```
 
-The first command checks file hashes, compares all matrix rows, reconciles 9,567 recorded events and 4,376 check rows, and recomputes the readout counts and 864 operating-window scores. The second prints all public evidence for a single ID. If the live matrix has changed, provide the pinned copy with `--matrix PATH`.
+The first command checks file hashes, compares all matrix rows, reconciles 10,748 recorded events and 4,682 check rows, and recomputes the readout counts and 864 operating-window scores. The second prints all public evidence for a single ID. If the live matrix has changed, provide the pinned copy with `--matrix PATH`.
 
 ## Interpret each file
 
 - [Attempts](attempts.csv) includes every matrix cell. A matched row counts turns, completed messages and tool calls, failed tool calls and other recorded item types. A zero tool count means no tool calls were recorded. An empty count means the log could not be linked.
 - [Events](events.csv) lists completed messages, commands, edits and tool calls in order. The 25 calls marked `mcp` use the Model Context Protocol. Their arguments stay private. Line numbers refer to the original event stream, including records omitted from this projection. A failed command has a reported failure or nonzero exit status. Activity groups recognize simple commands. Composite and ambiguous calls stay in `other`. The leading program is a limited syntax hint. A multi-line command starting with `cat` could also write or run code. These counts cannot certify compliance with a limit on [tool starts](../qec-tool-budget.md).
 - [Checks](checks.csv) stores a count and its denominator. In the decoder rows, `logical_errors` counts errors. A one for a named pass flag means the check passed. A missing diagnosis field is unknown. `correct` and `best_in_menu` count successful trials. `below_best_windows` counts windows. The other rows count failed change checks, positive losses relative to available choices, cases above the observed minimum or circuit exceptions. Multiple checks can concern the same attempt. Do not sum them as distinct failures.
-- [Source commitments](commitments.csv) identifies the original event log, receipt and separate grade file where available by SHA-256. For recovered logs without a standalone receipt, the receipt digest identifies the saved response record that binds the prompt and event log to the model and effort. Two independent runs can have identical grade files when the choices match. A blank grade hash means the projection used the receipt directly. An authorized custodian can compare the bytes of the corresponding file. A matching digest binds a file to this snapshot. It cannot validate the physics.
+- [Source commitments](commitments.csv) identifies the original event log, receipt and separate grade file where available by SHA-256. For recovered logs without a standalone receipt, the receipt digest identifies the saved response record that binds the prompt and event log to the model and effort. Two independent runs can have identical grade files when the choices match. For the 34 additional decoder links, the receipt identifies the run ledger or the record of a separately verified recovery. Individual attempts had to finish even when a larger batch stopped early. A blank grade hash means the projection used the receipt directly. An authorized custodian can compare the bytes of the corresponding file. A matching digest binds a file to this snapshot. It cannot validate the physics.
 - The public projection omits raw prompts, private test cases, command contents, individual shots and submitted artifacts. Replaying the original run requires those restricted files. Two previously cleared excerpts show what a closer review looks like for a [moving fault](../failure-analysis/moving-fault-example.json) and a [validation shape error](../failure-analysis/validation-shape-example.json).
 
 ## Review the physics

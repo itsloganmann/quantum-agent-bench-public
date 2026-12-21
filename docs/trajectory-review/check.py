@@ -14,10 +14,10 @@ MATRIX = ROOT.parents[1] / "data/audits/codex-52-task-effort-scores.csv"
 RETIRED = {"pulse-budget-v4", "readout-window-v3", "pqc-migration-v5"}
 PINS = {
     "matrix": "92ff13a1ab0031beb472c9d17522b22802f93977f045cb595b70df101d7de161",
-    "attempts.csv": "31cce1145b3f8226b2965e1b2c1cc66b4a9f2233266895535562e41f61760ebf",
-    "checks.csv": "83c7fc4c75c6a7eead75efc83eec19a009543962612294a29f5a05769c0b5431",
-    "commitments.csv": "e0891359b9e6606f60ddcb076472b158c385f4083ce995794c68f0cbaf5ce65c",
-    "events.csv": "d872a81ff319baf542003ca5639713d6502e1d71635ec514c9122a7287bc353d",
+    "attempts.csv": "757bfc2aef69b66d67d83249ad0b0d1c0d6b03cf0a8cfdf870a7a7977659245a",
+    "checks.csv": "ac53a008a91801432f66475c903753fafded21d1a8c0213b9943782fbfaf556e",
+    "commitments.csv": "f6ada51047cb4a9cf1cd50bf9e19e55f1af0b647fdb05dd43adecf3089af1f39",
+    "events.csv": "7e1c79652d160a9c811b211e9772d175ae8bc427bc727ce3ee28657b3e106366",
     "readout-13.csv": "9e8fb1553af35cb94d6d227aa9b33f7fbc1c2eff13fa47c5790018c953da94a3",
 }
 
@@ -96,7 +96,7 @@ def verify(matrix, attempts, events, checks, readout, commitments):
                 k + " unsupported counts",
             )
     require(
-        len(linked) == 1570 and totals["active", "matched"] == 1486, "Trace coverage"
+        len(linked) == 1604 and totals["active", "matched"] == 1520, "Trace coverage"
     )
     steps = grouped(events)
     signals = grouped(checks)
@@ -115,6 +115,7 @@ def verify(matrix, attempts, events, checks, readout, commitments):
             if col == "separate_grade_sha256" and not r[col]:
                 continue
             require(re.fullmatch("[0-9a-f]{64}", r[col]), r["id"] + " invalid digest")
+    decoder = Counter()
     evidence = {}
     for k, a in linked.items():
         seq = steps[k]
@@ -165,20 +166,42 @@ def verify(matrix, attempts, events, checks, readout, commitments):
                 abs(Decimal(n) / d - Decimal(a["score"])) <= Decimal("1e-8"),
                 k + " window score",
             )
-        if "logical_errors" in counts:
+        if a["task"].startswith("Error correction "):
+            flags = {
+                "reported",
+                "adequate_correct",
+                "diagnosis_correct",
+                "passed_absolute",
+                "passed_relative",
+            }
             require(
-                counts["logical_errors"][1] == 300000
-                and all(
-                    counts[c][1] == 1
-                    for c in (
-                        "reported",
-                        "adequate_correct",
-                        "passed_absolute",
-                        "passed_relative",
-                    )
-                ),
+                set(counts) == flags | {"logical_errors"}
+                and counts["logical_errors"][1] == 300000
+                and all(counts[c][1] == 1 for c in flags),
                 k + " decoder",
             )
+            decoder[
+                any(s["status"] == "failed" for s in tools),
+                all(counts[c][0] for c in flags),
+            ] += 1
+    require(
+        decoder
+        == {
+            (True, True): 162,
+            (True, False): 75,
+            (False, True): 21,
+            (False, False): 12,
+        },
+        "Decoder tools and scientific checks",
+    )
+    require(
+        sum(
+            a["task"].startswith("Error correction ") and a["link"] == "unlinked"
+            for a in attempts
+        )
+        == 48,
+        "Decoder gaps",
+    )
     ids = {k for k, a in linked.items() if a["task"] == "Readout 13"}
     require(
         ids == {r["id"] for r in readout} and len(ids) == len(readout) == 26,
@@ -226,6 +249,13 @@ def verify(matrix, attempts, events, checks, readout, commitments):
         f"Readout 13 pairs by (false_alarm, missed_shift): {dict(sorted(pairs.items()))}. "
         f"Both correct: {pairs[0, 0]}/{len(ids)}."
     )
+    for failed in (True, False):
+        n = decoder[failed, True]
+        total = n + decoder[failed, False]
+        label = "with" if failed else "without"
+        print(
+            f"Decoder attempts {label} a recorded tool failure: {n}/{total} passed all five checks."
+        )
     print(
         "Verified public consistency only. Raw submissions, event content and private grades were not replayed."
     )
