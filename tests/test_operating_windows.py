@@ -103,6 +103,7 @@ def test_harbor_export_keeps_test_outcomes_out_of_agent_environment(tmp_path):
         check=True,
     )
     task = bundle / "readout-01-operating-windows-v2"
+    assert json.loads((bundle / "scope.json").read_bytes()) == {"role":"practice", "ranked": False}
     config = tomllib.loads((task / "task.toml").read_text())
     assert config["verifier"]["environment_mode"] == "separate"
     assert {p.name for p in (task / "environment").iterdir()} == {

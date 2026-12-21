@@ -93,6 +93,7 @@ def export(destination, seed, names):
             (solution / "solve.sh").chmod(0o700)
             rewards[name] = grade(reference, json.dumps(best))["score"]
         write_json(root / "reference-rewards.json", rewards)
+        write_json(root / "scope.json", {"role": "practice", "ranked": False})
         root.rename(destination)
         destination.chmod(0o700)
     return rewards
