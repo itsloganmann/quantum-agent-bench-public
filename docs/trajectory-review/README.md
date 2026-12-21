@@ -38,6 +38,10 @@ A constant “changed” answer would get 26 of the 52 individual decisions righ
 
 For Q1356, the [paired replay](../qec-repairs.md#did-more-effort-change-the-decisions-on-task-12) lets you check the comparison another way. Against ordinary matching the submission corrected 770 errors and introduced 134. That leaves 989 − 770 + 134 = 353. Against offline adaptive matching it corrected 25 and introduced 17, leaving 361 − 25 + 17 = 353. The same prediction record saved 636 errors against one reference and eight against the other. All four tested efforts made identical predictions on these shots.
 
+**Passing all five checks did not guarantee fewer errors.** Among the 183 linked attempts that passed, 118 beat the stronger reference, one tied it and 64 made more errors. Q0917 passed with 52 errors, exactly matching the stronger reference on Task 03. Of the 87 linked attempts that missed a check, two made fewer errors than the stronger reference and 85 made more.
+
+To check any linked decoder, find its `logical_errors` in [checks.csv](checks.csv). Match the task to [the archived references](../../data/audits/qec-headroom-by-condition-c5b0cf3.csv). Divide the reduction in errors by `ordinary_errors`, with a floor of zero, to recover the score. Subtract the submitted count from `best_archived_non_oracle_errors` to get the second comparison. A positive difference means fewer errors. Only the reference counts come from that earlier table. The 270 linked attempts come from this review. The 48 incomplete decoder traces stay outside both comparisons.
+
 ### Did a failed tool call mean the repair failed?
 
 The [event records](events.csv) and [scientific checks](checks.csv) answer different questions. Among the 270 linked error correction attempts, 237 had at least one failed tool call. **162 of those 237 passed all five checks.** A tool can fail during exploration and the solver can still submit a working repair. Conversely, 12 attempts with no recorded tool failure missed a scientific check.
@@ -70,7 +74,7 @@ python3 docs/trajectory-review/check.py
 python3 docs/trajectory-review/check.py Q1356
 ```
 
-The first command checks file hashes, compares all matrix rows, reconciles 10,782 recorded events and 4,699 check rows, and recomputes the readout counts and 864 operating-window scores. The second prints all public evidence for a single ID. If the live matrix has changed, provide the pinned copy with `--matrix PATH`.
+The first command checks file hashes, compares all matrix rows, reconciles 10,782 recorded events and 4,699 check rows, and recomputes the readout counts, 864 operating-window scores and 270 linked decoder scores. The second prints all public evidence for a single ID. If the live matrix has changed, provide the pinned copy with `--matrix PATH`.
 
 ## Interpret each file
 
