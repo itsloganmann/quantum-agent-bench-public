@@ -1,6 +1,6 @@
 # Calibration and decoder probes
 
-All five versions are archived for future rankings. The [exporter](export.py) supports
+Future rankings exclude all five archived versions. The [exporter](export.py) supports
 `--split development` for two practice tasks. All nine recorded High settings tied
 at displayed precision on each of these tasks, at 65.99% and 66.69% respectively.
 See the [frozen inventory](../../../../scripts/competition_scope.py).

@@ -100,6 +100,8 @@ For an expert review, separate what the solver could observe, what it decided an
 
 For new scores, a versioned verifier must reproduce every criterion, threshold, pass and numeric result from the same inputs. A missing input or inconsistent replay leaves the result unscored. Expert review can identify a defect for a future version. Reviewer votes have no effect on points. Keep prior scores under their original protocol.
 
+Following the [FrontierPhysics reporting distinction](https://artificialanalysis.ai/methodology/intelligence-benchmarking), report verifier success and overall pass separately. For each of three scheduled attempts, compute the raw task measure with the pinned grader on identical hidden inputs twice. To pass, both replays must agree and every required check in the task version must pass. For example, a decoder's error rate is the number of wrong logical bits divided by the number of shots. Show the count of each success type over all three attempts, the number unscored and the exact reference used. Missing or inconsistent attempts receive no numeric score and preclude a complete ranking. Preserve failed checks and report both errors removed and errors introduced.
+
 For failure attribution we use the [FrontierPhysics authors’ review categories in Appendix E](https://arxiv.org/html/2611.06910v1#S3.SS4). Record every supported finding and cite the event or artifact. Review passing attempts too. Keep disagreement unresolved until checked. No expert verdicts have been assigned in this export.
 
 | Codes | Questions for the reviewer |
