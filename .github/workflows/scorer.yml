@@ -1,0 +1,37 @@
+name: Public scorer
+on:
+  pull_request:
+    paths: &inputs
+      - ".github/workflows/scorer.yml"
+      - ".dockerignore"
+      - "Dockerfile"
+      - "src/**"
+      - "envs/readout_drift/**"
+      - "scripts/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "uv.lock"
+  push:
+    branches: [main]
+    paths: *inputs
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          enable-cache: false
+      - run: uv sync --locked --python 3.12 --link-mode copy
+      - run: uv run --locked python scripts/check_sandbox.py
+      - run: uv run --locked python -m pytest -q
+      - run: uv run --locked python scripts/check_readout.py
+      - run: uv build --wheel
+      - run: docker build -t qab-check .
+      - run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges qab-check
+      - run: docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges qab-check python check_readout.py
