@@ -134,6 +134,12 @@ def _start(args, work, read, write, fork, options):
             if not select.select([reader], [], [], 10)[0]:
                 raise RuntimeError("Linux sandbox setup timed out")
             status = os.read(reader, 2048)
+            # The trusted helper closes this descriptor on successful exec.
+            # Collect any diagnostic from a failed exec before returning.
+            if status == b"ok":
+                if not select.select([reader], [], [], 10)[0]:
+                    raise RuntimeError("Linux sandbox exec timed out")
+                status += os.read(reader, 2048)
             if status != b"ok":
                 raise RuntimeError(
                     "Linux sandbox unavailable. Require Landlock ABI 3+, libseccomp.so.2 "
