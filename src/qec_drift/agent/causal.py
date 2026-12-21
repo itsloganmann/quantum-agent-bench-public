@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 import selectors
 import subprocess
 import time
@@ -165,8 +166,11 @@ def compare_runs(candidate, reference):
             raise ValueError("Missing causal evidence")
         item = record["paired"]
         if (
-            not item.get("batch_sha256")
-            or not item.get("prediction_sha256")
+            any(
+                not isinstance(item.get(key), str)
+                or not re.fullmatch("[0-9a-f]{64}", item[key])
+                for key in ("batch_sha256", "prediction_sha256")
+            )
             or type(item.get("shots")) is not int
             or item["shots"] <= 0
             or type(item.get("errors")) is not int
@@ -176,8 +180,11 @@ def compare_runs(candidate, reference):
     a, b = candidate["paired"], reference["paired"]
     if a["batch_sha256"] != b["batch_sha256"] or a["shots"] != b["shots"]:
         raise ValueError("Different ordered shots")
+    same = a["prediction_sha256"] == b["prediction_sha256"]
+    if same and a["errors"] != b["errors"]:
+        raise ValueError("Inconsistent counts for identical predictions")
     return {
         "shots": a["shots"],
         "net_saved": b["errors"] - a["errors"],
-        "same_predictions": a["prediction_sha256"] == b["prediction_sha256"],
+        "same_predictions": same,
     }
