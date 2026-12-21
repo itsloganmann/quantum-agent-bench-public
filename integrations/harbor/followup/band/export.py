@@ -1,4 +1,4 @@
-"""Export the active calibration probes to separate Harbor containers."""
+"""Export the archived calibration probes for practice to separate Harbor containers."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed-file", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    parser.add_argument("--split", choices=("development", "evaluation"), required=True)
+    parser.add_argument("--split", choices=("development",), required=True)
     args = parser.parse_args()
     seed = args.seed_file.read_text().strip()
     if not re.fullmatch(r"[0-9a-f]{64}", seed):
@@ -53,7 +53,7 @@ def main():
     if args.output.exists() or args.output.is_symlink():
         raise FileExistsError(args.output)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    manifest = {"split": args.split, "tasks": {}}
+    manifest = {"split": args.split, "ranked": False, "role": "archived_probe", "tasks": {}}
     with TemporaryDirectory(dir=args.output.parent, prefix=".showcase-band-") as folder:
         stage = Path(folder) / "bundle"
         stage.mkdir(mode=0o700)

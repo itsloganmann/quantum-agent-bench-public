@@ -15,7 +15,9 @@ Executable graders check submissions on held-out cases.
 uvx harbor==0.8.0 run -p tasks/readout-01-operating-windows-v2 -a oracle
 ```
 
-These are practice cases and public examples. Of the 49 active versions in the [score archive](data/audits/codex-52-task-effort-scores.csv), 27 lack complete public source and one hardware replay requires unreleased measurements. The archive also retains three retired versions.
+These are practice cases and public examples. Of the 49 versions active at the time in the [score archive](data/audits/codex-52-task-effort-scores.csv), 27 lack complete public source and one hardware replay requires unreleased measurements. The archive also retains three retired versions.
+
+Run `python scripts/competition_scope.py` to inspect the archive. Both remaining band probes retire from ranking. Their development exports remain available. The 18 operating windows stay available for practice. Garnet is a hardware replay and option pricing is an encoding check. The other 27 versions need review before reuse. No historical grade changes.
 
 [Review a trajectory](docs/trajectory-review/) to trace a score back to recorded actions and grading checks. Start with the readout example or check any model and effort in the archive.
 

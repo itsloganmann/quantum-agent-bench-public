@@ -1,6 +1,9 @@
 # Calibration and decoder probes
 
-The [exporter](export.py) builds two tasks from a private seed.
+Future rankings exclude all five archived versions. The [exporter](export.py) supports
+`--split development` for two practice tasks. All nine recorded High settings tied
+at displayed precision on each of these tasks, at 65.99% and 66.69% respectively.
+See the [frozen inventory](../../../../scripts/competition_scope.py).
 
 - [Missing-detector recovery](tasks/detector-transfer-v4/instruction.md)
 - [Robust pulse retuning](tasks/pulse-retune-v4/instruction.md)
