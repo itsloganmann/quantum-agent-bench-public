@@ -1,4 +1,41 @@
-# Install and replay the public readout grader
+# Run the public readout grader
+
+The current source supports macOS with `/usr/bin/sandbox-exec` and Linux x86-64 or
+arm64 with Landlock ABI 3 or later and `libseccomp.so.2`. On Debian or Ubuntu
+the library package is `libseccomp2`. The host kernel must permit both filters.
+Use a dedicated virtual environment. The Linux process needs no root privileges,
+network access, user namespaces, or Docker socket. An unsupported worker must
+stop before it runs a solution. Use a different worker if isolation fails.
+
+```sh
+uv sync --locked --python 3.12 --link-mode copy
+uv run --locked python scripts/check_sandbox.py
+uv run --locked python scripts/check_readout.py
+env -u MISMATCH_SEED -u MISMATCH_ABLATE uv run --locked python -Im qec_drift.readout_drift.evaluate --quick --tier hard --report report.json
+```
+
+For Docker, build the wheel into an isolated virtual environment and run as the included
+non-root user. The container uses the host kernel.
+
+```sh
+docker build -t qab-check .
+docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges qab-check
+docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges qab-check python check_readout.py
+```
+
+For Slurm, build the environment on a compatible node at the same shared path.
+Run [the CPU check](../scripts/check_scoring.sbatch) from the checkout under the
+site's approved job process. This tests the assigned compute node. A login-node
+check alone cannot verify the compute node. The script requests no GPUs, starts
+no training and submits no jobs itself. Keep provider credentials and hidden data
+out of this environment. Apply the site's CPU, memory, time and process limits.
+These checks cover the offline scorer only. Use a dedicated worker with quotas for
+untrusted input. The readout solver can write only its bounded output file. On Linux
+it has a 3 GiB address space ceiling and respects stricter node limits. The general
+decoder runner supports child workers over private pipes. Shared semaphore pools
+that require writing to the host's /dev/shm are outside its Linux permissions.
+
+## Archived macOS release
 
 Download the [`qec-drift` 0.3.0 wheel](https://doi.org/10.5281/zenodo.24754604). It includes the grader and a calibration-only solution. The grader runs the solution in a separate process under `/usr/bin/sandbox-exec` on macOS.
 

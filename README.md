@@ -21,6 +21,22 @@ These are practice cases and public examples. Of the 49 active versions in the [
 
 [QAB Small](https://github.com/itsloganmann/qab-small) contains separate training and evaluation cases. The [preprint](site/preprint.pdf) describes the original benchmark.
 
+## Run the public Python grader
+
+Use a dedicated Python 3.12 environment on macOS or Linux. The package includes the
+[readout grader](envs/readout_drift/eval/harness.py), its [rubric](envs/readout_drift/eval/rubric.py),
+[decoder references](src/qec_drift/decoders/) and the [sandbox](src/qec_drift/agent/sandbox.py).
+
+```sh
+uv sync --locked --python 3.12 --link-mode copy
+uv run --locked python scripts/check_sandbox.py
+uv run --locked python scripts/check_readout.py
+```
+
+The second check grades the same eight published examples twice. It requires the
+same decisions, all rubric fields, zero errors and a score of 0.5000. See the
+[Linux, Docker and Slurm instructions](docs/readout-release.md) for host requirements.
+
 ## Software and licensing
 
 Logan Mann and Pranav Reddy, UC Santa Barbara.
