@@ -26,7 +26,14 @@ def toolchain():
         path = subprocess.check_output(
             [driver, "-print-prog-name=" + name], cwd="/", env={"PATH": "/usr/bin:/bin"}, text=True
         ).strip()
-        if not Path(path).is_absolute() or not Path(path).resolve().is_relative_to("/usr/lib"):
+        if (
+            not Path(path).is_absolute()
+            or not any(
+                Path(path).resolve().is_relative_to(root)
+                for root in ("/usr/lib/gcc", "/usr/libexec/gcc")
+            )
+            or Path(path).name != name
+        ):
             raise RuntimeError("Unexpected compiler helper")
         tools.append(Path(path))
     return [driver, "-shared"], [Path("/usr/include"), Path("/usr/lib/gcc")], tools
