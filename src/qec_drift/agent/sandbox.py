@@ -15,6 +15,7 @@ import signal
 import subprocess
 import sys
 import sysconfig
+import tempfile
 import time
 from collections.abc import Sequence
 from pathlib import Path
@@ -124,7 +125,7 @@ def _linux_config(work, read, write, fork, writable_work, tools=()):
 
 
 def _start(args, work, read, write, fork, writable_work, options, tools=()):
-    writable_roots = [p.resolve(strict=True) for p in (*write, work)]
+    writable_roots = [p.resolve(strict=True) for p in (*write, work)] if tools else []
     for tool in tools:
         program = tool.resolve(strict=True)
         if not program.is_file() or any(program.is_relative_to(root) for root in writable_roots):
@@ -264,3 +265,38 @@ def _kill_session(pid: int) -> None:
         os.killpg(pid, signal.SIGKILL)
     except ProcessLookupError:
         pass
+
+
+def isolated_stream(args, workdir, drive):
+    """Drive a single non-forking child. The caller controls when each input is released."""
+    work = Path(workdir).resolve(strict=True)
+    options = dict(
+        cwd=work,
+        start_new_session=True,
+        bufsize=0,
+        env=dict(
+            HOME=str(work),
+            TMPDIR=str(work),
+            PATH="/usr/bin:/bin",
+            OPENBLAS_NUM_THREADS="1",
+            OMP_NUM_THREADS="1",
+            MKL_NUM_THREADS="1",
+            VECLIB_MAXIMUM_THREADS="1",
+        ),
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    )
+    # Native plotting dependencies imported by pymatching need a disposable cache.
+    # Never grant writes to the solver source, input tree or a shared temp directory.
+    with tempfile.TemporaryDirectory(prefix="decoder-cache-") as tmp:
+        cache = Path(tmp).resolve()
+        options["env"].update(TMPDIR=str(cache), MPLCONFIGDIR=str(cache))
+        with _start(args, work, [cache], [cache], False, False, options) as proc:
+            try:
+                return drive(proc)
+            finally:
+                # This profile disallows fork. Reap an exited child before signalling it.
+                if proc.poll() is None:
+                    proc.kill()
+                proc.wait()

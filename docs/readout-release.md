@@ -77,3 +77,20 @@ directory with no network, submitted build scripts or user flags. The build limi
 30 seconds of wall time, 25 seconds of soft CPU time per process, 32 MiB per file and
 1 GiB of address space per process on Linux. macOS needs the Command Line Tools.
 The preflight tests both loading a valid extension and rejecting a private header.
+
+For a local causal decoder replay, run the following in the dedicated environment.
+
+```sh
+uv run --locked python -m qec_drift.agent.score submission/ /path/to/reference.npz
+```
+
+The frozen submission contains `decoder.py`, optional `decoder.cpp`, and optional
+host-provided `nominal.stim`, `train.npz`, `val.npz` and unlabeled `deploy.npz`.
+Keep the trusted batch separate. It contains a boolean matrix `det` and three
+aligned binary columns for logical truth `obs`, ordinary matching `ordinary` and
+a named comparison method `reference`. The operator must verify their common
+source and shot order. Only the current detector row is sent to `decode(det)`
+with shape (1, detectors). Commit one binary prediction before the next row.
+Two isolated processes must give identical predictions within 300 seconds each.
+An error aborts scoring. The output includes counts, error rate and paired
+differences. This is a new replay protocol and leaves the original batch results intact.
