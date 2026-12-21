@@ -133,8 +133,9 @@ def syscalls(sec, fork):
         rule("clone3", error | errno.ENOSYS)  # libc can retry using the inspectable clone ABI.
         # SCMP_CMP_EQ on PID 0 limits resource queries and changes to this process.
         rule("prlimit64", match=Match(0, 4, 0, 0))
-        # Only terminal status queries. Do not expose arbitrary device ioctls.
+        # Terminal status and CPython close-on-exec. No arbitrary device ioctls.
         rule("ioctl", match=Match(1, 4, 0x5401, 0))  # TCGETS
+        rule("ioctl", match=Match(1, 4, 0x5451, 0))  # FIOCLEX
         if fork:
             rule("fork")
             rule("vfork")

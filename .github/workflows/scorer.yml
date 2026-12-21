@@ -37,6 +37,7 @@ jobs:
         run: |
           if ! command -v strace; then sudo apt-get install -y strace; fi
           strace -f -qq -o "$RUNNER_TEMP/probe" .venv/bin/python -m pytest -q tests/test_portable_sandbox.py -k python_child || true
+          grep 'EPERM' "$RUNNER_TEMP/probe" | grep -oE 'ioctl\([0-9]+, [A-Za-z_0-9]+' | sort | uniq -c || true
           grep -E 'EPERM|EACCES' "$RUNNER_TEMP/probe" | grep -oE '^[0-9]+ +[a-z_0-9]+' | sort | uniq -c | tail -30
   container:
     runs-on: ubuntu-24.04
