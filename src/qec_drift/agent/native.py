@@ -36,7 +36,11 @@ def toolchain():
         ):
             raise RuntimeError("Unexpected compiler helper")
         tools.append(Path(path))
-    return [driver, "-shared"], [Path("/usr/include"), Path("/usr/lib/gcc")], tools
+    return (
+        [driver, "-shared", "-fno-use-linker-plugin"],
+        [Path("/usr/include"), Path("/usr/lib/gcc")],
+        tools,
+    )
 
 
 def build(work: Path, *, timeout: float = 30) -> bool:
