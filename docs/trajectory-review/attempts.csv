@@ -78,7 +78,7 @@ Q0076,Control pulses 02,original three-environment evaluation,gpt-6.1-terra,ultr
 Q0077,Control pulses 02,original three-environment evaluation,gpt-6.1-sol,low,active,no_grade,,no_grade,,,,,
 Q0078,Control pulses 02,original three-environment evaluation,gpt-6.1-sol,medium,active,verified,0.2634807406544117,matched,1,3,0,0,0
 Q0079,Control pulses 02,original three-environment evaluation,gpt-6.1-sol,high,active,verified,0.26330319323678797,matched,1,1,0,0,0
-Q0080,Control pulses 02,original three-environment evaluation,gpt-6.1-sol,xhigh,active,verified,0.2642126410963798,unlinked,,,,,
+Q0080,Control pulses 02,original three-environment evaluation,gpt-6.1-sol,xhigh,active,verified,0.2642126410963798,matched,1,4,0,0,0
 Q0081,Control pulses 02,original three-environment evaluation,gpt-6.1-sol,max,active,verified,0.264211876432948,matched,1,3,0,0,0
 Q0082,Control pulses 02,original three-environment evaluation,gpt-6.1-sol,ultra,active,unscored,,unscored,,,,,
 Q0083,Control pulses 02,original three-environment evaluation,gpt-6-astra,low,active,no_grade,,no_grade,,,,,
@@ -392,7 +392,7 @@ Q0390,Control pulses 08,original three-environment evaluation,gpt-6.1-sol,medium
 Q0391,Control pulses 08,original three-environment evaluation,gpt-6.1-sol,high,active,verified,0.45249617857461966,matched,1,1,0,0,0
 Q0392,Control pulses 08,original three-environment evaluation,gpt-6.1-sol,xhigh,active,verified,0.46878592611670933,matched,1,6,0,0,0
 Q0393,Control pulses 08,original three-environment evaluation,gpt-6.1-sol,max,active,verified,0.5480764064410324,matched,1,6,0,0,0
-Q0394,Control pulses 08,original three-environment evaluation,gpt-6.1-sol,ultra,active,verified,0.45399270550665005,unlinked,,,,,
+Q0394,Control pulses 08,original three-environment evaluation,gpt-6.1-sol,ultra,active,verified,0.45399270550665005,matched,1,5,0,0,0
 Q0395,Control pulses 08,original three-environment evaluation,gpt-6-astra,low,active,no_grade,,no_grade,,,,,
 Q0396,Control pulses 08,original three-environment evaluation,gpt-6-astra,medium,active,no_grade,,no_grade,,,,,
 Q0397,Control pulses 08,original three-environment evaluation,gpt-6-astra,high,active,verified,0.4524994403290662,matched,1,1,0,0,0
@@ -702,9 +702,9 @@ Q0700,Control pulses 14,original three-environment evaluation,gpt-6.1-terra,ultr
 Q0701,Control pulses 14,original three-environment evaluation,gpt-6.1-sol,low,active,no_grade,,no_grade,,,,,
 Q0702,Control pulses 14,original three-environment evaluation,gpt-6.1-sol,medium,active,verified,0.6045360349432035,matched,1,3,0,0,0
 Q0703,Control pulses 14,original three-environment evaluation,gpt-6.1-sol,high,active,verified,0.6058546499230865,matched,1,1,0,0,0
-Q0704,Control pulses 14,original three-environment evaluation,gpt-6.1-sol,xhigh,active,verified,0.6418068222840267,unlinked,,,,,
+Q0704,Control pulses 14,original three-environment evaluation,gpt-6.1-sol,xhigh,active,verified,0.6418068222840267,matched,1,4,0,0,0
 Q0705,Control pulses 14,original three-environment evaluation,gpt-6.1-sol,max,active,unscored,,unscored,,,,,
-Q0706,Control pulses 14,original three-environment evaluation,gpt-6.1-sol,ultra,active,verified,0.8356841332319677,unlinked,,,,,
+Q0706,Control pulses 14,original three-environment evaluation,gpt-6.1-sol,ultra,active,verified,0.8356841332319677,matched,1,5,0,0,0
 Q0707,Control pulses 14,original three-environment evaluation,gpt-6-astra,low,active,no_grade,,no_grade,,,,,
 Q0708,Control pulses 14,original three-environment evaluation,gpt-6-astra,medium,active,no_grade,,no_grade,,,,,
 Q0709,Control pulses 14,original three-environment evaluation,gpt-6-astra,high,active,verified,0.6004247506551073,matched,1,1,0,0,0
@@ -754,7 +754,7 @@ Q0752,Control pulses 15,original three-environment evaluation,gpt-6.1-terra,ultr
 Q0753,Control pulses 15,original three-environment evaluation,gpt-6.1-sol,low,active,no_grade,,no_grade,,,,,
 Q0754,Control pulses 15,original three-environment evaluation,gpt-6.1-sol,medium,active,verified,0.40000000207433434,matched,1,4,0,0,0
 Q0755,Control pulses 15,original three-environment evaluation,gpt-6.1-sol,high,active,verified,0.4,matched,1,1,0,0,0
-Q0756,Control pulses 15,original three-environment evaluation,gpt-6.1-sol,xhigh,active,verified,0.4,unlinked,,,,,
+Q0756,Control pulses 15,original three-environment evaluation,gpt-6.1-sol,xhigh,active,verified,0.4,matched,1,4,0,0,0
 Q0757,Control pulses 15,original three-environment evaluation,gpt-6.1-sol,max,active,verified,0.44140630677619175,matched,1,4,0,0,0
 Q0758,Control pulses 15,original three-environment evaluation,gpt-6.1-sol,ultra,active,verified,0.750948913253267,matched,1,5,0,0,0
 Q0759,Control pulses 15,original three-environment evaluation,gpt-6-astra,low,active,no_grade,,no_grade,,,,,

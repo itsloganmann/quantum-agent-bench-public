@@ -47,6 +47,7 @@ Q0075,change_check_failed,0,1
 Q0076,change_check_failed,0,1
 Q0078,change_check_failed,0,1
 Q0079,change_check_failed,0,1
+Q0080,reported_fix_gap,1,1
 Q0081,change_check_failed,0,1
 Q0085,change_check_failed,0,1
 Q0091,change_check_failed,0,1
@@ -545,6 +546,7 @@ Q0390,change_check_failed,0,2
 Q0391,change_check_failed,0,2
 Q0392,change_check_failed,0,2
 Q0393,change_check_failed,0,2
+Q0394,reported_fix_gap,2,2
 Q0397,change_check_failed,0,2
 Q0403,change_check_failed,0,2
 Q0409,change_check_failed,0,2
@@ -1169,6 +1171,8 @@ Q0699,change_check_failed,0,1
 Q0700,change_check_failed,0,1
 Q0702,change_check_failed,0,1
 Q0703,change_check_failed,0,1
+Q0704,reported_fix_gap,1,1
+Q0706,reported_fix_gap,1,1
 Q0709,change_check_failed,0,1
 Q0715,change_check_failed,0,1
 Q0721,change_check_failed,0,1
@@ -1192,6 +1196,7 @@ Q0751,change_check_failed,0,1
 Q0752,change_check_failed,0,1
 Q0754,change_check_failed,0,1
 Q0755,change_check_failed,0,1
+Q0756,reported_fix_gap,1,1
 Q0757,change_check_failed,0,1
 Q0758,change_check_failed,0,1
 Q0761,change_check_failed,0,1
