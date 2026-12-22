@@ -305,23 +305,46 @@ def verify(matrix, attempts, events, checks, readout, commitments):
         "Readout cohort",
     )
     pairs = Counter()
-    alarms = lower = misses = 0
+    # The same stable case and starting classifier are used for every setting.
+    outcomes_by_alarm = {0: Counter(), 1: Counter()}
+    higher_after_alarm = set()
+    alarms = misses = 0
     for r in readout:
         k = r["id"]
         alarm, miss = int(r["false_alarm"]), int(r["missed_shift"])
         before, after = Decimal(r["installed_error"]), Decimal(r["submitted_error"])
         require(
-            0 <= before <= 1 and 0 <= after <= 1 and alarm in (0, 1) and miss in (0, 1),
+            before.is_finite()
+            and before == Decimal("0.041500")
+            and after.is_finite()
+            and 0 <= after <= 1
+            and alarm in (0, 1) and miss in (0, 1),
             k + " readout values",
         )
         require(
             evidence[k]["change_check_failed"] == (alarm + miss, 2),
             k + " change checks",
         )
+        # Swapping two rows can preserve all totals and invalidate a worked example.
+        if k == "Q2186":
+            require(
+                (alarm, miss) == (1, 1) and after - before == Decimal("-0.000375"),
+                k + " worked example",
+            )
+        if k == "Q2229":
+            require((alarm, miss) == (0, 1), k + " worked example")
+        direction = "lower" if after < before else "higher" if after > before else "tied"
+        outcomes_by_alarm[alarm][direction] += 1
+        if alarm and direction == "higher":
+            higher_after_alarm.add(k)
         pairs[alarm, miss] += 1
         alarms += alarm
-        lower += int(alarm and after < before)
         misses += miss
+    lower = outcomes_by_alarm[1]["lower"]
+    require(
+        higher_after_alarm == {"Q2206"},
+        "Expected a strict increase only for Q2206 among false alarms",
+    )
     require(
         pairs == {(0, 0): 6, (0, 1): 2, (1, 0): 15, (1, 1): 3} and lower == 17,
         "Readout decision pairs",
@@ -346,6 +369,13 @@ def verify(matrix, attempts, events, checks, readout, commitments):
         f"Readout 13 pairs by (false_alarm, missed_shift): {dict(sorted(pairs.items()))}. "
         f"Both correct: {pairs[0, 0]}/{len(ids)}."
     )
+    for flag, label in ((1, "False alarm"), (0, "No false alarm")):
+        counts = outcomes_by_alarm[flag]
+        print(
+            f"{label} on the stable case ({sum(counts.values())} attempts). "
+            f"Assignment error relative to the installed rule "
+            f"({counts['lower']} lower, {counts['tied']} tied, {counts['higher']} higher)."
+        )
     for failed in (True, False):
         n = decoder[failed, True]
         total = n + decoder[failed, False]
@@ -393,6 +423,12 @@ def main():
                 print(" | ".join(subset[0].keys()))
                 for row in subset:
                     print(" | ".join(row.values()))
+                    if name == "readout-13":
+                        delta = Decimal(row["submitted_error"]) - Decimal(row["installed_error"])
+                        print(
+                            f"{args.id} stable assignment error changed by "
+                            f"{100 * delta:+.4f} percentage points."
+                        )
 
 
 if __name__ == "__main__":

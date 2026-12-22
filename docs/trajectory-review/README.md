@@ -23,6 +23,8 @@ This audit uses the [frozen scores at 33148b4](https://github.com/itsloganmann/q
 
 All 26 graded Readout 13 settings now have verified log links. The [earlier review](https://github.com/itsloganmann/quantum-agent-bench-public/blob/d6f5158ed847720a39343b84c0629006fcc2f455/docs/trajectory-review/readout-13.csv) covered 18. To reproduce the opening claim, count rows with `false_alarm = 1`. Within that subset count rows where `submitted_error < installed_error`. Q2206 is the exception. Then sum `missed_shift` independently to find the five misses on the shifted case. Both error columns refer only to the stable case. They measure assignment mistakes. A physical flip rate would require separate evidence.
 
+Run `python3 docs/trajectory-review/check.py Q2186` to see the stable-case error change in percentage points. The checker subtracts the installed error of 0.041500 from each submitted error and multiplies by 100. A negative value means fewer assignment errors. Run it with `Q2206` to see the increase. The two change decisions are checked separately from this difference.
+
 ### Did the same attempt get both decisions right?
 
 Each row in the [readout file](readout-13.csv) covers a stable case and a shifted case. Group rows by the two flags. Only **6 of 26** graded settings got both decisions right. For example, Q2229 correctly left the stable case labeled unchanged but missed the shift in the other case.
