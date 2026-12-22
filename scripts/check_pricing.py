@@ -36,6 +36,13 @@ def price_only(case):
     return circuit
 
 
+def swapped_bins(case):
+    """Swap two zero-payoff bins, keeping all conditional payoffs and the price intact."""
+    weights = case["probabilities"].copy()
+    weights[0], weights[1] = weights[1], weights[0]
+    return build_circuit({**case, "probabilities": weights})
+
+
 def compiled(builder):
     def build(case):
         return transpile(
@@ -49,6 +56,30 @@ def compiled(builder):
 
 
 class PricingTest(unittest.TestCase):
+    def test_same_price_different_index_probabilities(self):
+        for i, case in enumerate(PUBLIC):
+            with self.subTest(case=case["case_id"]):
+                self.assertLessEqual(case["spot_grid"][1], case["strike"])
+                first, second = case["probabilities"][:2]
+                self.assertNotEqual(first, second)
+                seed = 20261209 + i
+                reference = compare(compiled(build_circuit), case, seed)
+                swapped = compare(compiled(swapped_bins), case, seed)
+                target = case["discount"] * mean_payoff(case)
+                for result in (reference, swapped):
+                    self.assertAlmostEqual(result["ideal_circuit_price"], target, places=10)
+                    self.assertAlmostEqual(result["conditional_payoff_mae"], 0, places=10)
+
+                # With the same sampling error and gate cost, only the index penalty changes.
+                for key in ("simulated_mean_absolute_price_error", "two_qubit_gates"):
+                    self.assertEqual(swapped[key], reference[key])
+                moved = abs(first - second)
+                self.assertAlmostEqual(swapped["index_total_variation"], moved, places=10)
+                self.assertGreater(reference["score"], 0)
+                self.assertAlmostEqual(
+                    swapped["score"], reference["score"] * (1 - moved), places=10
+                )
+
     def test_same_price_different_conditional_payoffs(self):
         self.assertEqual({len(case["spot_grid"]) for case in PUBLIC}, {4, 8})
         for i, case in enumerate(PUBLIC):
