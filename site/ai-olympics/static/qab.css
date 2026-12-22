@@ -1,0 +1,118 @@
+/* Match the Quantum Agent Bench palette, typography and theme preference. */
+:root {
+  --bg: #0e0f11;
+  --panel: #131518;
+  --sheet: #17191c;
+  --ink: #ece9e2;
+  --muted: #aaa69c;
+  --line: #292b2f;
+  --edge: #3d3f44;
+  --accent: #d8b25a;
+  --fill: #d8b25a;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --title: 500 24px/1.15 var(--mono);
+  --width: min(1240px, 100% - 40px);
+  font: 400 15px/1.55 "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f3ec;
+  --panel: #fffdf8;
+  --sheet: #ece9df;
+  --ink: #1b1a17;
+  --muted: #55524a;
+  --line: #dcd8cb;
+  --edge: #b9b4a5;
+  --accent: #7d5c10;
+  --fill: #d2a945;
+}
+header, nav.open { background: var(--bg) }
+.bar, nav, .tools { gap: 22px }
+.bar { height: 52px }
+.bar, nav a, .brand, .tools a, nav .return:after, .eyebrow, .simulation, .btn, .select, .link, th, footer {
+  font: 500 12.5px/1.4 var(--mono);
+}
+.bar, .eyebrow, .simulation, th { text-transform: uppercase; letter-spacing: .04em }
+.brand { gap: 10px }
+.brand img { width: 22px }
+nav a, .tools a, .hero p, .facts, .lead, .padded p, .back, .card > svg,
+.decision b, #moments button, .meta b, .rank { color: var(--muted) }
+nav .active:after { height: 2px }
+#theme { border: 1px solid var(--edge); padding: 3px 9px; color: var(--muted); font-size: 11.5px }
+#theme:hover { color: var(--ink) }
+.simulation {
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  padding: 7px 20px;
+  text-align: center;
+  font-size: 11px;
+}
+.season { display: none }
+.hero, .panel, .thumb, .btn, .select, .select select, .slides button:before, .place { border-radius: 0 }
+.select, .btn { border: 1px solid var(--edge); background: transparent }
+.select option { background: var(--panel) }
+.select svg { color: var(--muted) }
+.btn { height: 38px; padding: 0 13px; gap: 8px }
+.btn:hover:not(:disabled) { border-color: var(--ink) }
+.primary, .primary:hover:not(:disabled), #toggle { background: var(--fill); border-color: var(--fill); color: #17130a }
+.primary:hover:not(:disabled) { filter: brightness(1.08) }
+.hero { min-height: 0; box-shadow: none; background: transparent; display: grid; grid-template-columns: 40% 1fr; gap: 34px }
+.hero:after { display: none }
+.heroinner { padding: 16px 0; grid-area: 1/1 }
+.poster { position: static; grid-area: 1/2; width: 100%; aspect-ratio: 2.1; border: 1px solid var(--edge) }
+.carousel { padding: 4px 8px; right: 12px; bottom: 12px; background: #0e0f11c9; color: #ece9e2; --accent: #d8b25a }
+.carousel .circle { width: 32px; height: 32px; border-radius: 0 }
+.eyebrow { font-size: 12px; color: var(--accent) }
+.hero h1, h1 { font: 500 clamp(28px,3.3vw,40px)/1.12 var(--mono); letter-spacing: -.01em }
+.hero p { font-size: 16.5px; letter-spacing: normal }
+.facts { margin: 20px 0 26px; flex-wrap: wrap; gap: 12px }
+.facts span + span { border-color: var(--edge); padding-left: 12px }
+.buttons { gap: 8px }
+.split { padding-top: 26px; margin-top: 28px; border-top: 1px solid var(--line) }
+h2, h3 { font-size: clamp(16px,1.55vw,21px); letter-spacing: .01em }
+.heading { min-height: 34px; margin-bottom: 12px }
+.heading .select { height: 32px }
+th, .caption, .decision[aria-pressed="true"], .board tr:hover, .card:hover { background: var(--sheet) }
+th { font-size: 11px }
+td, .rank, .board td:last-child, #counter { font: 500 14px var(--mono) }
+.person, .card strong { font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 600 }
+.m0 { color: var(--accent) }
+.scene, .thumb span { color: #fff; --accent: #d8b25a }
+.place { font-family: var(--mono) }
+.matrix a { background: linear-gradient(90deg, var(--accent) var(--value), var(--edge) 0) bottom/100% 3px no-repeat }
+@media (max-width: 1080px) {
+  .hero { grid-template-columns: 44% 1fr; gap: 20px }
+  .poster { aspect-ratio: 1.6 }
+  .bar, nav, .tools { gap: 15px }
+  .heading { flex-wrap: wrap }
+}
+@media (max-width: 920px) {
+  nav.open { top: 52px; gap: 0 }
+  .hero { grid-template-columns: 1fr; gap: 20px }
+  .poster { grid-area: 1/1; aspect-ratio: 2.3 }
+  .heroinner { grid-area: 2/1; padding: 0 }
+  .carousel { top: 10px; bottom: auto; right: 10px }
+  .facts { margin: 10px 0 18px }
+}
+@media (max-width: 620px) {
+  :root { --width: calc(100% - 32px) }
+  .simulation { font-size: 10px; padding: 6px 16px; text-align: left }
+  .hero { gap: 16px }
+  .hero p { font-size: 15px; min-height: 0 }
+  .poster { aspect-ratio: 1.8 }
+  .hero h1 { font-size: 30px }
+  .hero .btn { padding: 0 9px; font-size: 12px }
+  .facts, .facts span { gap: 6px }
+  .facts span + span { padding-left: 6px }
+  .split { padding-top: 18px; margin-top: 22px }
+  .heading .select, .link { font-size: 11px }
+  .heading { gap: 8px }
+  .bar, .tools { gap: 10px }
+  td, .rank, .board td:last-child { font-size: 12px }
+}
+@media (max-width: 365px) {
+  .hero .btn svg, .facts svg { display: none }
+  .brand { font-size: 11px }
+}

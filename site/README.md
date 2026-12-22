@@ -30,3 +30,13 @@ publication date, byline, reading time and a short preview. Keep the heading,
 cover and description consistent with the article. Use the existing theme key
 and canary notice. Check the article, return link and source links at phone
 and desktop widths. No site generator or build step is required.
+
+## AI Olympics preview
+
+The AI Olympics link opens `/ai-olympics/`. Serve the whole site directory.
+The viewer reads static JSON files. It needs no service, keys or build step.
+All 40 games use scripted players. The model names are display labels.
+Keep these simulations separate from the QAB results and leaderboard.
+
+Check both themes, open a replay, share a round, reload the shared link
+and return to Quantum Agent Bench. Check a phone and desktop before deployment.
