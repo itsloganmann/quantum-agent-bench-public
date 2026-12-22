@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import runpy
 import subprocess
 import sys
 import tomllib
@@ -68,6 +69,28 @@ def test_separate_windows_base_rates_and_actions(task):
     assert score.grade(truth, json.dumps(best))["score"] == pytest.approx(rates["best_per_window"])
     assert score.grade(truth, json.dumps(nominal))["score"] == pytest.approx(rates["nominal"])
     assert score.grade(truth, "{}")["score"] == 0
+
+
+@pytest.mark.parametrize("task", fixtures.TASKS)
+def test_practice_pair_matches_public_generator(task):
+    """The two images must build observations and answers for the same practice case."""
+    package = Path(__file__).resolve().parents[1] / "tasks" / f"{task}-operating-windows-v2"
+    agent = package / "environment"
+    verifier = package / "tests"
+    seed = "practice/harbor-v1"
+
+    # Inspect the build instructions without running commands from a Dockerfile.
+    for directory, index in ((agent, 0), (verifier, 1)):
+        lines = (directory / "Dockerfile").read_text().splitlines()
+        calls = [line for line in lines if line.startswith("RUN ") and "generate(" in line]
+        assert len(calls) == 1
+        assert f'generate("{task}", "{seed}")[{index}]' in calls[0]
+
+    simulator = agent / "simulator.py"
+    assert simulator.read_bytes() == (verifier / "simulator.py").read_bytes()
+    generate = runpy.run_path(str(simulator))["generate"]
+    _, observations, reference = fixtures.generate(task, seed)
+    assert generate(task, seed) == (observations, reference)
 
 
 def test_grader_attributes_the_observed_loss_without_changing_credit():
