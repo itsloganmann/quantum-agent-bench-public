@@ -12,7 +12,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 MATRIX = ROOT.parents[1] / "data/audits/codex-52-task-effort-scores.csv"
 RETIRED = {"pulse-budget-v4", "readout-window-v3", "pqc-migration-v5"}
+HEADROOM = MATRIX.with_name("qec-headroom-by-condition-c5b0cf3.csv")
 PINS = {
+    "headroom": "ae7dbabc75baa9139209d6649515ff5904dbbd435f6053898dfbd9ebeca656fa",
     "matrix": "92ff13a1ab0031beb472c9d17522b22802f93977f045cb595b70df101d7de161",
     "attempts.csv": "6bc75dd6eb918d02f3fda277f55cd85a91669959ce622718e482ccf49ecba015",
     "checks.csv": "747af511c5759cf8b1ec90152689977f6fe321d066221d4dc0a542b64af7a422",
@@ -41,6 +43,36 @@ def grouped(rows):
     for r in rows:
         groups[r["id"]].append(r)
     return groups
+
+
+def decoder_references():
+    # This older table supplies task constants only. Its grade counts belong
+    # to a different snapshot and must never enter the linked cohort.
+    rows = read(HEADROOM, "headroom")
+    refs = {
+        row["task"]: (
+            int(row["shots_per_grade"]),
+            int(row["ordinary_errors"]),
+            int(row["best_archived_non_oracle_errors"]),
+        )
+        for row in rows
+    }
+    require(len(rows) == len(refs) == 15, "Decoder reference coverage")
+    return refs
+
+
+def decoder_comparison(attempt, logical_errors, references):
+    """Recount a linked grade. Never invert a floored score to guess errors."""
+    k = attempt["id"]
+    errors, shots = logical_errors
+    expected, ordinary, stronger = references[attempt["task"]]
+    require(
+        shots == expected == 300000 and 0 < stronger < ordinary <= shots,
+        k + " decoder reference",
+    )
+    score = max(Decimal(0), Decimal(ordinary - errors) / ordinary)
+    require(abs(score - Decimal(attempt["score"])) <= Decimal("1e-8"), k + " decoder score")
+    return errors, shots, ordinary, stronger
 
 
 def verify(matrix, attempts, events, checks, readout, commitments):
@@ -147,7 +179,10 @@ def verify(matrix, attempts, events, checks, readout, commitments):
         >= {"Q0082", "Q0446"},
         "Unscored pulse recoveries",
     )
+    references = decoder_references()
     decoder = Counter()
+    outcomes = Counter()
+    comparisons = {}
     evidence = {}
     for k, a in linked.items():
         seq = steps[k]
@@ -237,14 +272,15 @@ def verify(matrix, attempts, events, checks, readout, commitments):
             }
             require(
                 set(counts) == flags | {"logical_errors"}
-                and counts["logical_errors"][1] == 300000
                 and all(counts[c][1] == 1 for c in flags),
                 k + " decoder",
             )
-            decoder[
-                any(s["status"] == "failed" for s in tools),
-                all(counts[c][0] for c in flags),
-            ] += 1
+            comparisons[k] = decoder_comparison(a, counts["logical_errors"], references)
+            errors, _, _, stronger = comparisons[k]
+            passed = all(counts[c][0] for c in flags)
+            decoder[any(s["status"] == "failed" for s in tools), passed] += 1
+            difference = errors - stronger
+            outcomes[passed, (difference > 0) - (difference < 0)] += 1
     require(
         decoder
         == {
@@ -317,9 +353,15 @@ def verify(matrix, attempts, events, checks, readout, commitments):
         print(
             f"Decoder attempts {label} a recorded tool failure: {n}/{total} passed all five checks."
         )
+    print("Linked decoder attempts by errors relative to the stronger archived reference")
+    for passed in (True, False):
+        label = "passed all five checks" if passed else "missed at least one check"
+        fewer, equal, more = (outcomes[passed, sign] for sign in (-1, 0, 1))
+        print(f"{fewer + equal + more} {label} ({fewer} fewer, {equal} equal, {more} more)")
     print(
         "Verified public consistency only. Raw submissions, event content and private grades were not replayed."
     )
+    return comparisons
 
 
 def main():
@@ -336,9 +378,14 @@ def main():
         name: read(ROOT / (name + ".csv"), name + ".csv")
         for name in ("attempts", "events", "checks", "readout-13", "commitments")
     }
-    verify(read(args.matrix), *tables.values())
+    comparisons = verify(read(args.matrix), *tables.values())
     if args.id:
         require(args.id in {v["id"] for v in tables["attempts"]}, "Unknown cell ID")
+        if args.id in comparisons:
+            errors, shots, ordinary, stronger = comparisons[args.id]
+            print(f"\n{args.id} had {errors} errors in {shots} shots")
+            print(f"Savings against ordinary matching ({ordinary}) = {ordinary - errors:+d}")
+            print(f"Savings against the stronger reference ({stronger}) = {stronger - errors:+d}")
         for name, rows in tables.items():
             subset = [r for r in rows if r["id"] == args.id]
             if subset:
