@@ -8,6 +8,17 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 RULES = ["fix", "fix", "diagnosis_only", "fix"] + ["control"] * 4
+EXPECTED_SUMMARY = {
+    "score": 0.5,
+    "false_alarm_rate": 0.0,
+    "miss_rate": 1.0,
+    "n_fix": RULES.count("fix"),
+    "n_diagnosis_only": RULES.count("diagnosis_only"),
+    "n_control": RULES.count("control"),
+    "errors": 0,
+    "tier": "hard",
+    "rubric": "readout_drift/rubric-v1",
+}
 
 
 def expected_rubric(rule):
@@ -43,11 +54,17 @@ def check(dest):
     )
     report = json.loads(dest.read_text())
     rows = report["instances"]
+    summary = report.get("summary")
     if (
         result.stdout.strip() != "0.5000"
-        or report["summary"]["errors"] != 0
+        or report.get("score") != EXPECTED_SUMMARY["score"]
+        or not isinstance(summary, dict)
+        # In Python, JSON booleans compare equal to the numbers 0 and 1.
+        or any(
+            isinstance(summary.get(key), bool) or summary.get(key) != expected
+            for key, expected in EXPECTED_SUMMARY.items()
+        )
         or [r["seed"] for r in rows] != [4001, 4004, 4006, 4009, 4016, 4017, 4018, 4019]
-        or report["summary"]["rubric"] != "readout_drift/rubric-v1"
         or [r["rule"] for r in rows] != RULES
         or any(r["changed"] is not False or r["reported"] != {} for r in rows)
         or [r["rubric"] for r in rows] != [expected_rubric(rule) for rule in RULES]
