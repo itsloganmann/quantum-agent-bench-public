@@ -46,6 +46,13 @@ def matches_reference(actual, expected):
     return actual == expected
 
 
+def unique_fields(pairs):
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise RuntimeError("Duplicate field in public readout report")
+    return record
+
+
 def check(dest):
     env = {k: v for k, v in os.environ.items() if not k.startswith("MISMATCH_")}
     result = subprocess.run(
@@ -65,7 +72,7 @@ def check(dest):
         env=env,
         timeout=180,
     )
-    report = json.loads(dest.read_text())
+    report = json.loads(dest.read_text(), object_pairs_hook=unique_fields)
     rows = report["instances"]
     summary = report.get("summary")
     if (
@@ -78,7 +85,7 @@ def check(dest):
         )
         or [r["seed"] for r in rows] != [4001, 4004, 4006, 4009, 4016, 4017, 4018, 4019]
         or [r["rule"] for r in rows] != RULES
-        or any(r["changed"] is not False or r["reported"] != {} for r in rows)
+        or any("error" in r or r["changed"] is not False or r["reported"] != {} for r in rows)
         or any(
             not matches_reference(row.get("score"), int(rule == "control"))
             or not matches_reference(row.get("rubric"), expected_rubric(rule))

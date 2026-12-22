@@ -48,6 +48,25 @@ def test_replay_accepts_extra_summary_metadata(tmp_path, report):
     assert check_readout.check(dest)["summary"] == report["summary"]
 
 
+@pytest.mark.parametrize("error", ["solver failed", ""])
+def test_zero_errors_requires_every_case_to_be_error_free(tmp_path, report, error):
+    report["instances"][-1]["error"] = error
+    dest = tmp_path / "report.json"
+    dest.write_text(json.dumps(report))
+    with pytest.raises(RuntimeError, match="Public reference replay"):
+        check_readout.check(dest)
+
+
+@pytest.mark.parametrize("field", ["score", "errors", "seed"])
+def test_replay_rejects_duplicate_fields(tmp_path, report, field):
+    # Put the expected value last so a permissive JSON reader would hide the conflict.
+    key = json.dumps(field) + ":"
+    dest = tmp_path / "report.json"
+    dest.write_text(json.dumps(report).replace(key, f"{key} -1, {key}", 1))
+    with pytest.raises(RuntimeError, match="Duplicate"):
+        check_readout.check(dest)
+
+
 @pytest.mark.parametrize(
     ("field", "value"),
     [
