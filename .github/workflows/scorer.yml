@@ -5,6 +5,7 @@ on:
       - ".github/workflows/scorer.yml"
       - ".dockerignore"
       - "Dockerfile"
+      - "data/audits/codex-52-task-effort-scores.csv"
       - "src/**"
       - "envs/readout_drift/**"
       - "scripts/**"
