@@ -23,7 +23,21 @@ packages = ["src/qec_drift"]
 "envs/readout_drift" = "qec_drift/readout_drift"
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src/qec_drift", "envs/readout_drift", "scripts", "tests"]
+# Archive and practice checks require a full checkout. Ship only the grader suite.
+include = [
+    "/src/qec_drift",
+    "/envs/readout_drift",
+    "/uv.lock",
+    "/docs/readout-release.md",
+    "/scripts/check_readout.py",
+    "/scripts/check_sandbox.py",
+    "/scripts/check_scoring.sbatch",
+    "/tests/test_*readout*.py",
+    "/tests/test_native_build.py",
+    "/tests/test_paired_receipts.py",
+    "/tests/test_portable_sandbox.py",
+    "/tests/test_score.py",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

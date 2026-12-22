@@ -39,6 +39,10 @@ The second check grades the same eight published examples twice. It requires the
 same decisions, all rubric fields, zero errors and a score of 0.5000. See the
 [Linux, Docker and Slurm instructions](docs/readout-release.md) for host requirements.
 
+The Python source archive includes the lockfile, host checks and grader tests.
+Run `uv run --locked python -m pytest -q` there to test the standalone grader.
+Use a full checkout for the score archive, practice tasks and repository-wide tests.
+
 ## Software and licensing
 
 Logan Mann and Pranav Reddy, UC Santa Barbara.
