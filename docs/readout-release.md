@@ -61,9 +61,35 @@ Pass `--solution /path/to/solution.py` to grade a different submission.
 
 The grader regenerates the public cases from their seeds. Kaggle distributes the
 [version 1 synthetic inputs](https://www.kaggle.com/datasets/loganmann24/quantum-agent-bench-synthetic-readout/versions/1)
-under CC BY 4.0. The
-[original fixed replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip)
-pins its own source and documents the expected case-level results.
+under CC BY 4.0.
+
+The [original fixed replay](https://qab-replay-43dae2.pages.dev/review/43dae23fb4b5/quantum-agent-bench-readout-replay.zip)
+includes `reference-outcomes.json`. If its source downloads are unavailable, use
+the **0.3.0 wheel and bundled solution** above. To check more than the average,
+compare `report.json` with the archive's `full_normalized_report_sha256`.
+Run this in the same directory after grading. It drops only the per-case run
+times and keeps the cases in order.
+
+```sh
+uv run --locked --python 3.12.13 python - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+
+report = json.loads(Path("report.json").read_text(encoding="utf-8"))
+for case in report["instances"]:
+    del case["runtime_s"]
+normalized = json.dumps(report, sort_keys=True, separators=(",", ":")).encode()
+expected = "05f6d24013a40e3d9b5b2a98df0af3abc5563f28891c2da2c4cfb3ff68a994a0"
+actual = hashlib.sha256(normalized).hexdigest()
+if actual != expected:
+    raise SystemExit(f"Readout report mismatch: {actual}")
+print("Matched the eight archived readout cases.")
+PY
+```
+
+A match verifies the recorded outputs for these eight cases. The packaged
+solution and the original response have different file hashes.
 
 See [LICENSE](../LICENSE) and [NOTICE](../NOTICE) for the software license and scope.
 
