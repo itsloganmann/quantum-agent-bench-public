@@ -155,6 +155,34 @@ def paired(prediction, truth, references, *, detections=None):
     )
 
 
+def _check_breakdown(item):
+    """Every reference must describe a possible pairing with the reported errors."""
+    shots, errors = item["shots"], item["errors"]
+    if "error_rate" in item:
+        rate = item["error_rate"]
+        if type(rate) not in (float, int) or rate != errors / shots:
+            raise ValueError("Inconsistent counts and error rate")
+
+    comparisons = item.get("comparisons")
+    if not isinstance(comparisons, dict) or not comparisons:
+        raise ValueError("Missing paired comparisons")
+    fields = ("errors", "fixed", "introduced", "net_saved", "disagreements")
+    for row in comparisons.values():
+        if not isinstance(row, dict) or any(type(row.get(k)) is not int for k in fields):
+            raise ValueError("Missing paired counts")
+        other, fixed, added = row["errors"], row["fixed"], row["introduced"]
+        # A fix consumes a reference error. A new error consumes a reference success.
+        if (
+            not 0 <= fixed <= other <= shots
+            or not 0 <= added <= shots - other
+            or errors != other - fixed + added
+            or row["net_saved"] != fixed - added
+            or row["disagreements"] != fixed + added
+            or row.get("identical_predictions") is not (fixed + added == 0)
+        ):
+            raise ValueError("Inconsistent counts in paired comparison")
+
+
 def compare_runs(candidate, reference):
     """Positive savings mean fewer candidate errors than reference errors."""
     for record in (candidate, reference):
@@ -177,12 +205,15 @@ def compare_runs(candidate, reference):
             or not 0 <= item["errors"] <= item["shots"]
         ):
             raise ValueError("Missing causal evidence")
+        _check_breakdown(item)
     a, b = candidate["paired"], reference["paired"]
     if a["batch_sha256"] != b["batch_sha256"] or a["shots"] != b["shots"]:
         raise ValueError("Different ordered shots")
     same = a["prediction_sha256"] == b["prediction_sha256"]
     if same and a["errors"] != b["errors"]:
         raise ValueError("Inconsistent counts for identical predictions")
+    if not same and a["errors"] == b["errors"] and a["errors"] in (0, a["shots"]):
+        raise ValueError("Binary predictions must agree at zero or full error")
     return {
         "shots": a["shots"],
         "net_saved": b["errors"] - a["errors"],
