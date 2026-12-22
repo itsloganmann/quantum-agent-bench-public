@@ -74,3 +74,21 @@ def test_replay_rejects_inconsistent_report(tmp_path, report, field, value):
     dest.write_text(json.dumps(report))
     with pytest.raises(RuntimeError, match="Public reference replay"):
         check_readout.check(dest)
+
+
+@pytest.mark.parametrize(("index", "value"), [(0, False), (4, True)])
+def test_replay_rejects_boolean_case_scores(tmp_path, report, index, value):
+    report["instances"][index]["score"] = value
+    dest = tmp_path / "report.json"
+    dest.write_text(json.dumps(report))
+    with pytest.raises(RuntimeError, match="Public reference replay"):
+        check_readout.check(dest)
+
+
+@pytest.mark.parametrize(("key", "value"), [("v", True), ("w", False), ("gate", 1)])
+def test_replay_distinguishes_rubric_numbers_from_flags(tmp_path, report, key, value):
+    report["instances"][0]["rubric"]["valid_answer"][key] = value
+    dest = tmp_path / "report.json"
+    dest.write_text(json.dumps(report))
+    with pytest.raises(RuntimeError, match="Public reference replay"):
+        check_readout.check(dest)

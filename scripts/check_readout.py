@@ -33,6 +33,19 @@ def expected_rubric(rule):
     }
 
 
+def matches_reference(actual, expected):
+    """Compare numeric values without treating JSON flags as 0 or 1."""
+    if isinstance(expected, dict):
+        return (
+            isinstance(actual, dict)
+            and actual.keys() == expected.keys()
+            and all(matches_reference(actual[k], v) for k, v in expected.items())
+        )
+    if isinstance(actual, bool) or isinstance(expected, bool):
+        return actual is expected
+    return actual == expected
+
+
 def check(dest):
     env = {k: v for k, v in os.environ.items() if not k.startswith("MISMATCH_")}
     result = subprocess.run(
@@ -59,16 +72,18 @@ def check(dest):
         result.stdout.strip() != "0.5000"
         or report.get("score") != EXPECTED_SUMMARY["score"]
         or not isinstance(summary, dict)
-        # In Python, JSON booleans compare equal to the numbers 0 and 1.
         or any(
-            isinstance(summary.get(key), bool) or summary.get(key) != expected
+            not matches_reference(summary.get(key), expected)
             for key, expected in EXPECTED_SUMMARY.items()
         )
         or [r["seed"] for r in rows] != [4001, 4004, 4006, 4009, 4016, 4017, 4018, 4019]
         or [r["rule"] for r in rows] != RULES
         or any(r["changed"] is not False or r["reported"] != {} for r in rows)
-        or [r["rubric"] for r in rows] != [expected_rubric(rule) for rule in RULES]
-        or [r["score"] for r in rows] != [0] * 4 + [1] * 4
+        or any(
+            not matches_reference(row.get("score"), int(rule == "control"))
+            or not matches_reference(row.get("rubric"), expected_rubric(rule))
+            for row, rule in zip(rows, RULES, strict=True)
+        )
     ):
         raise RuntimeError("Public reference replay differs from the published example")
     for row in rows:
