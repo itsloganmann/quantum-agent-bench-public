@@ -32,7 +32,7 @@ include = [
     "/scripts/check_readout.py",
     "/scripts/check_sandbox.py",
     "/scripts/check_scoring.sbatch",
-    "/tests/test_*readout*.py",
+    "/tests/test_check_readout.py",
     "/tests/test_native_build.py",
     "/tests/test_paired_receipts.py",
     "/tests/test_portable_sandbox.py",
