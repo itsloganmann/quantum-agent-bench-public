@@ -13,10 +13,14 @@ def unique(pairs):
     return result
 
 
+def reject_constant(token):
+    raise ValueError(f"Invalid JSON constant: {token}")
+
+
 def grade(reference, raw):
     failure = None
     try:
-        answers = json.loads(raw, object_pairs_hook=unique)
+        answers = json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant)
     except RecursionError:
         answers = None
         failure = "JSON nesting too deep"
