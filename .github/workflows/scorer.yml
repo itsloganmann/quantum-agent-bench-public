@@ -7,6 +7,7 @@ on:
       - "Dockerfile"
       - "data/audits/codex-52-task-effort-scores.csv"
       - "src/**"
+      - "tasks/european-call-pricing-v0/**"
       - "envs/readout_drift/**"
       - "scripts/**"
       - "tests/**"
@@ -36,6 +37,7 @@ jobs:
       - run: uv sync --locked --python 3.12 --link-mode copy
       - run: uv run --locked python scripts/check_sandbox.py
       - run: uv run --locked python scripts/check_readout.py
+      - run: uv run --script scripts/check_pricing.py
       - run: uv build --wheel
       - run: uv run --locked python -m pytest -q
   container:
