@@ -8,6 +8,17 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 RULES = ["fix", "fix", "diagnosis_only", "fix"] + ["control"] * 4
+EXPECTED_SUMMARY = {
+    "score": 0.5,
+    "false_alarm_rate": 0.0,
+    "miss_rate": 1.0,
+    "n_fix": RULES.count("fix"),
+    "n_diagnosis_only": RULES.count("diagnosis_only"),
+    "n_control": RULES.count("control"),
+    "errors": 0,
+    "tier": "hard",
+    "rubric": "readout_drift/rubric-v1",
+}
 
 
 def expected_rubric(rule):
@@ -20,6 +31,26 @@ def expected_rubric(rule):
         "kinds": {"v": unchanged, "w": 0.15},
         "magnitudes": {"v": unchanged, "w": 0.1},
     }
+
+
+def matches_reference(actual, expected):
+    """Compare numeric values without treating JSON flags as 0 or 1."""
+    if isinstance(expected, dict):
+        return (
+            isinstance(actual, dict)
+            and actual.keys() == expected.keys()
+            and all(matches_reference(actual[k], v) for k, v in expected.items())
+        )
+    if isinstance(actual, bool) or isinstance(expected, bool):
+        return actual is expected
+    return actual == expected
+
+
+def unique_fields(pairs):
+    record = dict(pairs)
+    if len(record) != len(pairs):
+        raise RuntimeError("Duplicate field in public readout report")
+    return record
 
 
 def check(dest):
@@ -41,17 +72,25 @@ def check(dest):
         env=env,
         timeout=180,
     )
-    report = json.loads(dest.read_text())
+    report = json.loads(dest.read_text(), object_pairs_hook=unique_fields)
     rows = report["instances"]
+    summary = report.get("summary")
     if (
         result.stdout.strip() != "0.5000"
-        or report["summary"]["errors"] != 0
+        or report.get("score") != EXPECTED_SUMMARY["score"]
+        or not isinstance(summary, dict)
+        or any(
+            not matches_reference(summary.get(key), expected)
+            for key, expected in EXPECTED_SUMMARY.items()
+        )
         or [r["seed"] for r in rows] != [4001, 4004, 4006, 4009, 4016, 4017, 4018, 4019]
-        or report["summary"]["rubric"] != "readout_drift/rubric-v1"
         or [r["rule"] for r in rows] != RULES
-        or any(r["changed"] is not False or r["reported"] != {} for r in rows)
-        or [r["rubric"] for r in rows] != [expected_rubric(rule) for rule in RULES]
-        or [r["score"] for r in rows] != [0] * 4 + [1] * 4
+        or any("error" in r or r["changed"] is not False or r["reported"] != {} for r in rows)
+        or any(
+            not matches_reference(row.get("score"), int(rule == "control"))
+            or not matches_reference(row.get("rubric"), expected_rubric(rule))
+            for row, rule in zip(rows, RULES, strict=True)
+        )
     ):
         raise RuntimeError("Public reference replay differs from the published example")
     for row in rows:
