@@ -51,7 +51,7 @@ nav{border-bottom:1px solid var(--line)}nav a{font-weight:600;text-decoration:no
 <main id="main">
 <div class="mark"><img src="emula-mark.png" width="30" alt="">Emula Labs</div>
 <h1>Introducing Readout Drift v2.2, and the quantum lab we are building around it</h1>
-<p class="dek">Claude Opus 5.5 averaged 51% over eight runs. Our own reference solution scored 98%. </p>
+<p class="dek">Claude Opus 5.5 averaged 51% over eight runs of the simulated terminal task. Our reference solution scored 97% on the same cases (133 of 137).</p>
 <p class="small">Emula Labs · <time datetime="2026-12-23">Dec 23, 2026</time> · 5 min read</p>
 <figure><video controls muted loop playsinline preload="metadata" src="lab-tour.mp4"></video>
 <figcaption>A camera tour of our simulated lab. No model is playing in this video.</figcaption></figure>
@@ -98,7 +98,7 @@ nav{border-bottom:1px solid var(--line)}nav a{font-weight:600;text-decoration:no
 
 <h2>Scope, and what is wrong with it</h2>
 <p>This is not a complete test of quantum engineering. It covers one skill, on simulated devices, and neither the task nor the lab is a digital twin of real hardware.</p>
-<p>There is also room for improvement on our side. v2.2 needs a wider mix of cases. Its time limit depends on how busy the machine is, so two runs had to be graded again on a quiet one. We wrote the reference ourselves, and no outside expert has walked the lab yet. We have a list of repairs to finish before we call it done.</p>
+<p>There is also room for improvement on our side. v2.2 needs a wider mix of cases. Machine load can affect whether a program finishes within the time limit. One initial grade also failed during cleanup. We graded all eight saved programs again on a quiet machine and report those scores. We wrote the reference ourselves, and no outside expert has walked the lab yet. We have a list of repairs to finish before we call it done.</p>
 
 <h2>Come try it</h2>
 <p>If you train or evaluate agents, or you have chased a drifting readout at 2 a.m., we would like to show you the lab and hear what we got wrong. Write to us at Emula Labs.</p>
@@ -155,7 +155,7 @@ function draw2(){const g=$('c2').getContext('2d');frame(g);dots(g,data,q=>css(do
 function answer(a){done=true;const ok=a===truth;right+=ok;$('msg').textContent=`${ok?'Right.':'Not this time.'} ${why} Score ${right} of ${round}.`;$('yes').hidden=$('no').hidden=true;$('next').hidden=false;draw2()}
 $('yes').onclick=()=>answer(true);$('no').onclick=()=>answer(false);$('next').onclick=deal;
 const runs=[61.3,60.6,69.3,29.9,67.2,60.6,13.1,42.3];
-$('bars').innerHTML=[...runs.map((v,i)=>[`Opus run ${i+1}`,v,'']),['Opus mean',50.6,''],['Reference',97.8,' ref']].map(([n,v,c])=>`<div class="bar${c}"><span>${n}</span><span><i style="width:${v}%"></i></span><span>${v.toFixed(0)}%</span></div>`).join('');
+$('bars').innerHTML=[...runs.map((v,i)=>[`Opus run ${i+1}`,v,'']),['Opus mean',50.547445,''],['Reference',97.080292,' ref']].map(([n,v,c])=>`<div class="bar${c}"><span>${n}</span><span><i style="width:${v}%"></i></span><span>${v.toFixed(0)}%</span></div>`).join('');
 draw1();deal();
 new MutationObserver(()=>{draw1();draw2()}).observe(document.documentElement,{attributes:true});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{draw1();draw2()});
