@@ -8,3 +8,4 @@
 | 2026-12-05 | Claude, through Claude Code | Study tables script `build_tracks.py`. A desktop-style layout from the same day was replaced by the device page below. |
 | 2026-12-05 | Claude, through Claude Code (high reasoning effort) | Device-page redesign (chip hero, leaderboard views, one page per task family), task cards and `build_registry.py` |
 | 2026-12-21 | Codex | AI Olympics simulation viewer, navigation and theme integration |
+| 2026-12-23 | Claude, through Claude Code | Readout Drift v2.2 article, its browser demo and lab video |
