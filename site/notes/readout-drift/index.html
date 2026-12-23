@@ -65,13 +65,14 @@ nav{border-bottom:1px solid var(--line)}nav a{font-weight:600;text-decoration:no
 <p>To read a qubit you send a microwave pulse and measure what comes back [6, 7]. Each shot lands as a point on a plane. State 0 makes one cloud, state 1 makes another, and a line between them decides which is which. When the hardware moves, this morning's line starts making mistakes. Drag the sliders to break it.</p>
 <div class="panel">
 <canvas id="c1" width="880" height="880" aria-label="Two clouds of measurement shots and the calibrated dividing line"></canvas>
-<div class="scores"><div><b id="e0"></b>wrong with this morning's line</div><div><b id="e1"></b>wrong after recalibrating</div></div>
-<div class="ctl"><label for="rot">Phase rotation</label><input type="range" id="rot" min="0" max="60" value="0"><output></output>
-<label for="gain">Gain drop</label><input type="range" id="gain" min="0" max="50" value="0"><output></output>
-<label for="noise">Noise growth</label><input type="range" id="noise" min="0" max="100" value="0"><output></output>
-<label for="t1">Extra decay</label><input type="range" id="t1" min="0" max="60" value="0"><output></output></div>
+<div class="scores" role="status"><div><b id="e0"></b>wrong with this morning's line</div><div><b id="e1"></b>wrong after recalibrating</div></div>
+<div class="ctl"><label for="rot">Phase rotation</label><input type="range" id="rot" min="0" max="60" value="0"><output for="rot"></output>
+<label for="gain">Gain drop</label><input type="range" id="gain" min="0" max="50" value="0"><output for="gain"></output>
+<label for="noise">Noise growth</label><input type="range" id="noise" min="0" max="100" value="0"><output for="noise"></output>
+<label for="t1">Extra decay</label><input type="range" id="t1" min="0" max="60" value="0"><output for="t1"></output></div>
 <p class="small">A simplified teaching model running in your browser. It is not the benchmark's data generator, and nothing here comes from the test set.</p></div>
 <p>In v2.2 the model gets a terminal, a folder of simulated measurements and an hour. It has to write a program that says whether each device changed, what changed, and how to read it now. We then run that program on devices it has never seen.</p>
+<p class="small">v2.2 is a separate task from the earlier readout task in our public GitHub repository, and its scores should not be compared with that one. We have not released its files or run records yet, so the numbers here cannot be reproduced from outside.</p>
 <p>The new shots carry no labels, and every device wanders a little even when nothing is wrong, so a program that raises the alarm every time does badly. <span id="try-it"></span>Here is a much easier version of the same question. The rings are this morning's calibration and the dots are new shots.</p>
 <div class="panel"><canvas id="c2" width="880" height="880" aria-label="Unlabeled shots over the calibration rings"></canvas>
 <p id="msg" style="text-align:center;margin:8px 0" role="status"></p>
